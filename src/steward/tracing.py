@@ -1,6 +1,6 @@
 """Langfuse tracing for eval runs, switched on when the Langfuse keys are in .env.
 
-One trace per simulated conversation (one τ²-bench task attempt):
+One trace per simulated conversation (one τ-bench task attempt):
 
     run-retail-task                agent       input: the customer's reason for contacting
     ├─ generate-agent-reply        generation  every model call of the agent (baseline: litellm;
@@ -8,14 +8,14 @@ One trace per simulated conversation (one τ²-bench task attempt):
     ├─ get_order_details, ...      tool        each shop tool the agent called, with its result
     ├─ simulate-customer           generation  the simulated customer (Haiku)
     └─ grade-nl-assertions, ...    generation  the judges
-    scores: task_success (the τ²-bench reward), db_match
+    scores: task_success (the τ-bench reward), db_match
 
 All traces of one eval run share a session id (the run name), so a run reads as a
 list of conversations. Tags carry agent and language for filtering; task id, trial
 and split are metadata. Traces use the "eval" environment so they never mix with
-the demo's later. The shop data is synthetic (τ²-bench), so nothing is masked.
+the demo's later. The shop data is synthetic (τ-bench), so nothing is masked.
 
-τ²-bench calls models through litellm inside its own code, so the hooks below wrap
+τ-bench calls models through litellm inside its own code, so the hooks below wrap
 three of its functions (run one task, call a model, run a tool) instead of editing
 the vendored package.
 """
@@ -71,12 +71,12 @@ def flush() -> None:
         lf.flush()
 
 
-# --- hooks into τ²-bench --------------------------------------------------------
+# --- hooks into τ-bench --------------------------------------------------------
 
 
 @cache
 def install(run_name: str, agent: str, language: str, split: str) -> bool:
-    """Wrap τ²-bench's task runner, model calls and tool calls. Idempotent per run."""
+    """Wrap τ-bench's task runner, model calls and tool calls. Idempotent per run."""
     if client() is None:
         return False
     import tau2.runner.batch as batch

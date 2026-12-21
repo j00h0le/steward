@@ -1,4 +1,4 @@
-"""steward-eval: run τ²-bench retail evals and print the results table."""
+"""steward-eval: run τ-bench retail evals and print the results table."""
 
 from __future__ import annotations
 

@@ -1,7 +1,7 @@
 [project]
 name = "steward"
 version = "0.1.0"
-description = "A guarded customer service agent on the τ²-bench retail domain."
+description = "A guarded customer service agent on the τ-bench retail domain."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = "MIT"
@@ -28,7 +28,7 @@ steward-eval = "steward.eval.cli:app"
 steward-mcp = "steward.mcp.retail_server:main"
 
 [tool.uv.sources]
-# τ²-bench is pinned as a git submodule so its data/ folder ships with it.
+# τ-bench is pinned as a git submodule so its data/ folder ships with it.
 tau2 = { path = "vendor/tau2-bench", editable = true }
 
 [build-system]

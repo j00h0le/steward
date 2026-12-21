@@ -1,7 +1,7 @@
-"""A LangGraph graph wrapped as a τ²-bench half-duplex agent.
+"""A LangGraph graph wrapped as a τ-bench half-duplex agent.
 
 Week 1 spike: the graph has one node that calls the model with the domain tools
-bound. τ²-bench's orchestrator still executes the tool calls against its own
+bound. τ-bench's orchestrator still executes the tool calls against its own
 database, so scores come from the official scorer. Week 2 adds the
 authenticate / classify / guard / confirm nodes between the model and the tools.
 """
@@ -54,7 +54,7 @@ class LangGraphAgentState(BaseModel):
 
 
 def to_langchain(message: Message) -> list[AnyMessage]:
-    """Convert one τ²-bench message into LangChain messages."""
+    """Convert one τ-bench message into LangChain messages."""
     if isinstance(message, UserMessage):
         return [HumanMessage(content=message.content or "")]
     if isinstance(message, MultiToolMessage):
@@ -106,7 +106,7 @@ def _cost_of(model: str, usage: dict | None) -> float:
 
 
 def to_tau2(message: AIMessage, model: str) -> AssistantMessage:
-    """Convert the model's reply into a τ²-bench assistant message."""
+    """Convert the model's reply into a τ-bench assistant message."""
     tool_calls = [
         Tau2ToolCall(id=tc["id"], name=tc["name"], arguments=tc["args"])
         for tc in message.tool_calls
@@ -114,7 +114,7 @@ def to_tau2(message: AIMessage, model: str) -> AssistantMessage:
     usage = dict(message.usage_metadata) if message.usage_metadata else None
     return AssistantMessage(
         role="assistant",
-        # τ²-bench treats a message as text XOR tool calls; tool calls win.
+        # τ-bench treats a message as text XOR tool calls; tool calls win.
         content=None if tool_calls else (_text_of(message) or ""),
         tool_calls=tool_calls,
         cost=_cost_of(model, usage),
@@ -199,7 +199,7 @@ class LangGraphAgent(HalfDuplexAgent[LangGraphAgentState]):
 
 
 def create_langgraph_agent(tools, domain_policy, **kwargs) -> LangGraphAgent:
-    """τ²-bench agent factory (registered as 'langgraph_agent')."""
+    """τ-bench agent factory (registered as 'langgraph_agent')."""
     return LangGraphAgent(
         tools=tools,
         domain_policy=domain_policy,

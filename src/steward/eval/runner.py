@@ -1,4 +1,4 @@
-"""Run τ²-bench retail simulations for one agent and write a small summary file.
+"""Run τ-bench retail simulations for one agent and write a small summary file.
 
 Both agents run with the same RunProfile (models, judge, seed) so the numbers
 compare. Full trajectories go to runs/ (gitignored); summaries go to results/.
@@ -21,7 +21,7 @@ RUNS_DIR = REPO_ROOT / "runs"
 RESULTS_DIR = REPO_ROOT / "results"
 
 AGENTS = {
-    "baseline": "llm_agent",  # τ²-bench's built-in tool-calling agent
+    "baseline": "llm_agent",  # τ-bench's built-in tool-calling agent
     "langgraph": "langgraph_agent",  # our LangGraph graph (week 1: no guard yet)
 }
 
@@ -29,7 +29,7 @@ AGENTS = {
 def configure_tau2(profile: RunProfile) -> None:
     """Register our agent and point the NL-assertion judge at the helper model.
 
-    τ²-bench pins its NL-assertion judge to an OpenAI model in a module constant;
+    τ-bench pins its NL-assertion judge to an OpenAI model in a module constant;
     we swap it so a run needs only an Anthropic key. Results record the judge used.
     """
     from tau2.evaluator import evaluator_nl_assertions as nl
@@ -126,7 +126,7 @@ PAIRED_LANGUAGES = ("en", "ko")
 def select_task_ids(
     language: str, split: str, num_tasks: int | None = None, *, paired: bool = True
 ) -> list[str]:
-    """Task ids for one language and τ²-bench split ('train' = dev, 'test' = held out).
+    """Task ids for one language and τ-bench split ('train' = dev, 'test' = held out).
 
     Localized task sets only publish the 'base' split, so the English train/test
     split is applied through the shared id prefix. With paired=True (default) only

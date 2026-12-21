@@ -1,4 +1,4 @@
-"""The LangGraph wrapper speaks τ²-bench's message protocol."""
+"""The LangGraph wrapper speaks τ-bench's message protocol."""
 
 from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
 from langchain_core.messages import AIMessage

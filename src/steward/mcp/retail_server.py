@@ -1,4 +1,4 @@
-"""FastMCP server exposing τ²-bench's 16 retail tools over a private copy of the shop.
+"""FastMCP server exposing τ-bench's 16 retail tools over a private copy of the shop.
 
 Each server process loads a fresh copy of the retail database, so a Claude
 Desktop session (stdio, one process per session) can cancel or return orders
