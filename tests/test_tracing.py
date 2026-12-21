@@ -132,6 +132,15 @@ def test_trace_ids_differ_when_tau2_reseeds_random():
     assert len(ids) == 4
 
 
+def test_score_ids_come_from_the_trace():
+    sent = []
+    for trace_id in ("a" * 32, "b" * 32):
+        root = SimpleNamespace(trace_id=trace_id, score_trace=lambda **kw: sent.append(kw))
+        tracing._score(root, "task_success", 1.0)
+        tracing._score(root, "db_match", 1.0)
+    assert len({kw["score_id"] for kw in sent}) == 4
+
+
 def test_anthropic_sdk_spans_are_not_exported():
     from opentelemetry.sdk.trace import TracerProvider
 

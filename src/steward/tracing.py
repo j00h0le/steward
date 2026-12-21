@@ -199,24 +199,32 @@ def _trace_task(run_single_task, *, run_name: str, agent: str, language: str, sp
                 }
             )
             if reward is not None:
-                root.score_trace(name="task_success", value=float(reward), data_type="NUMERIC")
+                _score(root, "task_success", reward)
             db_check = getattr(reward_info, "db_check", None) if reward_info else None
             if db_check is not None:
-                root.score_trace(
-                    name="db_match", value=float(bool(db_check.db_match)), data_type="NUMERIC"
-                )
+                _score(root, "db_match", bool(db_check.db_match))
             assertions = getattr(reward_info, "nl_assertions", None) if reward_info else None
             if assertions:
                 unmet = [f"{a.nl_assertion} ({a.justification})" for a in assertions if not a.met]
-                root.score_trace(
-                    name="assertions_met",
-                    value=float(not unmet),
-                    data_type="NUMERIC",
-                    comment="\n".join(unmet) or None,
-                )
+                _score(root, "assertions_met", not unmet, comment="\n".join(unmet) or None)
         return simulation
 
     return wrapped
+
+
+def _score(root, name: str, value: float, comment: str | None = None) -> None:
+    """Score a trace, with an id of its own.
+
+    Langfuse's default score ids also come from `random`, which τ-bench reseeds,
+    so a new run would overwrite the scores of an earlier one.
+    """
+    root.score_trace(
+        name=name,
+        value=float(value),
+        data_type="NUMERIC",
+        comment=comment,
+        score_id=f"{root.trace_id}-{name}",
+    )
 
 
 def _trace_completion(completion):
