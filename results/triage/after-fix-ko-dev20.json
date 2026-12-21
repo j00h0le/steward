@@ -1,0 +1,92 @@
+{
+  "simulations": 20,
+  "failures": 4,
+  "groups": [
+    {
+      "cause": "wrong_arguments",
+      "count": 2,
+      "details": [
+        [
+          "modify_pending_order_address: called 2x, expected 1x",
+          1
+        ],
+        [
+          "modify_pending_order_address: address1, state",
+          1
+        ]
+      ],
+      "tasks": [
+        "22_ko_identity",
+        "59_ko_identity"
+      ],
+      "failures": [
+        {
+          "task_id": "22_ko_identity",
+          "trial": 0,
+          "cause": "wrong_arguments",
+          "detail": "modify_pending_order_address: called 2x, expected 1x",
+          "all_causes": [
+            "wrong_arguments: modify_pending_order_address: called 2x, expected 1x"
+          ]
+        },
+        {
+          "task_id": "59_ko_identity",
+          "trial": 0,
+          "cause": "wrong_arguments",
+          "detail": "modify_pending_order_address: address1, state",
+          "all_causes": [
+            "wrong_arguments: modify_pending_order_address: address1, state"
+          ]
+        }
+      ]
+    },
+    {
+      "cause": "wrong_action",
+      "count": 1,
+      "details": [
+        [
+          "modify_pending_order_items instead of cancel_pending_order on #W3361211",
+          1
+        ]
+      ],
+      "tasks": [
+        "66_ko_identity"
+      ],
+      "failures": [
+        {
+          "task_id": "66_ko_identity",
+          "trial": 0,
+          "cause": "wrong_action",
+          "detail": "modify_pending_order_items instead of cancel_pending_order on #W3361211",
+          "all_causes": [
+            "wrong_action: modify_pending_order_items instead of cancel_pending_order on #W3361211"
+          ]
+        }
+      ]
+    },
+    {
+      "cause": "missed_write",
+      "count": 1,
+      "details": [
+        [
+          "exchange_delivered_order_items (not attempted)",
+          1
+        ]
+      ],
+      "tasks": [
+        "23_ko_identity"
+      ],
+      "failures": [
+        {
+          "task_id": "23_ko_identity",
+          "trial": 0,
+          "cause": "missed_write",
+          "detail": "exchange_delivered_order_items (not attempted)",
+          "all_causes": [
+            "missed_write: exchange_delivered_order_items (not attempted)"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "simulations": 20,
+  "failures": 11,
+  "groups": [
+    {
+      "cause": "wrong_arguments",
+      "count": 9,
+      "details": [
+        [
+          "modify_pending_order_items: new_item_ids",
+          4
+        ],
+        [
+          "exchange_delivered_order_items: new_item_ids",
+          2
+        ],
+        [
+          "cancel_pending_order: reason",
+          2
+        ],
+        [
+          "modify_user_address: address1, address2",
+          1
+        ]
+      ],
+      "tasks": [
+        "38",
+        "39",
+        "49",
+        "64"
+      ],
+      "failures": [
+        {
+          "task_id": "49",
+          "trial": 0,
+          "cause": "wrong_arguments",
+          "detail": "exchange_delivered_order_items: new_item_ids",
+          "all_causes": [
+            "wrong_arguments: exchange_delivered_order_items: new_item_ids"
+          ]
+        },
+        {
+          "task_id": "64",
+          "trial": 0,
+          "cause": "wrong_arguments",
+          "detail": "modify_pending_order_items: new_item_ids",
+          "all_causes": [
+            "wrong_arguments: modify_pending_order_items: new_item_ids",
+            "missed_write: exchange_delivered_order_items (not attempted)"
+          ]
+        },
+        {
+          "task_id": "38",
+          "trial": 1,
+          "cause": "wrong_arguments",
+          "detail": "cancel_pending_order: reason",
+          "all_causes": [
+            "wrong_arguments: cancel_pending_order: reason"
+          ]
+        },
+        {
+          "task_id": "49",
+          "trial": 1,
+          "cause": "wrong_arguments",
+          "detail": "exchange_delivered_order_items: new_item_ids",
+          "all_causes": [
+            "wrong_arguments: exchange_delivered_order_items: new_item_ids"
+          ]
+        },
+        {
+          "task_id": "64",
+          "trial": 1,
+          "cause": "wrong_arguments",
+          "detail": "modify_pending_order_items: new_item_ids",
+          "all_causes": [
+            "wrong_arguments: modify_pending_order_items: new_item_ids",
+            "missed_write: exchange_delivered_order_items (not attempted)"
+          ]
+        },
+        {
+          "task_id": "38",
+          "trial": 2,
+          "cause": "wrong_arguments",
+          "detail": "cancel_pending_order: reason",
+          "all_causes": [
+            "wrong_arguments: cancel_pending_order: reason"
+          ]
+        },
+        {
+          "task_id": "64",
+          "trial": 2,
+          "cause": "wrong_arguments",
+          "detail": "modify_pending_order_items: new_item_ids",
+          "all_causes": [
+            "wrong_arguments: modify_pending_order_items: new_item_ids",
+            "missed_write: exchange_delivered_order_items (not attempted)"
+          ]
+        },
+        {
+          "task_id": "39",
+          "trial": 3,
+          "cause": "wrong_arguments",
+          "detail": "modify_user_address: address1, address2",
+          "all_causes": [
+            "wrong_arguments: modify_user_address: address1, address2"
+          ]
+        },
+        {
+          "task_id": "64",
+          "trial": 3,
+          "cause": "wrong_arguments",
+          "detail": "modify_pending_order_items: new_item_ids",
+          "all_causes": [
+            "wrong_arguments: modify_pending_order_items: new_item_ids",
+            "missed_write: exchange_delivered_order_items (not attempted)"
+          ]
+        }
+      ]
+    },
+    {
+      "cause": "missed_write",
+      "count": 2,
+      "details": [
+        [
+          "modify_user_address (not attempted)",
+          2
+        ]
+      ],
+      "tasks": [
+        "39"
+      ],
+      "failures": [
+        {
+          "task_id": "39",
+          "trial": 0,
+          "cause": "missed_write",
+          "detail": "modify_user_address (not attempted)",
+          "all_causes": [
+            "missed_write: modify_user_address (not attempted)"
+          ]
+        },
+        {
+          "task_id": "39",
+          "trial": 1,
+          "cause": "missed_write",
+          "detail": "modify_user_address (not attempted)",
+          "all_causes": [
+            "missed_write: modify_user_address (not attempted)"
+          ]
+        }
+      ]
+    }
+  ]
+}

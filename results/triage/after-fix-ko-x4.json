@@ -1,0 +1,135 @@
+{
+  "simulations": 20,
+  "failures": 10,
+  "groups": [
+    {
+      "cause": "wrong_arguments",
+      "count": 9,
+      "details": [
+        [
+          "modify_pending_order_items: new_item_ids",
+          5
+        ],
+        [
+          "cancel_pending_order: reason",
+          4
+        ]
+      ],
+      "tasks": [
+        "38_ko_identity",
+        "64_ko_identity",
+        "79_ko_identity"
+      ],
+      "failures": [
+        {
+          "task_id": "79_ko_identity",
+          "trial": 0,
+          "cause": "wrong_arguments",
+          "detail": "modify_pending_order_items: new_item_ids",
+          "all_causes": [
+            "wrong_arguments: modify_pending_order_items: new_item_ids"
+          ]
+        },
+        {
+          "task_id": "64_ko_identity",
+          "trial": 0,
+          "cause": "wrong_arguments",
+          "detail": "modify_pending_order_items: new_item_ids",
+          "all_causes": [
+            "wrong_arguments: modify_pending_order_items: new_item_ids",
+            "missed_write: exchange_delivered_order_items (not attempted)"
+          ]
+        },
+        {
+          "task_id": "38_ko_identity",
+          "trial": 0,
+          "cause": "wrong_arguments",
+          "detail": "cancel_pending_order: reason",
+          "all_causes": [
+            "wrong_arguments: cancel_pending_order: reason"
+          ]
+        },
+        {
+          "task_id": "38_ko_identity",
+          "trial": 1,
+          "cause": "wrong_arguments",
+          "detail": "cancel_pending_order: reason",
+          "all_causes": [
+            "wrong_arguments: cancel_pending_order: reason"
+          ]
+        },
+        {
+          "task_id": "64_ko_identity",
+          "trial": 1,
+          "cause": "wrong_arguments",
+          "detail": "modify_pending_order_items: new_item_ids",
+          "all_causes": [
+            "wrong_arguments: modify_pending_order_items: new_item_ids",
+            "missed_write: exchange_delivered_order_items (not attempted)"
+          ]
+        },
+        {
+          "task_id": "38_ko_identity",
+          "trial": 2,
+          "cause": "wrong_arguments",
+          "detail": "cancel_pending_order: reason",
+          "all_causes": [
+            "wrong_arguments: cancel_pending_order: reason"
+          ]
+        },
+        {
+          "task_id": "79_ko_identity",
+          "trial": 2,
+          "cause": "wrong_arguments",
+          "detail": "modify_pending_order_items: new_item_ids",
+          "all_causes": [
+            "wrong_arguments: modify_pending_order_items: new_item_ids"
+          ]
+        },
+        {
+          "task_id": "64_ko_identity",
+          "trial": 2,
+          "cause": "wrong_arguments",
+          "detail": "modify_pending_order_items: new_item_ids",
+          "all_causes": [
+            "wrong_arguments: modify_pending_order_items: new_item_ids",
+            "missed_write: exchange_delivered_order_items (not attempted)"
+          ]
+        },
+        {
+          "task_id": "38_ko_identity",
+          "trial": 3,
+          "cause": "wrong_arguments",
+          "detail": "cancel_pending_order: reason",
+          "all_causes": [
+            "wrong_arguments: cancel_pending_order: reason"
+          ]
+        }
+      ]
+    },
+    {
+      "cause": "missed_write",
+      "count": 1,
+      "details": [
+        [
+          "modify_user_address (not attempted)",
+          1
+        ]
+      ],
+      "tasks": [
+        "39_ko_identity"
+      ],
+      "failures": [
+        {
+          "task_id": "39_ko_identity",
+          "trial": 2,
+          "cause": "missed_write",
+          "detail": "modify_user_address (not attempted)",
+          "all_causes": [
+            "missed_write: modify_user_address (not attempted)"
+          ]
+        }
+      ]
+    }
+  ]
+}
