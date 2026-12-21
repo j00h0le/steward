@@ -23,10 +23,10 @@ uv run pytest                # offline tests, no API calls
 ## Run the evals
 
 ```bash
-# τ²-bench's built-in tool-calling agent, first 20 dev tasks, English
+# τ²-bench's built-in tool-calling agent on the 20-task dev set, English
 uv run steward-eval run --agent baseline --language en --split train --num-tasks 20
 
-# same tasks in Korean
+# the same 20 tasks in Korean
 uv run steward-eval run --agent baseline --language ko --split train --num-tasks 20
 
 # our LangGraph agent on one task (the wrapper smoke test)
@@ -47,7 +47,22 @@ with the public τ²-bench leaderboard**.
 
 **Splits.** τ²-bench ships a retail train/test split (74/40 tasks). The Korean
 pack publishes 50 tasks without a split, so the English split is applied through
-the shared task id (28 train / 22 test).
+the shared task id (28 train / 22 test). Dev and test sets use only tasks that
+exist in both languages, so English and Korean scores cover the same tasks.
+
+## Tracing (Langfuse)
+
+Put `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_BASE_URL` in `.env`
+and every eval run is traced; without them tracing is off. Each simulated
+conversation is one trace, `run-retail-task`, holding every agent model call
+(`generate-agent-reply`), each shop tool call with its result, the simulated
+customer (`simulate-customer`) and the judges (`grade-*`), with the τ²-bench reward
+as the `task_success` score. A run's traces share a session (the run name) and are
+tagged by agent and language, in the `eval` environment. See `src/steward/tracing.py`.
+
+The repo also ships Langfuse's agent skill (`.claude/skills/langfuse`, MIT, from
+[langfuse/skills](https://github.com/langfuse/skills)) so Claude Code sessions in
+this repo follow Langfuse's current docs and best practices.
 
 ## Use the shop from Claude Desktop (MCP)
 
@@ -77,7 +92,7 @@ src/steward/
   mcp/retail_server.py     FastMCP server for the retail tools
   eval/runner.py           run τ²-bench, compute pass^k, cost and time
   eval/cli.py              steward-eval command
-  tracing.py               optional Langfuse tracing
+  tracing.py               Langfuse tracing for eval runs (on when keys are set)
 vendor/tau2-bench/         τ²-bench 2.0, pinned as a git submodule
 results/                   one JSON summary per eval run
 ```

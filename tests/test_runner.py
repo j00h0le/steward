@@ -33,8 +33,15 @@ def test_pass_hat_k_matches_tau_bench_definition():
     ("language", "split", "expected"),
     [("en", "train", 74), ("en", "test", 40), ("ko", "train", 28), ("ko", "test", 22)],
 )
-def test_split_sizes(language, split, expected):
-    assert len(select_task_ids(language, split)) == expected
+def test_unpaired_split_sizes(language, split, expected):
+    assert len(select_task_ids(language, split, paired=False)) == expected
+
+
+def test_paired_dev_set_is_the_same_tasks_in_both_languages():
+    en = select_task_ids("en", "train", num_tasks=20)
+    ko = select_task_ids("ko", "train", num_tasks=20)
+    assert en == [t.split("_")[0] for t in ko]
+    assert en[:3] == ["6", "8", "11"]
 
 
 def test_korean_tasks_follow_the_english_split():

@@ -11,6 +11,7 @@ import math
 from collections import defaultdict
 from dataclasses import asdict
 from datetime import UTC, datetime
+from functools import cache
 from pathlib import Path
 
 from steward.settings import RunProfile
@@ -34,10 +35,7 @@ def configure_tau2(profile: RunProfile) -> None:
     from tau2.evaluator import evaluator_nl_assertions as nl
     from tau2.registry import registry
 
-    from steward import tracing
     from steward.agents.langgraph_agent import create_langgraph_agent
-
-    tracing.enable_litellm_tracing()
 
     if "langgraph_agent" not in registry.get_agents():
         registry.register_agent_factory(create_langgraph_agent, "langgraph_agent")
@@ -120,19 +118,37 @@ def base_task_id(task_id: str) -> str:
     return task_id.split("_", 1)[0]
 
 
-def select_task_ids(language: str, split: str, num_tasks: int | None = None) -> list[str]:
+# Languages compared against each other. Dev and test sets are limited to tasks
+# that exist in all of them, so an English-vs-Korean gap compares the same tasks.
+PAIRED_LANGUAGES = ("en", "ko")
+
+
+def select_task_ids(
+    language: str, split: str, num_tasks: int | None = None, *, paired: bool = True
+) -> list[str]:
     """Task ids for one language and τ²-bench split ('train' = dev, 'test' = held out).
 
     Localized task sets only publish the 'base' split, so the English train/test
-    split is applied through the shared id prefix.
+    split is applied through the shared id prefix. With paired=True (default) only
+    tasks present in every PAIRED_LANGUAGES pack are used, in the same order.
     """
-    from tau2.runner.batch import _load_run_tasks
-
     split_ids = set(_retail_split()[split])
-    config = build_config("baseline", RunProfile(), language=language, run_name="_select")
-    ids = [t.id for t in _load_run_tasks(config) if base_task_id(t.id) in split_ids]
+    ids = [i for i in _language_task_ids(language) if base_task_id(i) in split_ids]
+    if paired:
+        shared = set.intersection(
+            *({base_task_id(i) for i in _language_task_ids(lang)} for lang in PAIRED_LANGUAGES)
+        )
+        ids = [i for i in ids if base_task_id(i) in shared]
     ids.sort(key=lambda i: int(base_task_id(i)))
     return ids[:num_tasks] if num_tasks else ids
+
+
+@cache
+def _language_task_ids(language: str) -> tuple[str, ...]:
+    from tau2.runner.batch import _load_run_tasks
+
+    config = build_config("baseline", RunProfile(), language=language, run_name="_select")
+    return tuple(t.id for t in _load_run_tasks(config))
 
 
 def _retail_split() -> dict[str, list[str]]:
@@ -233,7 +249,13 @@ def run(
         max_concurrency=max_concurrency,
         run_name=run_name,
     )
-    results = run_domain(config)
+    from steward import tracing
+
+    tracing.install(run_name, agent, language, split)
+    try:
+        results = run_domain(config)
+    finally:
+        tracing.flush()
     summary = summarize(results, agent=agent, language=language, split=split, profile=profile)
     RESULTS_DIR.mkdir(exist_ok=True)
     out = RESULTS_DIR / f"{run_name}.json"

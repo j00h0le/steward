@@ -144,7 +144,10 @@ def build_graph(llm: BaseChatModel, tools: list[Tool], system_prompt: str):
     bound = bind_model(llm, tools)
 
     def call_model(state: GraphState) -> dict:
-        reply = bound.invoke([SystemMessage(content=system_prompt), *state["messages"]])
+        reply = bound.invoke(
+            [SystemMessage(content=system_prompt), *state["messages"]],
+            config={"run_name": "generate-agent-reply"},
+        )
         return {"messages": [reply]}
 
     graph = StateGraph(GraphState)
@@ -187,7 +190,7 @@ class LangGraphAgent(HalfDuplexAgent[LangGraphAgentState]):
     ) -> tuple[AssistantMessage, LangGraphAgentState]:
         result = self.graph.invoke(
             {"messages": [*state.messages, *to_langchain(message)]},
-            config={"callbacks": tracing.langchain_callbacks(), "run_name": "steward-agent"},
+            config={"callbacks": tracing.langchain_callbacks(), "run_name": "respond-to-customer"},
         )
         state.messages = result["messages"]
         reply = state.messages[-1]
