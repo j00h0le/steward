@@ -1,13 +1,12 @@
-"""Where paused conversations are saved: Postgres (Supabase) or memory.
+"""Where paused conversations are saved: Postgres (Neon on Vercel) or memory.
 
 An operator may answer a refund approval minutes or hours later, after the API
 server restarted. LangGraph's Postgres checkpointer keeps every conversation's
 state, including the pending interrupt(), so the run resumes exactly where it
 paused. Without DATABASE_URL, state lives in memory (tests, local runs).
 
-Supabase: use the *session pooler* connection string (IPv4, port 5432). The
-transaction pooler (port 6543) does not keep prepared statements, so we turn them
-off too (prepare_threshold=0) to be safe on either.
+Prepared statements are off (prepare_threshold=0) so pooled connection strings
+(Neon's "-pooler" host, PgBouncer in transaction mode) work as well as direct ones.
 """
 
 from __future__ import annotations

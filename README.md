@@ -77,7 +77,8 @@ away. Every write tool call goes through:
    customer's reply and checks they said yes to this exact change.
 3. **Operator approval**: refunds over `STEWARD_APPROVAL_LIMIT_USD` (default $1,000)
    pause with LangGraph's `interrupt()` until an operator approves or denies.
-   With `DATABASE_URL` set (Supabase Postgres), paused runs survive restarts.
+   With `DATABASE_URL` set (Postgres, e.g. Neon), paused runs survive restarts.
+   Amounts follow the shop's currency (the Korean pack prices in won).
 
 A blocked or unconfirmed call goes back to the model as a tool error, so the
 customer gets an explanation instead of a silent failure. Before a reply goes out,
@@ -88,6 +89,23 @@ In benchmark runs τ-bench executes the approved call against its own database, 
 the operator is a rule: a refund that passed every policy rule is approved, so runs
 never wait for a person. The model cost of every step (classify, confirm, retries)
 is counted in the agent's cost per task.
+
+## Web demo: customer chat and operator console
+
+```bash
+uv run uvicorn steward.api.app:app --port 8000     # API (reads .env)
+cd web && npm install && npm run dev               # http://localhost:3000
+```
+
+Pick a test customer, chat as them, and watch each graph step in the side panel.
+A refund over the limit pauses the chat; approve or deny it at `/operator`, and the
+conversation continues. Each visitor gets a private shop: the graph state records
+every write, and each tool call replays them on a fresh copy of the database, so
+the API can run on serverless functions. With `DATABASE_URL` set, conversations
+and the operator inbox live in Postgres; `DEMO_PASSWORD` turns on a password.
+
+Deploy: one Vercel project with two services (`vercel.json`): Next.js in `web/`
+and the FastAPI app from this package, under `/svc/api`.
 
 ## Tracing (Langfuse)
 
@@ -130,7 +148,9 @@ src/steward/
   agents/graph.py          the guarded LangGraph graph
   agents/langgraph_agent.py  LangGraph graphs wrapped as τ-bench agents
   guard/                   shop facts from tool results, and the policy rules
-  checkpoint.py            Postgres (Supabase) or in-memory checkpointer
+  checkpoint.py            Postgres or in-memory checkpointer
+  api/                     FastAPI app: chat stream, operator inbox, per-visitor shop
+web/                       Next.js customer chat and operator console
   mcp/retail_server.py     FastMCP server for the retail tools
   eval/runner.py           run τ-bench, compute pass^k, cost and time
   eval/cli.py              steward-eval command

@@ -59,3 +59,16 @@ def test_paused_approval_resumes_after_restart():
         assert graph.get_state(config).next == ("approve",)
         result = graph.invoke(Command(resume={"approved": True, "note": "ok"}), config)
         assert result["messages"][-1].tool_calls[0]["name"] == "return_delivered_order_items"
+
+
+@pytest.mark.skipif(not DB_URL, reason="set STEWARD_TEST_DATABASE_URL to a scratch Postgres")
+def test_operator_inbox_in_postgres():
+    from steward.api.inbox import PostgresInbox
+
+    with open_checkpointer(DB_URL) as saver:
+        inbox = PostgresInbox(saver.conn)
+        item = inbox.add("thread-x", "approval", {"refund": 1200.5})
+        assert inbox.get(item["id"])["payload"] == {"refund": 1200.5}
+        assert inbox.resolve(item["id"], "approved", "ok")["status"] == "approved"
+        assert inbox.resolve(item["id"], "denied", None) is None  # decided only once
+        assert inbox.recent()[0]["id"] == item["id"]

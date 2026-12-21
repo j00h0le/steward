@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "web": {
+      "root": "web/",
+      "framework": "nextjs"
+    },
+    "api": {
+      "root": "./",
+      "framework": "fastapi",
+      "entrypoint": "steward.api.app:app",
+      "functions": {
+        "**/*.py": {
+          "maxDuration": 300,
+          "excludeFiles": "{web/**,tests/**,results/**,runs/**,.claude/**,vendor/tau2-bench/web/**,vendor/tau2-bench/tests/**,vendor/tau2-bench/figs/**,vendor/tau2-bench/data/voice/**,vendor/tau2-bench/data/tau2/results/**,vendor/tau2-bench/data/tau2/multilingual/**,vendor/tau2-bench/data/tau2/multilingual_extensions/**,vendor/tau2-bench/data/tau2/domains/airline/**,vendor/tau2-bench/data/tau2/domains/telecom/**,vendor/tau2-bench/data/tau2/domains/banking*/**}"
+        }
+      }
+    }
+  },
+  "rewrites": [
+    { "source": "/svc/api/(.*)", "destination": { "service": "api" } },
+    { "source": "/(.*)", "destination": { "service": "web" } }
+  ]
+}
