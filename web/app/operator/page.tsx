@@ -50,30 +50,34 @@ export default function OperatorPage() {
     <div className="mx-auto max-w-7xl px-5 pt-10 pb-20 sm:px-8">
       <h1 className="text-4xl font-medium tracking-[-0.035em]">Operator console</h1>
       <p className="mt-3 max-w-[60ch] text-muted-foreground">
-        Refunds over $1,000 wait here until you sign or refuse them. The customer&apos;s conversation
+        Refunds over $1,000, from the shop and the airline, wait here until you sign or refuse them.
+        The customer&apos;s conversation
         then carries on by itself.
       </p>
-      {offline && <p className="mt-4 text-stop">Can&apos;t reach the shop right now. Trying again every few seconds.</p>}
+      {offline && <p className="mt-4 text-stop">Can&apos;t reach the demo right now. Trying again every few seconds.</p>}
       {error && <p role="alert" className="mt-4 text-stop">{error}</p>}
 
       <h2 className="mt-10 mb-4 text-2xl font-medium tracking-tight">Waiting for you</h2>
       {items === null && !offline && <p className="text-muted-foreground">Loading…</p>}
       {items && approvals.length === 0 && (
         <p className="border border-dashed p-5 text-muted-foreground">
-          Nothing is waiting. To see a refund arrive here, cancel an expensive order in the customer
-          chat.
+          Nothing is waiting. To see a refund arrive here, cancel an expensive order or a business
+          trip in the customer chat.
         </p>
       )}
       <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {approvals.map((item) => (
           <li key={item.id} className="flex flex-col gap-5 border border-foreground bg-card p-5 text-sm">
             <div>
+              <Badge variant="outline" className="mb-2">
+                {item.payload.client === "airline" ? "Airline" : "Online shop"}
+              </Badge>
               <h3 className="text-base font-medium tracking-tight">
                 {describeChange(item.payload.tool, item.payload.args)}
               </h3>
               <ChangeFacts tool={item.payload.tool} args={item.payload.args} refund={item.payload.refund} />
               <p className="mt-3 text-muted-foreground">
-                The shop&apos;s rules allow it and the customer said yes.
+                The policy rules allow it and the customer said yes.
               </p>
             </div>
             <div className="mt-auto">

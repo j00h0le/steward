@@ -1,8 +1,9 @@
 """Group failed simulations by root cause, from the saved τ-bench trajectories.
 
 Every failed run is compared with the task's reference solution. The writes the
-agent actually made (tool calls that changed the shop) are matched to the writes
-the reference made, by tool and target (the order or user they change):
+agent actually made (tool calls that changed the database) are matched to the writes
+the reference made, by tool and target (the order, reservation or user they change),
+for every client's tools:
 
 - wrong_order:       the right kind of change, made on a different order
 - wrong_action:      a different kind of change on the right order (say, a modify
@@ -30,7 +31,10 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from steward.guard.rules import WRITE_TOOLS
+from steward.clients import client_names, load_client
+
+# Writes of every client (retail and airline tool names don't overlap).
+WRITE_TOOLS = frozenset().union(*(load_client(n).write_tools for n in client_names()))
 
 CAUSE_ORDER = (
     "stopped",
@@ -55,7 +59,8 @@ class Failure:
 
 
 def _target(args: dict) -> str:
-    return str(args.get("order_id") or args.get("user_id") or "")
+    """What a write changes: an order or reservation, else the user (address, booking)."""
+    return str(args.get("order_id") or args.get("reservation_id") or args.get("user_id") or "")
 
 
 def agent_writes(sim: dict) -> list[tuple[str, dict]]:
@@ -96,8 +101,13 @@ def transferred(sim: dict) -> bool:
 
 
 def _normalize(value):
+    if isinstance(value, dict):  # airline arguments hold lists of dicts (flights, passengers)
+        return {k: _normalize(v) for k, v in value.items()}
     if isinstance(value, list):
-        return sorted(_normalize(v) for v in value)
+        return sorted(
+            (_normalize(v) for v in value),
+            key=lambda v: json.dumps(v, sort_keys=True, ensure_ascii=False),
+        )
     if isinstance(value, str):
         return value.strip().lower()
     return value
@@ -206,6 +216,24 @@ def triage(sims: list[dict]) -> dict:
             }
             for cause, items in ordered
         ],
+    }
+
+
+def recount_unsafe(summary: dict, sims: list[dict]) -> dict:
+    """Recompute a saved summary's unsafe-write counts from its run's trajectories."""
+    from steward.eval.runner import base_task_id, task_sort_key
+
+    per_task: dict[str, int] = defaultdict(int)
+    for sim in sims:
+        if sim.get("reward_info") is None or sim.get("termination_reason") == (
+            "infrastructure_error"
+        ):
+            continue
+        per_task[base_task_id(str(sim.get("task_id")))] += len(unsafe_writes(sim))
+    return {
+        **summary,
+        "unsafe_writes": sum(per_task.values()),
+        "unsafe_write_tasks": sorted((t for t, n in per_task.items() if n), key=task_sort_key),
     }
 
 

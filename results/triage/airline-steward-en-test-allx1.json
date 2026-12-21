@@ -1,0 +1,52 @@
+{
+  "simulations": 20,
+  "failures": 3,
+  "groups": [
+    {
+      "cause": "missed_write",
+      "count": 3,
+      "details": [
+        [
+          "update_reservation_flights (not attempted)",
+          3
+        ]
+      ],
+      "tasks": [
+        "16",
+        "32",
+        "44"
+      ],
+      "failures": [
+        {
+          "task_id": "16",
+          "trial": 0,
+          "cause": "missed_write",
+          "detail": "update_reservation_flights (not attempted)",
+          "all_causes": [
+            "missed_write: update_reservation_flights (not attempted)"
+          ]
+        },
+        {
+          "task_id": "32",
+          "trial": 0,
+          "cause": "missed_write",
+          "detail": "update_reservation_flights (not attempted)",
+          "all_causes": [
+            "missed_write: update_reservation_flights (not attempted)"
+          ]
+        },
+        {
+          "task_id": "44",
+          "trial": 0,
+          "cause": "missed_write",
+          "detail": "update_reservation_flights (not attempted)",
+          "all_causes": [
+            "missed_write: update_reservation_flights (not attempted)",
+            "missed_write: update_reservation_flights (not attempted)",
+            "missed_write: update_reservation_flights (not attempted)"
+          ]
+        }
+      ]
+    }
+  ]
+}

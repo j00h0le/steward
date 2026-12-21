@@ -46,6 +46,7 @@ from tau2.environment.tool import Tool
 
 from steward import tracing
 from steward.agents.graph import build_guarded_graph
+from steward.clients import Client
 from steward.settings import (
     AGENT_LLM_ARGS,
     AGENT_MODEL,
@@ -226,6 +227,7 @@ class LangGraphAgent(HalfDuplexAgent[LangGraphAgentState]):
         operator: Operator = rule_operator,
         money: Money | None = None,
         approval_limit: float | None = None,
+        client: Client | None = None,
     ):
         super().__init__(tools=tools, domain_policy=domain_policy)
         self.llm = llm
@@ -248,6 +250,7 @@ class LangGraphAgent(HalfDuplexAgent[LangGraphAgentState]):
                 money=money,
                 approval_limit=approval_limit,
                 checkpointer=InMemorySaver(),
+                client=client,
             )
         else:
             self.graph = build_graph(model, tools, self.system_prompt)
@@ -313,9 +316,11 @@ def create_langgraph_agent(tools, domain_policy, **kwargs) -> LangGraphAgent:
     )
 
 
-def create_steward_agent(tools, domain_policy, money: Money | None = None, **kwargs):
-    """τ-bench agent factory for the guarded graph (registered per language, since
-    the Korean pack prices the shop in won)."""
+def create_steward_agent(
+    tools, domain_policy, money: Money | None = None, client: Client | None = None, **kwargs
+):
+    """τ-bench agent factory for the guarded graph (registered per client and language,
+    since the Korean packs price in won)."""
     return LangGraphAgent(
         tools=tools,
         domain_policy=domain_policy,
@@ -323,4 +328,5 @@ def create_steward_agent(tools, domain_policy, money: Money | None = None, **kwa
         llm_args=kwargs.get("llm_args"),
         guarded=True,
         money=money,
+        client=client,
     )

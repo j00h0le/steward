@@ -1,0 +1,21 @@
+# Client #2: τ-bench's airline. Same graph, API and UI; its own policy guard.
+name: airline
+title: Airline
+domain: airline
+business: an airline
+guard: steward.guard.airline
+accounts: steward.clients.airline
+approval_limit_usd: 1000
+state_refund_total: false
+intents:
+  authenticate: gives their user id
+  book: book a new reservation
+  change_flights: change the flights or cabin of a reservation
+  change_bags: add checked bags
+  change_passengers: change passenger details
+  cancel: cancel a reservation
+  compensation: explicitly asks for compensation, a refund gesture or a certificate
+  flight_info: asks about flights, status or a reservation
+  human_agent: asks for a person
+  other: anything else
+demo_customers: [mia_li_3668, raj_sanchez_7340, olivia_gonzalez_2305, sophia_silva_7557]

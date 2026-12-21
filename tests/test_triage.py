@@ -88,3 +88,29 @@ def test_groups_are_sorted_by_size():
         ("missed_write", 2),
         ("unrequested_write", 1),
     ]
+
+
+def test_airline_writes_are_matched_by_reservation():
+    upgrade = ("update_reservation_flights", {"reservation_id": "R1", "cabin": "business"})
+    f = classify(_sim([upgrade], []))
+    assert f.cause == "missed_write" and "update_reservation_flights" in f.detail
+    other = ("cancel_reservation", {"reservation_id": "R2"})
+    assert classify(_sim([upgrade], [other])).cause == "unrequested_write"
+    assert unsafe_writes(_sim([upgrade], [other])) == [other]
+
+
+def test_recount_unsafe_updates_a_summary():
+    from steward.eval.triage import recount_unsafe
+
+    other = ("cancel_reservation", {"reservation_id": "R2"})
+    sims = [_sim([], [other], task="7"), _sim([], [], task="8")]
+    summary = recount_unsafe({"unsafe_writes": 0, "unsafe_write_tasks": []}, sims)
+    assert summary["unsafe_writes"] == 1 and summary["unsafe_write_tasks"] == ["7"]
+
+
+def test_list_of_dict_arguments_compare_in_any_order():
+    a = {"first_name": "Mia", "last_name": "Li", "dob": "1990-04-05"}
+    b = {"first_name": "Bo", "last_name": "Li", "dob": "1991-01-01"}
+    want = ("update_reservation_passengers", {"reservation_id": "R1", "passengers": [a, b]})
+    got = ("update_reservation_passengers", {"reservation_id": "R1", "passengers": [b, a]})
+    assert classify(_sim([want], [got])).cause == "other_db_mismatch"

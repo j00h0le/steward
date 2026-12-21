@@ -30,8 +30,8 @@ class ScriptedHelper(GenericFakeChatModel):
 
     def with_structured_output(self, schema, include_raw=False):
         def answer(_messages):
-            if schema is Intents:
-                parsed = Intents(intents=self.intents.pop(0) if self.intents else ["other"])
+            if issubclass(schema, Intents):
+                parsed = schema(intents=self.intents.pop(0) if self.intents else ["other"])
             else:
                 parsed = Confirmation(confirmed=self.confirmations.pop(0), reason="scripted")
             return {"parsed": parsed, "raw": AIMessage(content=""), "parsing_error": None}
@@ -200,3 +200,33 @@ def test_last_exchange_pairs_the_summary_with_the_reply():
     ]
     assert last_exchange(messages) == ("Return the bottle for $54.04?", "yes")
     assert last_exchange([HumanMessage(content="hi"), messages[-1]]) is None
+
+
+def test_airline_client_runs_on_the_same_graph():
+    """Client #2 end to end: the airline guard blocks a cancel its policy forbids."""
+    from tau2.domains.airline.environment import get_environment as airline_env
+
+    from steward.clients import load_client
+
+    env = airline_env()
+    replies = [
+        call("get_user_details", {"user_id": "olivia_gonzalez_2305"}, "a1"),
+        call("get_reservation_details", {"reservation_id": "K67C4W"}, "a2"),
+        call("cancel_reservation", {"reservation_id": "K67C4W"}, "a3"),
+        AIMessage(content="Sorry, this reservation can't be cancelled under our policy."),
+    ]
+    agent = LangGraphAgent(
+        tools=env.get_tools(),
+        domain_policy=env.get_policy(),
+        chat_model=ScriptedModel(messages=iter(replies)),
+        helper_model=ScriptedHelper(messages=iter([]), intents=[["cancel"]], confirmations=[]),
+        guarded=True,
+        client=load_client("airline"),
+    )
+    state = agent.get_init_state()
+    reply, state = say(agent, state, "Cancel K67C4W please, user id olivia_gonzalez_2305")
+    reply, state = run_tools(agent, env, reply, state)
+    assert "can't be cancelled" in reply.content
+    blocked = [m for m in state.messages if getattr(m, "status", "") == "error"]
+    assert blocked and "cancellation_is_allowed" in blocked[0].content
+    assert env.tools.db.reservations["K67C4W"].status is None

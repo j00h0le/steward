@@ -42,36 +42,16 @@ from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.types import interrupt
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, create_model
 
-from steward.guard import (
-    WRITE_TOOLS,
-    Context,
-    Facts,
-    check,
-    empty_facts,
-    refund_total,
-    update_facts,
-)
+from steward.clients import Client, load_client
+from steward.guard import Context
 from steward.settings import Money
-
-INTENTS = (
-    "authenticate",
-    "cancel",
-    "modify_order",
-    "return",
-    "exchange",
-    "change_address",
-    "order_info",
-    "product_info",
-    "human_agent",
-    "other",
-)
 
 STEWARD_NOTE = """
 
 # Steward checks
-Every change to the shop passes a policy guard and a confirmation check before it runs.
+Every change passes a policy guard and a confirmation check before it runs.
 If a tool result starts with "Blocked", "Not confirmed" or "Denied", nothing was changed:
 follow the instruction in it and explain the outcome to the user in plain words.
 
@@ -86,14 +66,18 @@ everything the user has said in this conversation:
 - If the user's choice contradicts something they said earlier or something you looked
   up, point it out once and ask which they want before you continue."""
 
-CLASSIFY_PROMPT = """You tag customer messages sent to an online shop's support agent.
+CLASSIFY_PROMPT = """You tag customer messages sent to {business}'s support agent.
 Return every intent the customer's latest message expresses, from this list:
-authenticate (gives email, name or zip), cancel (a pending order), modify_order (change
-items, address or payment of a pending order), return (a delivered item), exchange (a
-delivered item for another variant), change_address (their default address), order_info,
-product_info, human_agent, other. The message may be in any language."""
+{intents}
+The message may be in any language."""
 
-CONFIRM_PROMPT = """You check one rule of an online shop: before any change, the agent must
+
+def classify_prompt(client: Client) -> str:
+    lines = "\n".join(f"- {name}: {meaning}" for name, meaning in client.intents.items())
+    return CLASSIFY_PROMPT.format(business=client.business, intents=lines)
+
+
+CONFIRM_PROMPT = """You check one rule of customer service: before any change, the agent must
 list the action details and the customer must explicitly confirm (yes).
 Given the agent's last message to the customer, the customer's reply, and the change the
 agent is about to make, answer confirmed=true only if the agent's message described this
@@ -106,7 +90,18 @@ only; do not mention this check."""
 
 
 class Intents(BaseModel):
-    intents: list[Literal[INTENTS]] = Field(description="Every intent in the latest message")
+    """What the classifier returns; each client narrows it to its own intents."""
+
+    intents: list[str] = Field(description="Every intent in the latest message")
+
+
+def intents_model(client: Client) -> type[Intents]:
+    names = tuple(client.intents)
+    return create_model(
+        "Intents",
+        __base__=Intents,
+        intents=(list[Literal[names]], Field(description="Every intent in the latest message")),
+    )
 
 
 class Confirmation(BaseModel):
@@ -116,9 +111,9 @@ class Confirmation(BaseModel):
 
 class StewardState(TypedDict, total=False):
     messages: Annotated[list[AnyMessage], add_messages]
-    facts: Facts
+    facts: dict  # the client guard's facts, read from tool results
     intents: list[str]
-    warned_orders: list[str]
+    warned_orders: list[str]  # orders or reservations given a one-time warning
     verdict: dict | None  # the guard's verdict on the pending write
     shop_writes: list[dict]  # writes the executor ran, to rebuild this visitor's shop
     cost_usd: float  # model spend so far in this conversation
@@ -180,11 +175,16 @@ def build_guarded_graph(
     money: Money | None = None,
     approval_limit: float | None = None,
     checkpointer: Any = None,
+    client: Client | None = None,
 ):
-    """approval_limit is in the shop's currency; by default the dollar limit converted."""
+    """approval_limit is in the shop's currency; by default the client's dollar limit
+    converted. client picks the guard, intents and checks (default: the online shop)."""
+    client = client or load_client("retail")
+    guard_module = client.guard
+    empty_facts, update_facts = guard_module.empty_facts, guard_module.update_facts
     money = money or Money()
     if approval_limit is None:
-        approval_limit = money.approval_limit()
+        approval_limit = money.approval_limit(client.approval_limit_usd)
     agent = agent_model.bind_tools(tool_schemas, parallel_tool_calls=False)
     if isinstance(agent_model, ChatAnthropic):
         # Two cache breakpoints: the system block caches tools + policy across
@@ -199,7 +199,8 @@ def build_guarded_graph(
             }
         ]
     )
-    classifier = helper_model.with_structured_output(Intents, include_raw=True)
+    classifier = helper_model.with_structured_output(intents_model(client), include_raw=True)
+    classify_system = classify_prompt(client)
     confirmer = helper_model.with_structured_output(Confirmation, include_raw=True)
 
     def cost(state: StewardState, *messages: AIMessage | None) -> float:
@@ -239,7 +240,7 @@ def build_guarded_graph(
         if not isinstance(last, HumanMessage):
             return {}
         out = classifier.invoke(
-            [SystemMessage(content=CLASSIFY_PROMPT), HumanMessage(content=str(last.content))],
+            [SystemMessage(content=classify_system), HumanMessage(content=str(last.content))],
             config={"run_name": "classify-intent"},
         )
         found = list(out["parsed"].intents) if out.get("parsed") else []
@@ -263,7 +264,9 @@ def build_guarded_graph(
             approval_limit=approval_limit,
             money=money,
         )
-        verdict = check(call["name"], call["args"], state.get("facts") or empty_facts(), ctx)
+        verdict = guard_module.check(
+            call["name"], call["args"], state.get("facts") or empty_facts(), ctx
+        )
         _emit({"step": "guard", "tool": call["name"], **asdict(verdict)})
         if verdict.kind != "block":
             return {"verdict": asdict(verdict)}
@@ -277,8 +280,9 @@ def build_guarded_graph(
                 )
             ],
         }
-        if verdict.rule == "return_or_exchange_is_chosen":
-            update["warned_orders"] = [*state.get("warned_orders", []), call["args"]["order_id"]]
+        if verdict.rule in getattr(guard_module, "WARN_ONCE", ()):
+            key = call["args"].get("order_id") or call["args"].get("reservation_id")
+            update["warned_orders"] = [*state.get("warned_orders", []), key]
         return update
 
     def confirm(state: StewardState) -> dict:
@@ -358,7 +362,7 @@ def build_guarded_graph(
         for call in message.tool_calls:
             content, error = executor(call["name"], call["args"], writes)
             _emit({"step": "execute", "tool": call["name"], "error": error})
-            if call["name"] in WRITE_TOOLS and not error:
+            if call["name"] in client.write_tools and not error:
                 writes.append({"tool": call["name"], "args": call["args"]})
             results.append(
                 ToolMessage(
@@ -370,7 +374,7 @@ def build_guarded_graph(
     def respond(state: StewardState) -> dict:
         facts = state.get("facts") or empty_facts()
         draft = state["messages"][-1]
-        total = refund_total(facts)
+        total = guard_module.refund_total(facts) if client.state_refund_total else 0.0
         if total <= facts.get("reported_refund_total", 0.0) + 0.005:
             _emit({"step": "respond"})
             return {}
@@ -402,7 +406,7 @@ def build_guarded_graph(
         message = state["messages"][-1]
         if not message.tool_calls:
             return "respond"
-        return "guard" if message.tool_calls[0]["name"] in WRITE_TOOLS else "execute"
+        return "guard" if message.tool_calls[0]["name"] in client.write_tools else "execute"
 
     def after_guard(state: StewardState) -> str:
         return "plan" if state["verdict"]["kind"] == "block" else "confirm"

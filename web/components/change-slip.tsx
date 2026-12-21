@@ -17,7 +17,7 @@ const OUTCOMES: Record<Change["outcome"], { text: string; tone: string }> = {
   signed: { text: "Signed by everyone", tone: "text-pass" },
   done: { text: "Change made", tone: "text-pass" },
   stopped: { text: "Stopped. Nothing was changed.", tone: "text-stop" },
-  failed: { text: "The shop returned an error", tone: "text-stop" },
+  failed: { text: "The system returned an error", tone: "text-stop" },
 };
 
 function Line({ who, asks, sign, children }: { who: string; asks: string; sign: Signature; children?: ReactNode }) {
@@ -50,7 +50,7 @@ export function ChangeSlip({ change, operator }: { change: Change; operator?: Re
         <ChangeFacts tool={change.tool} args={change.args} refund={change.refund} />
       </header>
       <ol className="px-4">
-        <Line who="Shop rules" asks="Checked by code, not by the AI" sign={change.rules} />
+        <Line who="Policy rules" asks="Checked by code, not by the AI" sign={change.rules} />
         <Line who="Customer" asks="Must say yes to this exact change" sign={change.customer} />
         <Line
           who="Operator"

@@ -1,10 +1,12 @@
-export type Order = { order_id: string; status: string; total: number; items: string[] };
+export type AccountRecord = { id: string; status: string; total: number; items: string[] };
 export type Customer = {
   user_id: string;
   name: string;
   email: string;
   zip: string;
-  orders: Order[];
+  login: string;
+  membership?: string;
+  records: AccountRecord[];
   has_large_order: boolean;
 };
 export type ChatMessage = { role: "customer" | "agent"; text: string };
@@ -26,7 +28,7 @@ export type InboxItem = {
   id: number;
   thread_id: string;
   kind: "approval" | "handoff";
-  payload: Approval & { summary?: string };
+  payload: Approval & { summary?: string; client?: string };
   status: "pending" | "approved" | "denied" | "open" | "closed";
   note: string | null;
   created_at: string;
@@ -40,7 +42,8 @@ async function json<T>(response: Response): Promise<T> {
   return response.json() as Promise<T>;
 }
 
-export const getCustomers = () => fetch(`${BASE}/customers`).then(json<Customer[]>);
+export const getCustomers = (client: string) =>
+  fetch(`${BASE}/customers?client=${client}`).then(json<Customer[]>);
 
 export const getConversation = (threadId: string) =>
   fetch(`${BASE}/chat/${threadId}`).then(
@@ -57,12 +60,19 @@ export const decide = (id: number, approved: boolean, note: string) =>
   }).then(json<{ type: string; text?: string; steps: Step[] }>);
 
 /** POST a message and yield each server-sent event as it arrives. */
-export async function* sendMessage(threadId: string | null, message: string) {
+/** An error the visitor should read as is: rate limit, daily budget, message limit. */
+export class LimitError extends Error {}
+
+export async function* sendMessage(threadId: string | null, message: string, client: string) {
   const response = await fetch(`${BASE}/chat`, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ thread_id: threadId, message }),
+    body: JSON.stringify({ thread_id: threadId, message, client }),
   });
+  if ((response.status === 429 || response.status === 503) && !response.headers.get("x-vercel-error")) {
+    const body = await response.json().catch(() => ({}));
+    throw new LimitError(body.detail ?? "The demo is busy. Try again later.");
+  }
   if (!response.ok || !response.body) throw new Error(await response.text());
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
   let buffer = "";

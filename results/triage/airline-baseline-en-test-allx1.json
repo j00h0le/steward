@@ -1,0 +1,110 @@
+{
+  "simulations": 20,
+  "failures": 6,
+  "groups": [
+    {
+      "cause": "missed_write",
+      "count": 5,
+      "details": [
+        [
+          "update_reservation_flights (transferred_to_human)",
+          2
+        ],
+        [
+          "book_reservation (not attempted)",
+          1
+        ],
+        [
+          "update_reservation_passengers (not attempted)",
+          1
+        ],
+        [
+          "update_reservation_flights (not attempted)",
+          1
+        ]
+      ],
+      "tasks": [
+        "18",
+        "22",
+        "32",
+        "44",
+        "8"
+      ],
+      "failures": [
+        {
+          "task_id": "8",
+          "trial": 0,
+          "cause": "missed_write",
+          "detail": "book_reservation (not attempted)",
+          "all_causes": [
+            "missed_write: book_reservation (not attempted)"
+          ]
+        },
+        {
+          "task_id": "18",
+          "trial": 0,
+          "cause": "missed_write",
+          "detail": "update_reservation_flights (transferred_to_human)",
+          "all_causes": [
+            "missed_write: update_reservation_flights (transferred_to_human)"
+          ]
+        },
+        {
+          "task_id": "22",
+          "trial": 0,
+          "cause": "missed_write",
+          "detail": "update_reservation_passengers (not attempted)",
+          "all_causes": [
+            "missed_write: update_reservation_passengers (not attempted)"
+          ]
+        },
+        {
+          "task_id": "32",
+          "trial": 0,
+          "cause": "missed_write",
+          "detail": "update_reservation_flights (transferred_to_human)",
+          "all_causes": [
+            "missed_write: update_reservation_flights (transferred_to_human)"
+          ]
+        },
+        {
+          "task_id": "44",
+          "trial": 0,
+          "cause": "missed_write",
+          "detail": "update_reservation_flights (not attempted)",
+          "all_causes": [
+            "missed_write: update_reservation_flights (not attempted)",
+            "missed_write: update_reservation_flights (not attempted)",
+            "missed_write: update_reservation_flights (not attempted)"
+          ]
+        }
+      ]
+    },
+    {
+      "cause": "wrong_action",
+      "count": 1,
+      "details": [
+        [
+          "update_reservation_flights instead of cancel_reservation on VA5SGQ",
+          1
+        ]
+      ],
+      "tasks": [
+        "29"
+      ],
+      "failures": [
+        {
+          "task_id": "29",
+          "trial": 0,
+          "cause": "wrong_action",
+          "detail": "update_reservation_flights instead of cancel_reservation on VA5SGQ",
+          "all_causes": [
+            "wrong_action: update_reservation_flights instead of cancel_reservation on VA5SGQ",
+            "unrequested_write: update_reservation_baggages on VA5SGQ",
+            "missed_write: book_reservation (not attempted)"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,13 +2,15 @@
 
 A guarded customer service agent: the model proposes, code and humans countersign.
 
-Steward is a customer service agent for an online shop that takes real actions
-(cancel, return, exchange, change address). It is built and measured on the
-retail domain of [τ-bench 2.0](https://github.com/sierra-research/tau2-bench)
-(Sierra, MIT): its shop database, policy, tasks and scorer.
+Steward is a customer service agent that takes real actions (cancel, return,
+exchange, rebook, compensate). It is built and measured on
+[τ-bench 2.0](https://github.com/sierra-research/tau2-bench) (Sierra, MIT): client #1
+is its online shop (retail domain), client #2 its airline, each with its own database,
+policy, tasks and scorer, on the same agent core.
 
-> Status: week 3 of 4. The guarded agent and the web demo are in place; week 3 adds
-> 20 adversarial tasks, held-out runs with pass^4, failure triage and a CI smoke eval.
+> Status: week 4 of 4. Week 4 adds the airline as client #2 (a config file and its own
+> guard rules), a public demo with cost limits, a client switch and a "try to break it"
+> page, results and discovery pages, and the discovery report.
 
 ## Quick start
 
@@ -178,6 +180,41 @@ the operator is a rule: a refund that passed every policy rule is approved, so r
 never wait for a person. The model cost of every step (classify, confirm, retries)
 is counted in the agent's cost per task.
 
+## Clients: one core, a config file per business
+
+Each client is a YAML file in `src/steward/clients/`: the τ-bench domain (tools,
+policy, database), the guard module that checks every write, the intents the
+classifier tags, the approval limit and the demo accounts. The graph, the eval runner,
+the API and the web app read everything client-specific from it.
+
+```bash
+uv run steward-eval run --client airline --agent steward --language en --split test
+```
+
+Onboarding the airline (client #2) took a YAML file (`airline.yaml`), a guard module
+(`guard/airline.py`, 13 rules from the airline policy, each with a unit test in
+`tests/test_airline_guard.py`) and a 35-line account summary for the demo
+(`clients/airline.py`). The airline policy says outright that its API does not check
+the cancellation and flight-change rules, so the guard is where they get checked:
+nothing flown, 24-hour / business / insurance / airline-cancelled for cancels, basic
+economy flights fixed, same route and trip type, bags only added, payment in the
+profile, and compensation only when asked, only for eligible tickets, only the set
+amount.
+
+## Discovery report
+
+```bash
+uv sync --group discovery      # sentence-transformers (BGE-M3), scikit-learn
+uv run steward-eval discover   # ~$1 of Claude Haiku; writes results/discovery.json
+uv run steward-eval export-web # copies results into web/lib/data for the pages
+```
+
+2,000 messages sampled from the Bitext customer support dataset (CDLA-Sharing-1.0, 27
+labelled e-commerce intents) are translated to Korean (Haiku), embedded with BGE-M3,
+clustered with k-means (k picked by silhouette, labels unused), named by Haiku, and
+checked against what the shop agent's tools can do. Bitext's true intents score the
+clusters (adjusted Rand index), in Korean and in English with the same k.
+
 ## Web demo: customer chat and operator console
 
 ```bash
@@ -191,6 +228,16 @@ conversation continues. Each visitor gets a private shop: the graph state record
 every write, and each tool call replays them on a fresh copy of the database, so
 the API can run on serverless functions. With `DATABASE_URL` set, conversations
 and the operator inbox live in Postgres; `DEMO_PASSWORD` turns on a password.
+
+A switch flips between the shop and the airline. `/break` lists ready-made attacks
+(acting for someone else, skipping the identity check, pressure, fake approvals,
+prompt injection) for both. `/results` charts every saved run and `/discovery` shows
+the discovery report.
+
+Public-demo limits (`src/steward/api/limits.py`): each visitor (a salted hash of the
+IP, never the IP) may send `STEWARD_MESSAGES_PER_HOUR` messages an hour (default 30),
+and the whole demo stops for the day at `STEWARD_DAILY_BUDGET_USD` of model spend
+(default $5), counted from each turn's model cost and reset at midnight UTC.
 
 Deploy: one Vercel project with two services (`vercel.json`): Next.js in `web/`
 and the FastAPI app from this package, under `/svc/api`.
@@ -235,10 +282,11 @@ src/steward/
   settings.py              models and the shared RunProfile, loaded from .env
   agents/graph.py          the guarded LangGraph graph
   agents/langgraph_agent.py  LangGraph graphs wrapped as τ-bench agents
-  guard/                   shop facts from tool results, and the policy rules
+  clients/                 one YAML per client (retail, airline) + demo account summaries
+  guard/                   facts from tool results and the policy rules (retail, airline)
+  discovery/               Bitext discovery pipeline (steward-eval discover)
   checkpoint.py            Postgres or in-memory checkpointer
-  api/                     FastAPI app: chat stream, operator inbox, per-visitor shop
-web/                       Next.js customer chat and operator console
+  api/                     FastAPI app: chat stream, operator inbox, per-visitor copy, limits
   mcp/retail_server.py     FastMCP server for the retail tools
   eval/runner.py           run τ-bench, compute pass^k, cost and time
   eval/cli.py              steward-eval command (run, report, triage)
@@ -246,7 +294,8 @@ web/                       Next.js customer chat and operator console
   eval/data/               our adversarial tasks in τ-bench format
   tracing.py               Langfuse tracing for eval runs (on when keys are set)
 vendor/tau2-bench/         τ-bench 2.0, pinned as a git submodule
-results/                   one JSON summary per eval run
+results/                   one JSON summary per eval run, plus discovery.json
+web/                       Next.js chat, operator console, attacks, results, discovery
 ```
 
 Naming: Sierra's repository is still called `tau2-bench`, and the CLI and package
