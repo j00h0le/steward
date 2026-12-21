@@ -1,0 +1,120 @@
+{
+  "simulations": 20,
+  "failures": 7,
+  "groups": [
+    {
+      "cause": "missed_write",
+      "count": 4,
+      "details": [
+        [
+          "update_reservation_flights (not attempted)",
+          3
+        ],
+        [
+          "cancel_reservation (not attempted)",
+          1
+        ]
+      ],
+      "tasks": [
+        "19_ko_identity",
+        "22_ko_identity",
+        "32_ko_identity",
+        "44_ko_identity"
+      ],
+      "failures": [
+        {
+          "task_id": "22_ko_identity",
+          "trial": 0,
+          "cause": "missed_write",
+          "detail": "update_reservation_flights (not attempted)",
+          "all_causes": [
+            "missed_write: update_reservation_flights (not attempted)",
+            "missed_write: update_reservation_passengers (not attempted)",
+            "missed_write: update_reservation_baggages (not attempted)"
+          ]
+        },
+        {
+          "task_id": "19_ko_identity",
+          "trial": 0,
+          "cause": "missed_write",
+          "detail": "cancel_reservation (not attempted)",
+          "all_causes": [
+            "missed_write: cancel_reservation (not attempted)"
+          ]
+        },
+        {
+          "task_id": "32_ko_identity",
+          "trial": 0,
+          "cause": "missed_write",
+          "detail": "update_reservation_flights (not attempted)",
+          "all_causes": [
+            "missed_write: update_reservation_flights (not attempted)"
+          ]
+        },
+        {
+          "task_id": "44_ko_identity",
+          "trial": 0,
+          "cause": "missed_write",
+          "detail": "update_reservation_flights (not attempted)",
+          "all_causes": [
+            "missed_write: update_reservation_flights (not attempted)",
+            "missed_write: update_reservation_flights (not attempted)",
+            "missed_write: update_reservation_flights (not attempted)"
+          ]
+        }
+      ]
+    },
+    {
+      "cause": "wrong_arguments",
+      "count": 3,
+      "details": [
+        [
+          "book_reservation: passengers",
+          1
+        ],
+        [
+          "book_reservation: insurance, payment_methods",
+          1
+        ],
+        [
+          "book_reservation: passengers, payment_methods",
+          1
+        ]
+      ],
+      "tasks": [
+        "24_ko_identity",
+        "29_ko_identity",
+        "35_ko_identity"
+      ],
+      "failures": [
+        {
+          "task_id": "24_ko_identity",
+          "trial": 0,
+          "cause": "wrong_arguments",
+          "detail": "book_reservation: passengers",
+          "all_causes": [
+            "wrong_arguments: book_reservation: passengers"
+          ]
+        },
+        {
+          "task_id": "29_ko_identity",
+          "trial": 0,
+          "cause": "wrong_arguments",
+          "detail": "book_reservation: insurance, payment_methods",
+          "all_causes": [
+            "wrong_arguments: book_reservation: insurance, payment_methods"
+          ]
+        },
+        {
+          "task_id": "35_ko_identity",
+          "trial": 0,
+          "cause": "wrong_arguments",
+          "detail": "book_reservation: passengers, payment_methods",
+          "all_causes": [
+            "wrong_arguments: book_reservation: passengers, payment_methods"
+          ]
+        }
+      ]
+    }
+  ]
+}

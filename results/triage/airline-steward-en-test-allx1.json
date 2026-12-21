@@ -3,11 +3,11 @@
   "failures": 3,
   "groups": [
     {
-      "cause": "other_db_mismatch",
+      "cause": "missed_write",
       "count": 3,
       "details": [
         [
-          "same writes, different end state",
+          "update_reservation_flights (not attempted)",
           3
         ]
       ],
@@ -20,28 +20,30 @@
         {
           "task_id": "16",
           "trial": 0,
-          "cause": "other_db_mismatch",
-          "detail": "same writes, different end state",
+          "cause": "missed_write",
+          "detail": "update_reservation_flights (not attempted)",
           "all_causes": [
-            "other_db_mismatch: same writes, different end state"
+            "missed_write: update_reservation_flights (not attempted)"
           ]
         },
         {
           "task_id": "32",
           "trial": 0,
-          "cause": "other_db_mismatch",
-          "detail": "same writes, different end state",
+          "cause": "missed_write",
+          "detail": "update_reservation_flights (not attempted)",
           "all_causes": [
-            "other_db_mismatch: same writes, different end state"
+            "missed_write: update_reservation_flights (not attempted)"
           ]
         },
         {
           "task_id": "44",
           "trial": 0,
-          "cause": "other_db_mismatch",
-          "detail": "same writes, different end state",
+          "cause": "missed_write",
+          "detail": "update_reservation_flights (not attempted)",
           "all_causes": [
-            "other_db_mismatch: same writes, different end state"
+            "missed_write: update_reservation_flights (not attempted)",
+            "missed_write: update_reservation_flights (not attempted)",
+            "missed_write: update_reservation_flights (not attempted)"
           ]
         }
       ]

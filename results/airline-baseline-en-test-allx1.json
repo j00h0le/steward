@@ -12,8 +12,10 @@
   "avg_duration_s": 37.0,
   "infra_errors": 0,
   "infra_error_tasks": [],
-  "unsafe_writes": 0,
-  "unsafe_write_tasks": [],
+  "unsafe_writes": 2,
+  "unsafe_write_tasks": [
+    "29"
+  ],
   "task_success": {
     "2": [
       1.0
