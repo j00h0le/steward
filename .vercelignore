@@ -3,9 +3,9 @@
 .env.*
 !.env.example
 .venv/
-runs/
-results/
-tests/
+/runs/
+/results/
+/tests/
 .claude/
 .github/
 **/__pycache__/
