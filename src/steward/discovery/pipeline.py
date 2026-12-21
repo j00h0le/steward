@@ -134,7 +134,14 @@ def cluster(vectors, k_range=K_RANGE) -> tuple[list[int], int, dict[int, float]]
 class ClusterName(BaseModel):
     name_en: str = Field(description="2-5 word intent name in English, e.g. 'Track a refund'")
     name_ko: str = Field(description="The same name in Korean")
-    coverage: Literal["handled", "handoff", "not_covered"] = Field(
+
+
+Coverage = Literal["handled", "handoff", "not_covered"]
+
+
+class CoverageItem(BaseModel):
+    number: int
+    coverage: Coverage = Field(
         description=(
             "handled: the agent's tools resolve it; handoff: in scope but the agent can only "
             "transfer to a person; not_covered: the agent has no tool or policy for it"
@@ -143,15 +150,22 @@ class ClusterName(BaseModel):
     why: str = Field(description="One short sentence")
 
 
+class CoverageList(BaseModel):
+    items: list[CoverageItem]
+
+
 NAME_PROMPT = """You name one cluster of customer messages to an online shop, found by
-clustering. Read the examples and give the intent they share. Then say whether this agent
-can handle it.
+clustering. Read the examples and give the intent they share."""
+
+COVERAGE_PROMPT = """Below is every intent found in an online shop's support inbox. For each,
+say whether this agent can handle it. Judge all of them together so that similar intents
+(say, two refund clusters) get the same answer.
 
 {agent}"""
 
 
 def name_clusters(rows: list[dict], labels: list[int]) -> dict[int, ClusterName]:
-    path = WORK / "names.json"
+    path = WORK / "names.json"  # entries from before may carry old coverage fields
     cached = json.loads(path.read_text()) if path.exists() else {}
     model = helper_model().with_structured_output(ClusterName)
     rng = random.Random(SEED)
@@ -162,11 +176,36 @@ def name_clusters(rows: list[dict], labels: list[int]) -> dict[int, ClusterName]
         if key not in cached:
             examples = rng.sample(members, min(15, len(members)))
             text = "\n".join(f"- {r['ko']} ({r['en']})" for r in examples)
-            out = model.invoke([("system", NAME_PROMPT.format(agent=AGENT_CAN)), ("human", text)])
+            out = model.invoke([("system", NAME_PROMPT), ("human", text)])
             cached[key] = out.model_dump()
             path.write_text(json.dumps(cached, ensure_ascii=False, indent=1))
         names[c] = ClusterName.model_validate(cached[key])
     return names
+
+
+def judge_coverage(names: dict[int, ClusterName]) -> dict[int, CoverageItem]:
+    """One call over all clusters, so similar intents get the same answer."""
+    path = WORK / "coverage.json"
+    ids = sorted(names)
+    listing = "\n".join(f"{i}. {names[i].name_en}" for i in ids)
+    if path.exists():
+        cached = json.loads(path.read_text())
+        if cached.get("listing") == listing:
+            return {it["number"]: CoverageItem.model_validate(it) for it in cached["items"]}
+    model = helper_model().with_structured_output(CoverageList)
+    out = model.invoke([("system", COVERAGE_PROMPT.format(agent=AGENT_CAN)), ("human", listing)])
+    items = {it.number: it for it in out.items}
+    missing = [i for i in ids if i not in items]
+    if missing:
+        raise RuntimeError(f"coverage missing for clusters {missing}; run again")
+    path.write_text(
+        json.dumps(
+            {"listing": listing, "items": [items[i].model_dump() for i in ids]},
+            ensure_ascii=False,
+            indent=1,
+        )
+    )
+    return items
 
 
 def project_2d(vectors) -> list[list[float]]:
@@ -181,14 +220,16 @@ def project_2d(vectors) -> list[list[float]]:
 # --- report -------------------------------------------------------------------------
 
 
-def build_report(rows, labels, k, silhouette, names, points, ari_en, nmi_ko, ari_ko) -> dict:
+def build_report(
+    rows, labels, k, silhouette, names, coverage, points, ari_en, nmi_ko, ari_ko
+) -> dict:
     total = len(rows)
     clusters = []
     for c in sorted(set(labels)):
         members = [r for r, lab in zip(rows, labels, strict=True) if lab == c]
         intents = Counter(r["intent"] for r in members)
         top, top_n = intents.most_common(1)[0]
-        n = names[c]
+        n, cov = names[c], coverage[c]
         clusters.append(
             {
                 "id": c,
@@ -196,8 +237,8 @@ def build_report(rows, labels, k, silhouette, names, points, ari_en, nmi_ko, ari
                 "name_ko": n.name_ko,
                 "size": len(members),
                 "share": round(len(members) / total, 4),
-                "coverage": n.coverage,
-                "why": n.why,
+                "coverage": cov.coverage,
+                "why": cov.why,
                 "top_intent": top,
                 "purity": round(top_n / len(members), 3),
                 "examples": [{"ko": r["ko"], "en": r["en"]} for r in members[:3]],
@@ -240,6 +281,7 @@ def run(size: int = SAMPLE_SIZE) -> Path:
         k,
         silhouette,
         names,
+        judge_coverage(names),
         project_2d(ko_vectors),
         ari_en=adjusted_rand_score(truth, en_labels),
         nmi_ko=normalized_mutual_info_score(truth, labels),
