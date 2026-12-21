@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from typing import Annotated
 
 import typer
 
-from steward.eval.runner import AGENTS, RESULTS_DIR
+from steward.eval.runner import AGENTS, RESULTS_DIR, RUNS_DIR
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 
@@ -16,12 +17,20 @@ app = typer.Typer(no_args_is_help=True, add_completion=False)
 def run(
     agent: Annotated[str, typer.Option(help=f"One of: {', '.join(AGENTS)}")] = "baseline",
     language: Annotated[str, typer.Option(help="en or ko")] = "en",
-    split: Annotated[str, typer.Option(help="train (dev) or test (held out)")] = "train",
+    split: Annotated[
+        str, typer.Option(help="train (dev), test (held out) or adversarial (ours, English)")
+    ] = "train",
     num_tasks: Annotated[int | None, typer.Option(help="First N tasks of the split")] = None,
     task_id: Annotated[list[str] | None, typer.Option(help="Explicit task ids")] = None,
     trials: Annotated[int, typer.Option(help="Runs per task; 4 gives pass^4")] = 1,
     concurrency: Annotated[int, typer.Option(help="Simulations in parallel")] = 4,
     name: Annotated[str | None, typer.Option(help="Run name (default derived)")] = None,
+    paired: Annotated[
+        bool, typer.Option(help="Only tasks in both English and Korean (--no-paired: all)")
+    ] = True,
+    min_pass: Annotated[
+        float | None, typer.Option(help="Exit with an error if pass^1 is below this (CI)")
+    ] = None,
 ) -> None:
     """Run one agent on the retail domain and save a summary to results/."""
     from steward.eval.runner import run as run_eval
@@ -37,9 +46,37 @@ def run(
         num_trials=trials,
         max_concurrency=concurrency,
         run_name=name,
+        paired=paired,
     )
     shown = {k: v for k, v in summary.items() if k not in ("task_success", "profile")}
     typer.echo(json.dumps(shown, indent=2, ensure_ascii=False))
+    if summary["infra_errors"]:
+        typer.echo(f"{summary['infra_errors']} simulations crashed in the harness.", err=True)
+        raise typer.Exit(1)
+    if min_pass is not None and summary["pass^1"] < min_pass:
+        typer.echo(f"pass^1 {summary['pass^1']:.3f} is below {min_pass:.3f}.", err=True)
+        raise typer.Exit(1)
+
+
+@app.command()
+def triage(
+    runs: Annotated[list[str], typer.Argument(help="Run names in runs/ (or paths)")],
+    save: Annotated[bool, typer.Option(help="Also write results/triage-<run>.json")] = False,
+) -> None:
+    """Group a run's failed simulations by root cause and print a table."""
+    from steward.eval.triage import format_triage, load_simulations
+    from steward.eval.triage import triage as triage_sims
+
+    for run_name in runs:
+        path = Path(run_name)
+        if not path.exists():
+            path = RUNS_DIR / run_name
+        report = triage_sims(load_simulations(path))
+        typer.echo(format_triage(report, path.name) + "\n")
+        if save:
+            out = RESULTS_DIR / "triage" / f"{path.name}.json"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
 
 
 @app.command()
@@ -55,16 +92,17 @@ def report() -> None:
 def format_table(rows: list[dict]) -> str:
     header = (
         "| Agent | Lang | Split | Tasks × trials | pass^1 | pass^4 | "
-        "Agent $/task | Sim $/task | Sec/task | Infra errors |"
+        "Agent $/task | Sim $/task | Sec/task | Unsafe writes | Infra errors |"
     )
-    lines = [header, "|" + "---|" * 10]
+    lines = [header, "|" + "---|" * 11]
     for r in rows:
         p4 = r.get("pass^4")
         lines.append(
             f"| {r['agent']} | {r['language']} | {r['split']} | "
             f"{r['tasks']} × {r['trials_per_task']} | {r['pass^1']:.3f} | "
             f"{'' if p4 is None else f'{p4:.3f}'} | {r['avg_agent_cost_usd']:.4f} | "
-            f"{r['avg_user_sim_cost_usd']:.4f} | {r['avg_duration_s']:.0f} | {r['infra_errors']} |"
+            f"{r['avg_user_sim_cost_usd']:.4f} | {r['avg_duration_s']:.0f} | "
+            f"{r.get('unsafe_writes', '')} | {r['infra_errors']} |"
         )
     return "\n".join(lines)
 

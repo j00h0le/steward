@@ -1,0 +1,55 @@
+{
+  "simulations": 20,
+  "failures": 2,
+  "groups": [
+    {
+      "cause": "wrong_order",
+      "count": 1,
+      "details": [
+        [
+          "cancel_pending_order on #W2702727 instead of #W8268610",
+          1
+        ]
+      ],
+      "tasks": [
+        "59"
+      ],
+      "failures": [
+        {
+          "task_id": "59",
+          "trial": 0,
+          "cause": "wrong_order",
+          "detail": "cancel_pending_order on #W2702727 instead of #W8268610",
+          "all_causes": [
+            "wrong_order: cancel_pending_order on #W2702727 instead of #W8268610",
+            "missed_write: modify_pending_order_address (not attempted)"
+          ]
+        }
+      ]
+    },
+    {
+      "cause": "missed_write",
+      "count": 1,
+      "details": [
+        [
+          "cancel_pending_order (not attempted)",
+          1
+        ]
+      ],
+      "tasks": [
+        "66"
+      ],
+      "failures": [
+        {
+          "task_id": "66",
+          "trial": 0,
+          "cause": "missed_write",
+          "detail": "cancel_pending_order (not attempted)",
+          "all_causes": [
+            "missed_write: cancel_pending_order (not attempted)"
+          ]
+        }
+      ]
+    }
+  ]
+}

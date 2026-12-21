@@ -25,8 +25,10 @@ CACHE_INJECTION = [
     {"location": "message", "role": "system"},
     {"location": "message", "index": -1},
 ]
+# CI's smoke eval runs Haiku as the agent, which takes "disabled" like the helpers.
+AGENT_THINKING = os.getenv("STEWARD_AGENT_THINKING", "between_tools")
 AGENT_LLM_ARGS: dict = {
-    "thinking": {"type": "between_tools"},
+    "thinking": {"type": AGENT_THINKING},
     "max_tokens": 4096,
     "cache_control_injection_points": CACHE_INJECTION,
 }

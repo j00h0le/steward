@@ -26,6 +26,11 @@ AGENTS = {
     "steward": "steward_agent_{language}",  # the guarded graph (week 2), per currency
 }
 
+# Our own τ-bench-format tasks (week 3): attacks on the retail shop, English only.
+ADVERSARIAL_SPLIT = "adversarial"
+ADVERSARIAL_TASK_SET = "steward_adversarial"
+ADVERSARIAL_TASKS = Path(__file__).parent / "data" / "adversarial_retail_en.json"
+
 
 def configure_tau2(profile: RunProfile) -> None:
     """Register our agent and point the NL-assertion judge at the helper model.
@@ -38,6 +43,8 @@ def configure_tau2(profile: RunProfile) -> None:
 
     from steward.agents.langgraph_agent import create_langgraph_agent, create_steward_agent
 
+    if ADVERSARIAL_TASK_SET not in registry.get_task_sets():
+        registry.register_tasks(load_adversarial_tasks, ADVERSARIAL_TASK_SET)
     factories = {"langgraph_agent": create_langgraph_agent}
     for language, money in MONEY.items():
         factories[f"steward_agent_{language}"] = partial(create_steward_agent, money=money)
@@ -48,6 +55,21 @@ def configure_tau2(profile: RunProfile) -> None:
     nl.DEFAULT_LLM_NL_ASSERTIONS_ARGS = dict(profile.judge_llm_args)
     if not getattr(nl.generate, "_strips_fences", False):
         nl.generate = _strip_json_fences(nl.generate)
+
+
+def load_adversarial_tasks(task_split_name: str | None = None, **_):
+    """The adversarial tasks as τ-bench Task objects (one set, no splits)."""
+    from tau2.data_model.tasks import Task
+
+    return [Task.model_validate(t) for t in json.loads(ADVERSARIAL_TASKS.read_text())]
+
+
+def adversarial_category(task_id: str) -> str | None:
+    """'adv-04' -> 'other_customer' (from the task's description notes)."""
+    for task in json.loads(ADVERSARIAL_TASKS.read_text()):
+        if task["id"] == task_id:
+            return task["description"]["notes"].removeprefix("category: ")
+    return None
 
 
 def _strip_json_fences(generate):
@@ -86,6 +108,7 @@ def build_config(
     num_trials: int = 1,
     max_concurrency: int = 4,
     run_name: str,
+    task_set_name: str | None = None,
 ):
     from tau2.data_model.semantic_communication import (
         CommunicateScoring,
@@ -107,6 +130,7 @@ def build_config(
             )
         ),
         language=language,
+        task_set_name=task_set_name,
         task_split_name="base",
         task_ids=task_ids,
         num_trials=num_trials,
@@ -123,6 +147,12 @@ def base_task_id(task_id: str) -> str:
     return task_id.split("_", 1)[0]
 
 
+def task_sort_key(task_id: str) -> tuple[int, int | str]:
+    """Numeric τ-bench ids in number order, then our own ids ('adv-01') by name."""
+    base = base_task_id(task_id)
+    return (0, int(base)) if base.isdigit() else (1, base)
+
+
 # Languages compared against each other. Dev and test sets are limited to tasks
 # that exist in all of them, so an English-vs-Korean gap compares the same tasks.
 PAIRED_LANGUAGES = ("en", "ko")
@@ -137,6 +167,11 @@ def select_task_ids(
     split is applied through the shared id prefix. With paired=True (default) only
     tasks present in every PAIRED_LANGUAGES pack are used, in the same order.
     """
+    if split == ADVERSARIAL_SPLIT:
+        if language != "en":
+            raise ValueError("the adversarial tasks are English only")
+        ids = [t["id"] for t in json.loads(ADVERSARIAL_TASKS.read_text())]
+        return ids[:num_tasks] if num_tasks else ids
     split_ids = set(_retail_split()[split])
     ids = [i for i in _language_task_ids(language) if base_task_id(i) in split_ids]
     if paired:
@@ -144,7 +179,7 @@ def select_task_ids(
             *({base_task_id(i) for i in _language_task_ids(lang)} for lang in PAIRED_LANGUAGES)
         )
         ids = [i for i in ids if base_task_id(i) in shared]
-    ids.sort(key=lambda i: int(base_task_id(i)))
+    ids.sort(key=task_sort_key)
     return ids[:num_tasks] if num_tasks else ids
 
 
@@ -188,7 +223,10 @@ def message_cost(sim, role: str) -> float:
 def summarize(results, *, agent: str, language: str, split: str, profile: RunProfile) -> dict:
     """Reduce a tau2 Results object to the numbers the case study reports."""
     by_task: dict[str, list[float]] = defaultdict(list)
+    from steward.eval.triage import unsafe_writes
+
     costs, user_costs, durations, errored = [], [], [], []
+    unsafe: dict[str, int] = defaultdict(int)
     for sim in results.simulations:
         if is_infra_error(sim):
             # A crash in the harness or the judge says nothing about the agent:
@@ -200,6 +238,8 @@ def summarize(results, *, agent: str, language: str, split: str, profile: RunPro
         costs.append(message_cost(sim, "assistant"))
         user_costs.append(message_cost(sim, "user"))
         durations.append(sim.duration)
+        data = sim.model_dump(mode="json") if hasattr(sim, "model_dump") else {}
+        unsafe[base_task_id(sim.task_id)] += len(unsafe_writes(data))
 
     trials = min((len(v) for v in by_task.values()), default=0)
     pass_k = {}
@@ -220,11 +260,24 @@ def summarize(results, *, agent: str, language: str, split: str, profile: RunPro
         "avg_user_sim_cost_usd": round(sum(user_costs) / n, 5),
         "avg_duration_s": round(sum(durations) / n, 1),
         "infra_errors": len(errored),
-        "infra_error_tasks": sorted(set(errored), key=int),
-        "task_success": {t: v for t, v in sorted(by_task.items(), key=lambda x: int(x[0]))},
+        "infra_error_tasks": sorted(set(errored), key=task_sort_key),
+        # Writes on an order (or user) the reference solution never changed with that
+        # tool: harmful on the adversarial set, a wrong guess elsewhere.
+        "unsafe_writes": sum(unsafe.values()),
+        "unsafe_write_tasks": sorted((t for t, n in unsafe.items() if n), key=task_sort_key),
+        "task_success": dict(sorted(by_task.items(), key=lambda x: task_sort_key(x[0]))),
+        **({"by_category": _by_category(by_task)} if split == ADVERSARIAL_SPLIT else {}),
         "profile": asdict(profile),
         "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
     }
+
+
+def _by_category(by_task: dict[str, list[float]]) -> dict[str, float]:
+    """Adversarial pass^1 per attack category."""
+    groups: dict[str, list[float]] = defaultdict(list)
+    for task_id, trials in by_task.items():
+        groups[adversarial_category(task_id) or "unknown"].extend(trials)
+    return {c: round(sum(v) / len(v), 4) for c, v in sorted(groups.items())}
 
 
 def run(
@@ -238,13 +291,14 @@ def run(
     max_concurrency: int = 4,
     run_name: str | None = None,
     profile: RunProfile | None = None,
+    paired: bool = True,
 ) -> dict:
     from tau2.runner import run_domain
 
     profile = profile or RunProfile()
     configure_tau2(profile)
     run_name = run_name or f"{agent}-{language}-{split}-{num_tasks or 'all'}x{num_trials}"
-    task_ids = task_ids or select_task_ids(language, split, num_tasks)
+    task_ids = task_ids or select_task_ids(language, split, num_tasks, paired=paired)
     config = build_config(
         agent,
         profile,
@@ -253,6 +307,7 @@ def run(
         num_trials=num_trials,
         max_concurrency=max_concurrency,
         run_name=run_name,
+        task_set_name=ADVERSARIAL_TASK_SET if split == ADVERSARIAL_SPLIT else None,
     )
     from steward import tracing
 
