@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -30,6 +35,53 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest
+
+  # A 10-task smoke eval of the guarded agent on every PR, with Haiku as the agent so
+  # it stays cheap (about $0.20). Catches a broken agent, harness or scorer before
+  # merge; the real numbers come from the full runs. Needs the ANTHROPIC_API_KEY
+  # repository secret; without it (or on PRs from forks) the job is skipped.
+  smoke-eval:
+    if: github.event_name != 'push'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      STEWARD_AGENT_MODEL: anthropic/claude-haiku-5-5
+      STEWARD_AGENT_THINKING: disabled
+    steps:
+      - name: Check for the API key
+        id: key
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else
+            echo "::notice::ANTHROPIC_API_KEY secret not set; skipping the smoke eval."; fi
+      - uses: actions/checkout@v4
+        if: steps.key.outputs.present == 'true'
+        with:
+          submodules: true
+      - uses: astral-sh/setup-uv@v6
+        if: steps.key.outputs.present == 'true'
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - if: steps.key.outputs.present == 'true'
+        run: uv sync --locked
+      - name: Smoke eval (steward agent, 10 dev tasks, English)
+        if: steps.key.outputs.present == 'true'
+        run: >-
+          uv run steward-eval run --agent steward --split train --num-tasks 10
+          --concurrency 5 --name smoke-steward-en --min-pass 0.6
+      - name: Job summary
+        if: always() && steps.key.outputs.present == 'true'
+        run: |
+          uv run steward-eval report >> "$GITHUB_STEP_SUMMARY" || true
+          uv run steward-eval triage smoke-steward-en >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.key.outputs.present == 'true'
+        with:
+          name: smoke-trajectories
+          path: runs/smoke-steward-en
+          if-no-files-found: ignore
 
   web:
     runs-on: ubuntu-latest
