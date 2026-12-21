@@ -1,0 +1,53 @@
+[project]
+name = "steward"
+version = "0.1.0"
+description = "A guarded customer service agent on the τ²-bench retail domain."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = [
+    "tau2",
+    "langgraph==1.3.5",
+    "langchain-anthropic==1.9.2",
+    "langchain-mcp-adapters==0.3.2",
+    "fastmcp==3.4.16",  # 4.x needs mcp 2.x; langchain-mcp-adapters 0.3.2 needs mcp<2
+    "langfuse==5.3.0",
+    "python-dotenv>=1.0.0",
+    "typer>=0.12.5",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.5",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.9.1",
+]
+
+[project.scripts]
+steward-eval = "steward.eval.cli:app"
+steward-mcp = "steward.mcp.retail_server:main"
+
+[tool.uv.sources]
+# τ²-bench is pinned as a git submodule so its data/ folder ships with it.
+tau2 = { path = "vendor/tau2-bench", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/steward"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["vendor"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = ["live_api: calls paid model APIs (run with -m live_api)"]
+addopts = "-m 'not live_api'"
