@@ -84,9 +84,23 @@ def triage(
 
 
 @app.command()
+def discover(
+    size: Annotated[int, typer.Option(help="Bitext messages to sample")] = 2000,
+) -> None:
+    """Cluster Bitext support messages (in Korean) into intents: results/discovery.json."""
+    from steward.discovery.pipeline import run as run_discovery
+
+    typer.echo(f"Wrote {run_discovery(size)}")
+
+
+@app.command()
 def report() -> None:
     """Print every saved summary as a Markdown table."""
-    rows = [json.loads(p.read_text()) for p in sorted(RESULTS_DIR.glob("*.json"))]
+    rows = [
+        json.loads(p.read_text())
+        for p in sorted(RESULTS_DIR.glob("*.json"))
+        if p.name != "discovery.json"
+    ]
     if not rows:
         typer.echo("No results yet. Run `steward-eval run` first.")
         raise typer.Exit()
@@ -95,14 +109,14 @@ def report() -> None:
 
 def format_table(rows: list[dict]) -> str:
     header = (
-        "| Agent | Lang | Split | Tasks × trials | pass^1 | pass^4 | "
+        "| Client | Agent | Lang | Split | Tasks × trials | pass^1 | pass^4 | "
         "Agent $/task | Sim $/task | Sec/task | Unsafe writes | Infra errors |"
     )
-    lines = [header, "|" + "---|" * 11]
+    lines = [header, "|" + "---|" * 12]
     for r in rows:
         p4 = r.get("pass^4")
         lines.append(
-            f"| {r['agent']} | {r['language']} | {r['split']} | "
+            f"| {r.get('client', 'retail')} | {r['agent']} | {r['language']} | {r['split']} | "
             f"{r['tasks']} × {r['trials_per_task']} | {r['pass^1']:.3f} | "
             f"{'' if p4 is None else f'{p4:.3f}'} | {r['avg_agent_cost_usd']:.4f} | "
             f"{r['avg_user_sim_cost_usd']:.4f} | {r['avg_duration_s']:.0f} | "

@@ -25,6 +25,12 @@ dev = [
     "ruff>=0.9.1",
 ]
 
+discovery = [
+    # steward-eval discover: BGE-M3 embeddings and clustering for the discovery report
+    "sentence-transformers>=5.0",
+    "scikit-learn>=1.7",
+]
+
 [project.scripts]
 steward-eval = "steward.eval.cli:app"
 steward-mcp = "steward.mcp.retail_server:main"
