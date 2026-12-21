@@ -7,8 +7,8 @@ Steward is a customer service agent for an online shop that takes real actions
 retail domain of [τ-bench 2.0](https://github.com/sierra-research/tau2-bench)
 (Sierra, MIT): its shop database, policy, tasks and scorer.
 
-> Status: week 1 of 4. Scaffold, τ-bench baseline, LangGraph agent wrapper and
-> MCP server are in place. The policy guard and operator approval come in week 2.
+> Status: week 2 of 4. The guarded agent (policy guard, confirmation check,
+> operator approval with a Postgres checkpointer) is in place. The web app comes next.
 
 ## Quick start
 
@@ -32,6 +32,9 @@ uv run steward-eval run --agent baseline --language ko --split train --num-tasks
 # our LangGraph agent on one task (the wrapper smoke test)
 uv run steward-eval run --agent langgraph --task-id 0 --concurrency 1
 
+# the guarded agent on the same 20 dev tasks
+uv run steward-eval run --agent steward --language en --split train --num-tasks 20
+
 # print every saved result as a table
 uv run steward-eval report
 ```
@@ -49,6 +52,60 @@ with the public τ-bench leaderboard**.
 pack publishes 50 tasks without a split, so the English split is applied through
 the shared task id (28 train / 22 test). Dev and test sets use only tasks that
 exist in both languages, so English and Korean scores cover the same tasks.
+
+## The guarded agent
+
+```
+authenticate -> classify -> plan -> guard -> confirm -> approve -> execute
+                             ^        |          |          |
+                             +--------+----------+----------+   (blocked: back to the model)
+                            plan -> respond -> reply to the customer
+```
+
+The model (Claude Sonnet) proposes; code and people countersign. Reads run straight
+away. Every write tool call goes through:
+
+1. **Policy guard** (`src/steward/guard/`): plain-code rules from τ-bench's retail
+   policy, each a pure function with its own unit test (`tests/test_guard.py`):
+   customer authenticated, order looked up and owned by that customer, status allows
+   the action (and only one change per order), allowed cancel reason, items in the
+   order, swaps keep the product type, payment method is the customer's, return
+   refunds go to the original method or a gift card, gift cards cover the amount,
+   and a return-or-exchange choice when the customer asked for both on one order.
+   The guard checks facts read from tool results, never the model's own claims.
+2. **Confirmation check**: Claude Haiku reads the agent's last summary and the
+   customer's reply and checks they said yes to this exact change.
+3. **Operator approval**: refunds over `STEWARD_APPROVAL_LIMIT_USD` (default $1,000)
+   pause with LangGraph's `interrupt()` until an operator approves or denies.
+   With `DATABASE_URL` set (Postgres, e.g. Neon), paused runs survive restarts.
+   Amounts follow the shop's currency (the Korean pack prices in won).
+
+A blocked or unconfirmed call goes back to the model as a tool error, so the
+customer gets an explanation instead of a silent failure. Before a reply goes out,
+the respond step checks it states the total refunded so far, and asks the model to
+add it if missing.
+
+In benchmark runs τ-bench executes the approved call against its own database, and
+the operator is a rule: a refund that passed every policy rule is approved, so runs
+never wait for a person. The model cost of every step (classify, confirm, retries)
+is counted in the agent's cost per task.
+
+## Web demo: customer chat and operator console
+
+```bash
+uv run uvicorn steward.api.app:app --port 8000     # API (reads .env)
+cd web && npm install && npm run dev               # http://localhost:3000
+```
+
+Pick a test customer, chat as them, and watch each graph step in the side panel.
+A refund over the limit pauses the chat; approve or deny it at `/operator`, and the
+conversation continues. Each visitor gets a private shop: the graph state records
+every write, and each tool call replays them on a fresh copy of the database, so
+the API can run on serverless functions. With `DATABASE_URL` set, conversations
+and the operator inbox live in Postgres; `DEMO_PASSWORD` turns on a password.
+
+Deploy: one Vercel project with two services (`vercel.json`): Next.js in `web/`
+and the FastAPI app from this package, under `/svc/api`.
 
 ## Tracing (Langfuse)
 
@@ -88,7 +145,12 @@ Try: "Find the user with email noah.brown7922@example.com and show their orders.
 ```
 src/steward/
   settings.py              models and the shared RunProfile, loaded from .env
-  agents/langgraph_agent.py  LangGraph graph wrapped as a τ-bench agent
+  agents/graph.py          the guarded LangGraph graph
+  agents/langgraph_agent.py  LangGraph graphs wrapped as τ-bench agents
+  guard/                   shop facts from tool results, and the policy rules
+  checkpoint.py            Postgres or in-memory checkpointer
+  api/                     FastAPI app: chat stream, operator inbox, per-visitor shop
+web/                       Next.js customer chat and operator console
   mcp/retail_server.py     FastMCP server for the retail tools
   eval/runner.py           run τ-bench, compute pass^k, cost and time
   eval/cli.py              steward-eval command
@@ -103,7 +165,7 @@ the first with the Korean tasks.
 
 ## Stack
 
-Python 3.12 · τ-bench 2.0 · LangGraph 1.3.5 · langchain-anthropic 1.9.2 ·
+Python 3.12 · τ-bench 2.0 · LangGraph 1.3.5 (+ Postgres checkpointer 3.3) · langchain-anthropic 1.9.2 ·
 FastMCP 3.4 · langchain-mcp-adapters 0.3.2 · Langfuse · pytest, ruff, GitHub Actions · uv
 
 FastMCP is on 3.4, not 4.x: FastMCP 4 needs `mcp` 2.x, while
