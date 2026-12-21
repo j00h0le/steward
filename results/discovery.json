@@ -27,9 +27,9 @@
  },
  "normalized_mutual_info_ko": 0.873,
  "coverage_share": {
-  "handoff": 0.278,
-  "handled": 0.325,
-  "not_covered": 0.398
+  "handled": 0.316,
+  "not_covered": 0.491,
+  "handoff": 0.193
  },
  "clusters": [
   {
@@ -38,8 +38,8 @@
    "name_ko": "환불 정책 및 진행 상황 문의",
    "size": 122,
    "share": 0.061,
-   "coverage": "handoff",
-   "why": "Customers ask about refund eligibility, policy, request steps, and refund status/timing; the agent has no policy-lookup or refund-tracking tool, so it can only look up orders and transfer to a human for refund questions.",
+   "coverage": "handled",
+   "why": "Refund status for returned/exchanged items falls within the return/exchange tools.",
    "top_intent": "check_refund_policy",
    "purity": 0.623,
    "examples": [
@@ -64,7 +64,7 @@
    "size": 119,
    "share": 0.0595,
    "coverage": "handled",
-   "why": "Customers asking to change or add a shipping address are covered by the agent's ability to change a pending order's shipping address and the customer's default address.",
+   "why": "The agent can update a pending order's shipping address.",
    "top_intent": "change_shipping_address",
    "purity": 0.504,
    "examples": [
@@ -88,8 +88,8 @@
    "name_ko": "배송 도착 예정일 확인",
    "size": 78,
    "share": 0.039,
-   "coverage": "handled",
-   "why": "The agent can look up the customer's orders and product details, which should include shipping status and expected delivery information to answer when an item will arrive.",
+   "coverage": "not_covered",
+   "why": "No delivery ETA tool is listed; only order status lookup exists, which is a different intent.",
    "top_intent": "delivery_period",
    "purity": 0.987,
    "examples": [
@@ -114,7 +114,7 @@
    "size": 77,
    "share": 0.0385,
    "coverage": "handoff",
-   "why": "Customers want to report signup/registration errors, which the agent has no tool to log or fix, so it can only transfer them to a human agent.",
+   "why": "Signup errors are outside its tools and should go to a person.",
    "top_intent": "registration_problems",
    "purity": 0.987,
    "examples": [
@@ -139,7 +139,7 @@
    "size": 72,
    "share": 0.036,
    "coverage": "handoff",
-   "why": "Customers want to formally lodge a complaint or claim against the company, which is a general grievance process beyond the agent's order tools, so it should be transferred to a human agent.",
+   "why": "Complaints should be transferred to a human with a summary.",
    "top_intent": "complaint",
    "purity": 1.0,
    "examples": [
@@ -163,8 +163,8 @@
    "name_ko": "리베이트·환급 요청",
    "size": 72,
    "share": 0.036,
-   "coverage": "not_covered",
-   "why": "Customers ask to request rebates, reimbursements, or compensation and check their status, but the agent has no tool or policy for rebates, rewards, or compensation payouts; its refund-like actions are limited to returns and exchanges of delivered items.",
+   "coverage": "handled",
+   "why": "Rebate or refund requests on delivered items are covered by the return tools.",
    "top_intent": "get_refund",
    "purity": 0.486,
    "examples": [
@@ -189,7 +189,7 @@
    "size": 70,
    "share": 0.035,
    "coverage": "handled",
-   "why": "The agent can look up orders by customer and order details, which covers checking current status, shipping progress, and ETA for a given order number.",
+   "why": "The agent can look up orders and their status.",
    "top_intent": "track_order",
    "purity": 0.986,
    "examples": [
@@ -214,7 +214,7 @@
    "size": 69,
    "share": 0.0345,
    "coverage": "not_covered",
-   "why": "The messages ask to open or create a new account (often with unfilled template placeholders), but the agent's tools only find existing customers and manage orders, addresses, and payment methods, with no tool to create accounts.",
+   "why": "The agent cannot open new accounts.",
    "top_intent": "create_account",
    "purity": 0.522,
    "examples": [
@@ -239,7 +239,7 @@
    "size": 69,
    "share": 0.0345,
    "coverage": "handled",
-   "why": "The agent can change a pending order's items (add/remove/swap) and can handle exchanges of delivered items, so these requests are within its tools.",
+   "why": "The agent can change items, address or payment on a pending order.",
    "top_intent": "change_order",
    "purity": 0.986,
    "examples": [
@@ -264,7 +264,7 @@
    "size": 68,
    "share": 0.034,
    "coverage": "not_covered",
-   "why": "Customers ask which payment methods the shop accepts in general; none of the agent's tools list store-wide accepted payment options (payment method changes apply only to a pending order).",
+   "why": "No tool or policy lookup for accepted payment methods is listed.",
    "top_intent": "check_payment_methods",
    "purity": 1.0,
    "examples": [
@@ -289,7 +289,7 @@
    "size": 68,
    "share": 0.034,
    "coverage": "handoff",
-   "why": "Customers want to talk or chat with a live human agent; the agent can't connect to a live channel itself but can transfer the customer to a human with a summary.",
+   "why": "The agent can transfer to a live human agent.",
    "top_intent": "contact_human_agent",
    "purity": 0.926,
    "examples": [
@@ -314,7 +314,7 @@
    "size": 66,
    "share": 0.033,
    "coverage": "not_covered",
-   "why": "The agent's tools cover orders, products, profile, and addresses, but nothing manages newsletter subscriptions, so it can't sign up or cancel a customer.",
+   "why": "No newsletter subscription tool exists.",
    "top_intent": "newsletter_subscription",
    "purity": 1.0,
    "examples": [
@@ -339,7 +339,7 @@
    "size": 63,
    "share": 0.0315,
    "coverage": "not_covered",
-   "why": "Customers want to reset or recover their account password or access key, but the agent's tools only cover finding accounts, orders, addresses, and payment methods, with no credential reset or recovery function.",
+   "why": "The agent has no tool to reset passwords or access keys.",
    "top_intent": "recover_password",
    "purity": 1.0,
    "examples": [
@@ -364,7 +364,7 @@
    "size": 63,
    "share": 0.0315,
    "coverage": "handoff",
-   "why": "The agent has no tool to log or investigate payment failures or errors, so it can only transfer the customer to a human agent with a summary.",
+   "why": "Payment problems are outside the agent's tools and must be transferred to a person.",
    "top_intent": "payment_issue",
    "purity": 1.0,
    "examples": [
@@ -389,7 +389,7 @@
    "size": 63,
    "share": 0.0315,
    "coverage": "handled",
-   "why": "Customers ask for help cancelling a specific order by number, which the agent can do for pending orders with its cancel-order tool.",
+   "why": "The agent can cancel a pending order.",
    "top_intent": "cancel_order",
    "purity": 0.921,
    "examples": [
@@ -413,8 +413,8 @@
    "name_ko": "계정 정보 수정",
    "size": 62,
    "share": 0.031,
-   "coverage": "handled",
-   "why": "The agent can look up the customer's profile and change the default address, but it has no tool to edit other profile fields such as name or contact details, so coverage is partial and the cluster is best treated as handled only for what the tools support.",
+   "coverage": "not_covered",
+   "why": "The agent cannot edit account profile details beyond viewing the profile.",
    "top_intent": "edit_account",
    "purity": 1.0,
    "examples": [
@@ -439,7 +439,7 @@
    "size": 61,
    "share": 0.0305,
    "coverage": "not_covered",
-   "why": "Customers want to find, view, download, or have emailed an invoice/receipt from a named sender, but the agent's tools only cover orders, products, profiles, cancellations, changes, returns and exchanges, with no invoice or document retrieval tool.",
+   "why": "No invoice retrieval tool is available.",
    "top_intent": "check_invoice",
    "purity": 0.508,
    "examples": [
@@ -463,8 +463,8 @@
    "name_ko": "상품·서비스 리뷰 및 피드백 제출",
    "size": 61,
    "share": 0.0305,
-   "coverage": "not_covered",
-   "why": "Customers want to leave reviews, comments, or feedback on products or services, but the agent has no tool to submit or store reviews and no policy for it; it is not an order or account action.",
+   "coverage": "handoff",
+   "why": "Feedback can only be passed on by transferring to a human.",
    "top_intent": "review",
    "purity": 1.0,
    "examples": [
@@ -488,8 +488,8 @@
    "name_ko": "새 상품 주문 도움 요청",
    "size": 57,
    "share": 0.0285,
-   "coverage": "handoff",
-   "why": "Customers want guidance on buying several products, but the agent has no tool to create new orders; it can only modify or cancel pending orders, so it should transfer to a human for new purchases.",
+   "coverage": "not_covered",
+   "why": "The agent cannot place new orders; it only modifies pending ones.",
    "top_intent": "place_order",
    "purity": 1.0,
    "examples": [
@@ -514,7 +514,7 @@
    "size": 53,
    "share": 0.0265,
    "coverage": "handled",
-   "why": "Customers ask for a refund, rebate, or reimbursement of an amount they paid, and the agent can return or exchange delivered items and cancel or modify pending orders to address this.",
+   "why": "Refund or rebate requests on delivered items can go through the return/exchange tools.",
    "top_intent": "track_refund",
    "purity": 0.547,
    "examples": [
@@ -538,8 +538,8 @@
    "name_ko": "계정 해지/삭제 문의",
    "size": 52,
    "share": 0.026,
-   "coverage": "handoff",
-   "why": "Customers ask how to close or delete a gold, standard, pro, or premium account, but the agent has no tool to cancel or delete accounts, only orders, so it can only transfer to a human.",
+   "coverage": "not_covered",
+   "why": "The agent cannot close or delete account tiers.",
    "top_intent": "delete_account",
    "purity": 1.0,
    "examples": [
@@ -564,7 +564,7 @@
    "size": 50,
    "share": 0.025,
    "coverage": "not_covered",
-   "why": "The messages are about opening, switching to, or using standard/pro/freemium membership account tiers, which is not part of the shop-order tools (orders, products, addresses, returns, payment) this agent has.",
+   "why": "The agent has no tool to change account tiers.",
    "top_intent": "switch_account",
    "purity": 0.66,
    "examples": [
@@ -589,7 +589,7 @@
    "size": 46,
    "share": 0.023,
    "coverage": "not_covered",
-   "why": "The agent's tools cover orders, products, addresses, and profile lookup, but none create, upgrade, modify, cancel, or delete membership/account tiers (platinum, gold, premium), so the agent can only transfer, not resolve.",
+   "why": "The agent cannot manage platinum or premium account tiers.",
    "top_intent": "create_account",
    "purity": 0.391,
    "examples": [
@@ -614,7 +614,7 @@
    "size": 46,
    "share": 0.023,
    "coverage": "not_covered",
-   "why": "Customers ask about early termination, cancellation and withdrawal fees, which are financial-account charges; the shop agent has no tool or policy for fee lookups on such accounts.",
+   "why": "No early termination or withdrawal fee information is available.",
    "top_intent": "check_cancellation_fee",
    "purity": 1.0,
    "examples": [
@@ -638,8 +638,8 @@
    "name_ko": "이용 가능한 배송 옵션 확인",
    "size": 45,
    "share": 0.0225,
-   "coverage": "handled",
-   "why": "Customers ask what delivery methods are offered; the agent can look up shop product/order info to describe shipping options, though no dedicated shipping-options tool exists, so it relies on order and product lookups.",
+   "coverage": "not_covered",
+   "why": "No shipping options lookup tool is available.",
    "top_intent": "delivery_options",
    "purity": 1.0,
    "examples": [
@@ -664,7 +664,7 @@
    "size": 45,
    "share": 0.0225,
    "coverage": "not_covered",
-   "why": "The agent's tools cover orders, products, profiles, and transfers, but none expose support hours, so this informational question has no tool or policy to answer it.",
+   "why": "Support hours are not provided by any tool.",
    "top_intent": "contact_customer_service",
    "purity": 1.0,
    "examples": [
@@ -689,7 +689,7 @@
    "size": 44,
    "share": 0.022,
    "coverage": "handoff",
-   "why": "Customers want to know how to contact or call customer support, including a free phone number; the agent can't give phone numbers itself but can transfer the customer to a human agent.",
+   "why": "Reaching support is a generic request; the agent can transfer to a human but cannot itself handle arbitrary support contact.",
    "top_intent": "contact_customer_service",
    "purity": 0.955,
    "examples": [
@@ -714,7 +714,7 @@
    "size": 34,
    "share": 0.017,
    "coverage": "handled",
-   "why": "The agent can cancel a pending order and change a pending order's items, so these requests (cancel, remove an item, edit) are directly supported by its tools, as long as the order is still pending.",
+   "why": "The agent can cancel a pending order and change its items, address or payment.",
    "top_intent": "cancel_order",
    "purity": 0.647,
    "examples": [
@@ -739,7 +739,7 @@
    "size": 32,
    "share": 0.016,
    "coverage": "not_covered",
-   "why": "Customers ask whether the shop ships to or accepts orders from a given city or country, which is a general policy question the agent has no tool or policy to answer.",
+   "why": "No shipping availability by location tool is available.",
    "top_intent": "delivery_options",
    "purity": 1.0,
    "examples": [
@@ -764,7 +764,7 @@
    "size": 30,
    "share": 0.015,
    "coverage": "handled",
-   "why": "The agent can change a pending order's shipping address and the customer's default address, so these address correction requests fall within its tools.",
+   "why": "The agent can change a pending order's shipping address and the customer's default address.",
    "top_intent": "change_shipping_address",
    "purity": 1.0,
    "examples": [
@@ -788,8 +788,8 @@
    "name_ko": "청구서/인보이스 찾기 및 다운로드",
    "size": 27,
    "share": 0.0135,
-   "coverage": "handled",
-   "why": "Customers ask how to find, view, or download a specific invoice/bill by number; the agent can look up the customer's orders and retrieve the order details tied to that invoice number.",
+   "coverage": "not_covered",
+   "why": "No invoice retrieval tool is available.",
    "top_intent": "check_invoice",
    "purity": 0.593,
    "examples": [
@@ -814,7 +814,7 @@
    "size": 26,
    "share": 0.013,
    "coverage": "not_covered",
-   "why": "Customers want to view, download, or get emailed a copy of invoice #12588, but the agent has no tool to retrieve or send invoice documents (only order lookup, which doesn't provide invoice files).",
+   "why": "No invoice view or send tool is available.",
    "top_intent": "check_invoice",
    "purity": 0.654,
    "examples": [
@@ -839,7 +839,7 @@
    "size": 25,
    "share": 0.0125,
    "coverage": "not_covered",
-   "why": "Customers ask how much the early termination or cancellation penalty is and where to see it, but the agent has no tool or policy for contract termination fees; it only handles orders, returns, addresses, and payment changes.",
+   "why": "No early termination penalty information is available.",
    "top_intent": "check_cancellation_fee",
    "purity": 1.0,
    "examples": [
@@ -864,7 +864,7 @@
    "size": 24,
    "share": 0.012,
    "coverage": "not_covered",
-   "why": "Customers want to find or download invoices (e.g. #00108) sent by a person or merchant, but the agent has no tool to retrieve, email, or resend invoice documents.",
+   "why": "Retrieving invoices from a sender is outside the agent's order/return tools.",
    "top_intent": "get_invoice",
    "purity": 0.583,
    "examples": [
@@ -889,7 +889,7 @@
    "size": 22,
    "share": 0.011,
    "coverage": "not_covered",
-   "why": "Customers ask how to reset, recover, or retrieve a lost or stolen profile/account PIN, but the agent's tools only cover orders, products, profile lookup, addresses and handoff, with no PIN reset or recovery function.",
+   "why": "The agent has no tool to reset PINs or account credentials.",
    "top_intent": "recover_password",
    "purity": 1.0,
    "examples": [
@@ -914,7 +914,7 @@
    "size": 19,
    "share": 0.0095,
    "coverage": "not_covered",
-   "why": "Customers want to download or view a bill/invoice/receipt by number, but the agent has no tool to retrieve or send invoice documents; it can only look up orders and products.",
+   "why": "No invoice download tool is available.",
    "top_intent": "get_invoice",
    "purity": 0.579,
    "examples": [
@@ -10935,5 +10935,5 @@
    "c": 23
   }
  ],
- "created_at": "2026-12-21T13:51:09+00:00"
+ "created_at": "2026-12-21T13:54:09+00:00"
 }
