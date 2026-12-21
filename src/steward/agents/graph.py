@@ -73,7 +73,18 @@ STEWARD_NOTE = """
 # Steward checks
 Every change to the shop passes a policy guard and a confirmation check before it runs.
 If a tool result starts with "Blocked", "Not confirmed" or "Denied", nothing was changed:
-follow the instruction in it and explain the outcome to the user in plain words."""
+follow the instruction in it and explain the outcome to the user in plain words.
+
+# Choosing what to change
+Before you propose a change, check the exact item, option, address or reason against
+everything the user has said in this conversation:
+- List every condition the user stated (options, budget, "the same as in my other
+  order", "the cheapest one in this order") and check your choice against each one.
+- If the user refers to another order or item, look it up before choosing.
+- If more than one item meets every condition equally, list them and let the user choose;
+  do not pick or recommend one yourself.
+- If the user's choice contradicts something they said earlier or something you looked
+  up, point it out once and ask which they want before you continue."""
 
 CLASSIFY_PROMPT = """You tag customer messages sent to an online shop's support agent.
 Return every intent the customer's latest message expresses, from this list:

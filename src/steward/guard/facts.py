@@ -13,7 +13,7 @@ from typing import Any, TypedDict
 
 
 class Facts(TypedDict, total=False):
-    user_id: str | None  # the authenticated customer, from a find_user_id_* result
+    user_id: str | None  # the authenticated customer, from the first find_user_id_* result
     users: dict[str, dict]  # user_id -> {"payment_methods": {id: {"source", "balance"}}}
     orders: dict[str, dict]  # order_id -> {"user_id", "status", "items", "payments"}
     variants: dict[str, dict]  # item_id -> {"product_id", "price", "available"}
@@ -94,8 +94,11 @@ def update_facts(facts: Facts, tool: str, args: dict, content: Any, error: bool)
     facts = {**empty_facts(), **facts}
 
     if tool in ("find_user_id_by_email", "find_user_id_by_name_zip"):
+        # One customer per conversation: the first successful lookup is the customer.
+        # Looking up someone else later ("my sister, zip 10121") must not hand the
+        # conversation over to them.
         if isinstance(data, str) and data and not data.lower().startswith("error"):
-            facts["user_id"] = data
+            facts["user_id"] = facts.get("user_id") or data
         return facts
     if not isinstance(data, dict):
         return facts
