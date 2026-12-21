@@ -5,7 +5,7 @@ server restarted. LangGraph's Postgres checkpointer keeps every conversation's
 state, including the pending interrupt(), so the run resumes exactly where it
 paused. Without DATABASE_URL, state lives in memory (tests, local runs).
 
-Prepared statements are off (prepare_threshold=0) so pooled connection strings
+Prepared statements are off (prepare_threshold=None) so pooled connection strings
 (Neon's "-pooler" host, PgBouncer in transaction mode) work as well as direct ones.
 """
 
@@ -34,7 +34,7 @@ def open_checkpointer(database_url: str | None = None) -> Iterator[BaseCheckpoin
         conninfo=url,
         min_size=1,
         max_size=5,
-        kwargs={"autocommit": True, "prepare_threshold": 0, "row_factory": dict_row},
+        kwargs={"autocommit": True, "prepare_threshold": None, "row_factory": dict_row},
     ) as pool:
         saver = PostgresSaver(pool)
         saver.setup()  # creates or migrates the checkpoint tables; safe to repeat

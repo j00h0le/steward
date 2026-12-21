@@ -8,7 +8,7 @@
     "api": {
       "root": "./",
       "framework": "fastapi",
-      "entrypoint": "src/steward/api/app.py",
+      "entrypoint": "main:app",
       "functions": {
         "**/*.py": {
           "maxDuration": 300,
