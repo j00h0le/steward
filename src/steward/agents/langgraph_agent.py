@@ -92,13 +92,18 @@ def _cost_of(model: str, usage: dict | None) -> float:
     if not usage:
         return 0.0
     details = usage.get("input_token_details") or {}
+    # LangChain reports cache writes per lifetime (5m, 1h) and then sets cache_creation to 0.
+    cache_writes = sum(
+        details.get(k) or 0
+        for k in ("cache_creation", "ephemeral_5m_input_tokens", "ephemeral_1h_input_tokens")
+    )
     try:
         prompt_cost, completion_cost = litellm.cost_per_token(
             model=model,
             prompt_tokens=usage.get("input_tokens", 0),
             completion_tokens=usage.get("output_tokens", 0),
             cache_read_input_tokens=details.get("cache_read", 0) or 0,
-            cache_creation_input_tokens=details.get("cache_creation", 0) or 0,
+            cache_creation_input_tokens=cache_writes,
         )
     except Exception:  # unknown model in the price map: report 0, never crash a run
         return 0.0

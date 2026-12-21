@@ -8,7 +8,7 @@ One trace per simulated conversation (one τ-bench task attempt):
     ├─ get_order_details, ...      tool        each shop tool the agent called, with its result
     ├─ simulate-customer           generation  the simulated customer (Haiku)
     └─ grade-nl-assertions, ...    generation  the judges
-    scores: task_success (the τ-bench reward), db_match
+    scores: task_success (the τ-bench reward), db_match, assertions_met
 
 All traces of one eval run share a session id (the run name), so a run reads as a
 list of conversations. Tags carry agent and language for filtering; task id, trial
@@ -24,8 +24,12 @@ from __future__ import annotations
 
 import inspect
 import os
-from functools import cache, wraps
+import random
+from contextvars import ContextVar
+from functools import cache, partial, wraps
 from typing import Any
+
+from opentelemetry.sdk.trace.id_generator import RandomIdGenerator
 
 import steward.settings  # noqa: F401  (loads .env before Langfuse reads it)
 
@@ -43,6 +47,33 @@ def enabled() -> bool:
     return bool(os.getenv("LANGFUSE_PUBLIC_KEY") and os.getenv("LANGFUSE_SECRET_KEY"))
 
 
+class UnseededIdGenerator(RandomIdGenerator):
+    """Trace ids from the OS, not from `random`.
+
+    τ-bench calls random.seed() before every run and OpenTelemetry's default
+    generator uses that same global state, so every run would reuse the same trace
+    ids and pile up in one trace.
+    """
+
+    _random = random.SystemRandom()
+
+    def generate_span_id(self) -> int:
+        return self._random.randrange(1, 2**64)
+
+    def generate_trace_id(self) -> int:
+        return self._random.randrange(1, 2**128)
+
+
+def should_export(span) -> bool:
+    """Drop the Anthropic SDK's own spans: they repeat calls we already record."""
+    from langfuse.span_filter import is_default_export_span
+
+    scope = span.instrumentation_scope
+    if scope and scope.name.startswith("com.anthropic."):
+        return False
+    return is_default_export_span(span)
+
+
 @cache
 def client():
     """The Langfuse client, or None when tracing is off."""
@@ -52,9 +83,9 @@ def client():
     if os.getenv("LANGFUSE_HOST") and not os.getenv("LANGFUSE_BASE_URL"):
         os.environ["LANGFUSE_BASE_URL"] = os.environ["LANGFUSE_HOST"]
     os.environ.setdefault("LANGFUSE_TRACING_ENVIRONMENT", "eval")
-    from langfuse import get_client
+    from langfuse import Langfuse
 
-    return get_client()
+    return Langfuse(id_generator=UnseededIdGenerator(), should_export_span=should_export)
 
 
 def langchain_callbacks() -> list:
@@ -63,7 +94,28 @@ def langchain_callbacks() -> list:
         return []
     from langfuse.langchain import CallbackHandler
 
-    return [CallbackHandler()]
+    class Handler(CallbackHandler):
+        def on_llm_end(self, response, **kwargs):
+            return super().on_llm_end(without_cache_tiers(response), **kwargs)
+
+    return [Handler()]
+
+
+def without_cache_tiers(response):
+    """Drop Anthropic's per-tier cache breakdown from a LangChain LLMResult.
+
+    Langfuse's handler adds it on top of cache_creation_input_tokens, which counts
+    those tokens twice.
+    """
+    response = response.model_copy(deep=True)  # the agent keeps using the original
+    holders = [response.llm_output or {}]
+    for generation in (g for batch in response.generations for g in batch):
+        holders.append(getattr(getattr(generation, "message", None), "response_metadata", {}))
+    for holder in holders:
+        usage = holder.get("usage")
+        if isinstance(usage, dict):
+            holder["usage"] = {k: v for k, v in usage.items() if k != "cache_creation"}
+    return response
 
 
 def flush() -> None:
@@ -83,20 +135,28 @@ def install(run_name: str, agent: str, language: str, split: str) -> bool:
     import tau2.utils.llm_utils as llm_utils
     from tau2.environment.environment import Environment
 
-    batch.run_single_task = _trace_task(
-        _original(batch.run_single_task),
-        run_name=run_name,
-        agent=agent,
-        language=language,
-        split=split,
+    trace_task = partial(
+        _trace_task, run_name=run_name, agent=agent, language=language, split=split
     )
-    llm_utils.completion = _trace_completion(_original(llm_utils.completion))
-    Environment.get_response = _trace_tool(_original(Environment.get_response))
+    _hook(batch, "run_single_task", trace_task)
+    _hook(llm_utils, "completion", _trace_completion)
+    _hook(Environment, "get_response", _trace_tool)
+    _hook(Environment, "set_state", _mark_replay)
     return True
 
 
-def _original(fn):
-    return getattr(fn, "__wrapped__", fn)
+def _hook(owner, name: str, wrap) -> None:
+    """Replace owner.name with wrap(original), at most one layer deep.
+
+    The original is kept in our own attribute, not read from __wrapped__:
+    litellm.completion is itself a decorated function, and unwrapping it would
+    remove litellm's setup and break every model call.
+    """
+    current = getattr(owner, name)
+    original = getattr(current, "_untraced", current)
+    hooked = wrap(original)
+    hooked._untraced = original
+    setattr(owner, name, hooked)
 
 
 def _trace_task(run_single_task, *, run_name: str, agent: str, language: str, split: str):
@@ -145,6 +205,15 @@ def _trace_task(run_single_task, *, run_name: str, agent: str, language: str, sp
                 root.score_trace(
                     name="db_match", value=float(bool(db_check.db_match)), data_type="NUMERIC"
                 )
+            assertions = getattr(reward_info, "nl_assertions", None) if reward_info else None
+            if assertions:
+                unmet = [f"{a.nl_assertion} ({a.justification})" for a in assertions if not a.met]
+                root.score_trace(
+                    name="assertions_met",
+                    value=float(not unmet),
+                    data_type="NUMERIC",
+                    comment="\n".join(unmet) or None,
+                )
         return simulation
 
     return wrapped
@@ -187,11 +256,29 @@ def _trace_completion(completion):
     return wrapped
 
 
+# True while τ-bench rebuilds a database by replaying a finished conversation.
+_replaying: ContextVar[bool] = ContextVar("replaying", default=False)
+
+
+def _mark_replay(set_state):
+    """The scorer replays every tool call through set_state; those are not agent actions."""
+
+    @wraps(set_state)
+    def wrapped(*args, **kwargs):
+        token = _replaying.set(True)
+        try:
+            return set_state(*args, **kwargs)
+        finally:
+            _replaying.reset(token)
+
+    return wrapped
+
+
 def _trace_tool(get_response):
     @wraps(get_response)
     def wrapped(self, message, *args, **kwargs):
         lf = client()
-        if lf is None:
+        if lf is None or _replaying.get():
             return get_response(self, message, *args, **kwargs)
         with lf.start_as_current_observation(
             name=message.name,
@@ -214,9 +301,11 @@ def _usage(response) -> dict[str, int]:
     usage = getattr(response, "usage", None)
     if usage is None:
         return {}
-    out = {"input": usage.prompt_tokens or 0, "output": usage.completion_tokens or 0}
-    cache_read = getattr(usage, "cache_read_input_tokens", None)
-    cache_write = getattr(usage, "cache_creation_input_tokens", None)
+    cache_read = getattr(usage, "cache_read_input_tokens", None) or 0
+    cache_write = getattr(usage, "cache_creation_input_tokens", None) or 0
+    # litellm's prompt_tokens include cached tokens; Langfuse sums the buckets.
+    uncached = max((usage.prompt_tokens or 0) - cache_read - cache_write, 0)
+    out = {"input": uncached, "output": usage.completion_tokens or 0}
     if cache_read:
         out["cache_read_input_tokens"] = cache_read
     if cache_write:

@@ -1,11 +1,12 @@
 """The LangGraph wrapper speaks τ-bench's message protocol."""
 
+import pytest
 from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
 from langchain_core.messages import AIMessage
 from tau2.data_model.message import MultiToolMessage, ToolMessage, UserMessage
 from tau2.domains.retail.environment import get_environment
 
-from steward.agents.langgraph_agent import LangGraphAgent, to_langchain, to_tau2
+from steward.agents.langgraph_agent import LangGraphAgent, _cost_of, to_langchain, to_tau2
 
 
 class ScriptedModel(GenericFakeChatModel):
@@ -127,3 +128,17 @@ def test_both_agents_cache_the_prompt():
         make_chat_model("anthropic/claude-sonnet-5-5"), get_environment().get_tools()
     )
     assert bound.kwargs["cache_control"] == {"type": "ephemeral"}  # LangChain path
+
+
+def test_cost_includes_cache_writes_reported_per_lifetime():
+    usage = {
+        "input_tokens": 6699,
+        "output_tokens": 40,
+        "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0,
+            "ephemeral_5m_input_tokens": 6695,
+        },
+    }
+    # 4 fresh tokens at $2/M, 6695 cache writes at $2.50/M, 40 output at $10/M.
+    assert _cost_of("anthropic/claude-sonnet-5-5", usage) == pytest.approx(0.0171455)
