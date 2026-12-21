@@ -66,21 +66,30 @@ def run(
 def triage(
     runs: Annotated[list[str], typer.Argument(help="Run names in runs/ (or paths)")],
     save: Annotated[bool, typer.Option(help="Also write results/triage-<run>.json")] = False,
+    recount: Annotated[
+        bool, typer.Option(help="Recompute unsafe_writes in results/<run>.json from the run")
+    ] = False,
 ) -> None:
     """Group a run's failed simulations by root cause and print a table."""
-    from steward.eval.triage import format_triage, load_simulations
+    from steward.eval.triage import format_triage, load_simulations, recount_unsafe
     from steward.eval.triage import triage as triage_sims
 
     for run_name in runs:
         path = Path(run_name)
         if not path.exists():
             path = RUNS_DIR / run_name
-        report = triage_sims(load_simulations(path))
+        sims = load_simulations(path)
+        report = triage_sims(sims)
         typer.echo(format_triage(report, path.name) + "\n")
         if save:
             out = RESULTS_DIR / "triage" / f"{path.name}.json"
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+        summary_path = RESULTS_DIR / f"{path.name}.json"
+        if recount and summary_path.exists():
+            summary = recount_unsafe(json.loads(summary_path.read_text()), sims)
+            summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n")
+            typer.echo(f"unsafe_writes: {summary['unsafe_writes']} {summary['unsafe_write_tasks']}")
 
 
 @app.command()
