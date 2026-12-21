@@ -1,0 +1,21 @@
+# Client #1: τ-bench's online shop.
+name: retail
+title: Online shop
+domain: retail
+business: an online shop
+guard: steward.guard.rules
+accounts: steward.clients.retail
+approval_limit_usd: 1000
+state_refund_total: true  # the shop's tasks check that the agent states the refund total
+intents:
+  authenticate: gives email, name or zip
+  cancel: cancel a pending order
+  modify_order: change items, address or payment of a pending order
+  return: return a delivered item
+  exchange: exchange a delivered item for another variant
+  change_address: change their default address
+  order_info: asks about an order
+  product_info: asks about a product
+  human_agent: asks for a person
+  other: anything else
+demo_customers: []  # empty: pick accounts with a pending and a delivered order

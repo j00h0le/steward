@@ -1,4 +1,4 @@
-"""steward-eval: run τ-bench retail evals and print the results table."""
+"""steward-eval: run τ-bench evals (retail or airline client) and print the results table."""
 
 from __future__ import annotations
 
@@ -16,6 +16,9 @@ app = typer.Typer(no_args_is_help=True, add_completion=False)
 @app.command()
 def run(
     agent: Annotated[str, typer.Option(help=f"One of: {', '.join(AGENTS)}")] = "baseline",
+    client: Annotated[
+        str, typer.Option(help="retail (client #1) or airline (client #2)")
+    ] = "retail",
     language: Annotated[str, typer.Option(help="en or ko")] = "en",
     split: Annotated[
         str, typer.Option(help="train (dev), test (held out) or adversarial (ours, English)")
@@ -32,7 +35,7 @@ def run(
         float | None, typer.Option(help="Exit with an error if pass^1 is below this (CI)")
     ] = None,
 ) -> None:
-    """Run one agent on the retail domain and save a summary to results/."""
+    """Run one agent on one client's τ-bench domain and save a summary to results/."""
     from steward.eval.runner import run as run_eval
 
     if agent not in AGENTS:
@@ -47,6 +50,7 @@ def run(
         max_concurrency=concurrency,
         run_name=name,
         paired=paired,
+        client=client,
     )
     shown = {k: v for k, v in summary.items() if k not in ("task_success", "profile")}
     typer.echo(json.dumps(shown, indent=2, ensure_ascii=False))

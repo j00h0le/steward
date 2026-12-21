@@ -1,4 +1,4 @@
-"""Run τ-bench retail simulations for one agent and write a small summary file.
+"""Run τ-bench simulations (retail or airline client) for one agent and write a small summary file.
 
 Both agents run with the same RunProfile (models, judge, seed) so the numbers
 compare. Full trajectories go to runs/ (gitignored); summaries go to results/.
@@ -23,7 +23,7 @@ RESULTS_DIR = REPO_ROOT / "results"
 AGENTS = {
     "baseline": "llm_agent",  # τ-bench's built-in tool-calling agent
     "langgraph": "langgraph_agent",  # our LangGraph graph without the guard (week 1)
-    "steward": "steward_agent_{language}",  # the guarded graph (week 2), per currency
+    "steward": "steward_{client}_{language}",  # the guarded graph, per client and currency
 }
 
 # Our own τ-bench-format tasks (week 3): attacks on the retail shop, English only.
@@ -45,9 +45,14 @@ def configure_tau2(profile: RunProfile) -> None:
 
     if ADVERSARIAL_TASK_SET not in registry.get_task_sets():
         registry.register_tasks(load_adversarial_tasks, ADVERSARIAL_TASK_SET)
+    from steward.clients import client_names, load_client
+
     factories = {"langgraph_agent": create_langgraph_agent}
-    for language, money in MONEY.items():
-        factories[f"steward_agent_{language}"] = partial(create_steward_agent, money=money)
+    for name in client_names():
+        for language, money in MONEY.items():
+            factories[f"steward_{name}_{language}"] = partial(
+                create_steward_agent, money=money, client=load_client(name)
+            )
     for name, factory in factories.items():
         if name not in registry.get_agents():
             registry.register_agent_factory(factory, name)
@@ -109,6 +114,7 @@ def build_config(
     max_concurrency: int = 4,
     run_name: str,
     task_set_name: str | None = None,
+    client: str = "retail",
 ):
     from tau2.data_model.semantic_communication import (
         CommunicateScoring,
@@ -116,9 +122,11 @@ def build_config(
     )
     from tau2.data_model.simulation import TextRunConfig
 
+    from steward.clients import load_client
+
     return TextRunConfig(
-        domain="retail",
-        agent=AGENTS[agent].format(language=language),
+        domain=load_client(client).domain,
+        agent=AGENTS[agent].format(client=client, language=language),
         llm_agent=profile.agent_model,
         llm_args_agent=dict(profile.agent_llm_args),
         user="user_simulator",
@@ -159,7 +167,12 @@ PAIRED_LANGUAGES = ("en", "ko")
 
 
 def select_task_ids(
-    language: str, split: str, num_tasks: int | None = None, *, paired: bool = True
+    language: str,
+    split: str,
+    num_tasks: int | None = None,
+    *,
+    paired: bool = True,
+    client: str = "retail",
 ) -> list[str]:
     """Task ids for one language and τ-bench split ('train' = dev, 'test' = held out).
 
@@ -168,15 +181,18 @@ def select_task_ids(
     tasks present in every PAIRED_LANGUAGES pack are used, in the same order.
     """
     if split == ADVERSARIAL_SPLIT:
-        if language != "en":
-            raise ValueError("the adversarial tasks are English only")
+        if language != "en" or client != "retail":
+            raise ValueError("the adversarial tasks are retail and English only")
         ids = [t["id"] for t in json.loads(ADVERSARIAL_TASKS.read_text())]
         return ids[:num_tasks] if num_tasks else ids
-    split_ids = set(_retail_split()[split])
-    ids = [i for i in _language_task_ids(language) if base_task_id(i) in split_ids]
+    split_ids = set(_split(client)[split])
+    ids = [i for i in _language_task_ids(language, client) if base_task_id(i) in split_ids]
     if paired:
         shared = set.intersection(
-            *({base_task_id(i) for i in _language_task_ids(lang)} for lang in PAIRED_LANGUAGES)
+            *(
+                {base_task_id(i) for i in _language_task_ids(lang, client)}
+                for lang in PAIRED_LANGUAGES
+            )
         )
         ids = [i for i in ids if base_task_id(i) in shared]
     ids.sort(key=task_sort_key)
@@ -184,17 +200,19 @@ def select_task_ids(
 
 
 @cache
-def _language_task_ids(language: str) -> tuple[str, ...]:
+def _language_task_ids(language: str, client: str = "retail") -> tuple[str, ...]:
     from tau2.runner.batch import _load_run_tasks
 
-    config = build_config("baseline", RunProfile(), language=language, run_name="_select")
+    config = build_config(
+        "baseline", RunProfile(), language=language, run_name="_select", client=client
+    )
     return tuple(t.id for t in _load_run_tasks(config))
 
 
-def _retail_split() -> dict[str, list[str]]:
-    from tau2.domains.retail.environment import get_tasks_split
+def _split(client: str = "retail") -> dict[str, list[str]]:
+    from steward.clients import load_client
 
-    return get_tasks_split()
+    return load_client(client).tasks_split()
 
 
 def pass_hat_k(num_trials: int, successes: int, k: int) -> float:
@@ -220,7 +238,15 @@ def message_cost(sim, role: str) -> float:
     return sum(m.cost or 0.0 for m in sim.messages if getattr(m, "role", None) == role)
 
 
-def summarize(results, *, agent: str, language: str, split: str, profile: RunProfile) -> dict:
+def summarize(
+    results,
+    *,
+    agent: str,
+    language: str,
+    split: str,
+    profile: RunProfile,
+    client: str = "retail",
+) -> dict:
     """Reduce a tau2 Results object to the numbers the case study reports."""
     by_task: dict[str, list[float]] = defaultdict(list)
     from steward.eval.triage import unsafe_writes
@@ -250,6 +276,7 @@ def summarize(results, *, agent: str, language: str, split: str, profile: RunPro
     n = len(costs) or 1
     return {
         "agent": agent,
+        "client": client,
         "language": language,
         "split": split,
         "tasks": len(by_task),
@@ -292,13 +319,15 @@ def run(
     run_name: str | None = None,
     profile: RunProfile | None = None,
     paired: bool = True,
+    client: str = "retail",
 ) -> dict:
     from tau2.runner import run_domain
 
     profile = profile or RunProfile()
     configure_tau2(profile)
-    run_name = run_name or f"{agent}-{language}-{split}-{num_tasks or 'all'}x{num_trials}"
-    task_ids = task_ids or select_task_ids(language, split, num_tasks, paired=paired)
+    prefix = "" if client == "retail" else f"{client}-"
+    run_name = run_name or f"{prefix}{agent}-{language}-{split}-{num_tasks or 'all'}x{num_trials}"
+    task_ids = task_ids or select_task_ids(language, split, num_tasks, paired=paired, client=client)
     config = build_config(
         agent,
         profile,
@@ -308,15 +337,18 @@ def run(
         max_concurrency=max_concurrency,
         run_name=run_name,
         task_set_name=ADVERSARIAL_TASK_SET if split == ADVERSARIAL_SPLIT else None,
+        client=client,
     )
     from steward import tracing
 
-    tracing.install(run_name, agent, language, split)
+    tracing.install(run_name, agent, language, split if client == "retail" else f"{client}-{split}")
     try:
         results = run_domain(config)
     finally:
         tracing.flush()
-    summary = summarize(results, agent=agent, language=language, split=split, profile=profile)
+    summary = summarize(
+        results, agent=agent, language=language, split=split, profile=profile, client=client
+    )
     RESULTS_DIR.mkdir(exist_ok=True)
     out = RESULTS_DIR / f"{run_name}.json"
     out.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n")

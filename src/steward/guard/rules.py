@@ -12,7 +12,14 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Literal
 
-from steward.guard.facts import Facts, paid_so_far, refunded_so_far
+from steward.guard.facts import (  # noqa: F401  (re-exported: the guard module contract)
+    Facts,
+    empty_facts,
+    paid_so_far,
+    refund_total,
+    refunded_so_far,
+    update_facts,
+)
 from steward.settings import Money
 
 WRITE_TOOLS = frozenset(
@@ -45,6 +52,8 @@ ITEM_TOOLS = frozenset(
 )
 SWAP_TOOLS = frozenset({"modify_pending_order_items", "exchange_delivered_order_items"})
 CANCEL_REASONS = frozenset({"no longer needed", "ordered by mistake"})
+# Rules that block once per order, then let the same call through (a warning).
+WARN_ONCE = frozenset({"return_or_exchange_is_chosen"})
 
 
 @dataclass(frozen=True)
