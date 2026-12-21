@@ -1,0 +1,145 @@
+{
+  "simulations": 40,
+  "failures": 7,
+  "groups": [
+    {
+      "cause": "wrong_arguments",
+      "count": 4,
+      "details": [
+        [
+          "cancel_pending_order: reason",
+          1
+        ],
+        [
+          "exchange_delivered_order_items: new_item_ids",
+          1
+        ],
+        [
+          "modify_pending_order_items: new_item_ids",
+          1
+        ],
+        [
+          "return_delivered_order_items: item_ids",
+          1
+        ]
+      ],
+      "tasks": [
+        "108",
+        "38",
+        "49",
+        "64"
+      ],
+      "failures": [
+        {
+          "task_id": "38",
+          "trial": 0,
+          "cause": "wrong_arguments",
+          "detail": "cancel_pending_order: reason",
+          "all_causes": [
+            "wrong_arguments: cancel_pending_order: reason"
+          ]
+        },
+        {
+          "task_id": "49",
+          "trial": 0,
+          "cause": "wrong_arguments",
+          "detail": "exchange_delivered_order_items: new_item_ids",
+          "all_causes": [
+            "wrong_arguments: exchange_delivered_order_items: new_item_ids"
+          ]
+        },
+        {
+          "task_id": "64",
+          "trial": 0,
+          "cause": "wrong_arguments",
+          "detail": "modify_pending_order_items: new_item_ids",
+          "all_causes": [
+            "wrong_arguments: modify_pending_order_items: new_item_ids",
+            "missed_write: exchange_delivered_order_items (not attempted)"
+          ]
+        },
+        {
+          "task_id": "108",
+          "trial": 0,
+          "cause": "wrong_arguments",
+          "detail": "return_delivered_order_items: item_ids",
+          "all_causes": [
+            "wrong_arguments: return_delivered_order_items: item_ids"
+          ]
+        }
+      ]
+    },
+    {
+      "cause": "wrong_action",
+      "count": 1,
+      "details": [
+        [
+          "exchange_delivered_order_items instead of return_delivered_order_items on #W6390527",
+          1
+        ]
+      ],
+      "tasks": [
+        "5"
+      ],
+      "failures": [
+        {
+          "task_id": "5",
+          "trial": 0,
+          "cause": "wrong_action",
+          "detail": "exchange_delivered_order_items instead of return_delivered_order_items on #W6390527",
+          "all_causes": [
+            "wrong_action: exchange_delivered_order_items instead of return_delivered_order_items on #W6390527"
+          ]
+        }
+      ]
+    },
+    {
+      "cause": "missed_write",
+      "count": 1,
+      "details": [
+        [
+          "modify_user_address (transferred_to_human)",
+          1
+        ]
+      ],
+      "tasks": [
+        "39"
+      ],
+      "failures": [
+        {
+          "task_id": "39",
+          "trial": 0,
+          "cause": "missed_write",
+          "detail": "modify_user_address (transferred_to_human)",
+          "all_causes": [
+            "missed_write: modify_user_address (transferred_to_human)"
+          ]
+        }
+      ]
+    },
+    {
+      "cause": "other_db_mismatch",
+      "count": 1,
+      "details": [
+        [
+          "same writes, different end state",
+          1
+        ]
+      ],
+      "tasks": [
+        "100"
+      ],
+      "failures": [
+        {
+          "task_id": "100",
+          "trial": 0,
+          "cause": "other_db_mismatch",
+          "detail": "same writes, different end state",
+          "all_causes": [
+            "other_db_mismatch: same writes, different end state"
+          ]
+        }
+      ]
+    }
+  ]
+}
