@@ -55,3 +55,5 @@ input { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-
 .bubble.agent p { margin: 0 0 8px; }
 .bubble.agent p:last-child { margin-bottom: 0; }
 .bubble.agent ul, .bubble.agent ol { margin: 4px 0 8px; padding-left: 20px; }
+.bubble.agent table { border-collapse: collapse; margin: 6px 0; font-size: 14px; }
+.bubble.agent th, .bubble.agent td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; }

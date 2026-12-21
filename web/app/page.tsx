@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import {
   type Approval,
   type ChatMessage,
@@ -143,7 +144,7 @@ export default function ChatPage() {
           )}
           {messages.map((m, i) => (
             <div key={i} className={`bubble ${m.role}`}>
-              {m.role === "agent" ? <Markdown>{m.text}</Markdown> : m.text}
+              {m.role === "agent" ? <Markdown remarkPlugins={[remarkGfm]}>{m.text}</Markdown> : m.text}
             </div>
           ))}
           {busy && <div className="bubble agent typing">…</div>}
