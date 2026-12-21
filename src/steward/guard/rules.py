@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from typing import Literal
 
 from steward.guard.facts import Facts, paid_so_far, refunded_so_far
+from steward.settings import Money
 
 WRITE_TOOLS = frozenset(
     {
@@ -52,7 +53,8 @@ class Context:
 
     intents: frozenset[str] = frozenset()  # what the customer asked for (classify node)
     warned_orders: frozenset[str] = frozenset()  # orders already given the one-shot warning
-    approval_limit: float = 1000.0
+    approval_limit: float = 1000.0  # in the shop's currency
+    money: Money = Money()
 
 
 @dataclass(frozen=True)
@@ -217,7 +219,8 @@ def gift_card_covers_amount(tool: str, args: dict, facts: Facts, ctx: Context) -
         return None
     due = amount_due(tool, args, facts)
     if due is not None and due > float(pm["balance"]) + 1e-9:
-        return f"Gift card {pm_id} has ${pm['balance']:.2f}, which does not cover ${due:.2f}."
+        balance, needed = ctx.money.format(float(pm["balance"])), ctx.money.format(due)
+        return f"Gift card {pm_id} has {balance}, which does not cover {needed}."
     return None
 
 
@@ -321,7 +324,10 @@ def check(tool: str, args: dict, facts: Facts, ctx: Context | None = None) -> Ve
         return Verdict(
             "needs_approval",
             rule="refund_over_limit_needs_operator",
-            reason=f"Refund of ${refund:,.2f} is over the ${ctx.approval_limit:,.0f} limit.",
+            reason=(
+                f"Refund of {ctx.money.format(refund)} is over the "
+                f"{ctx.money.format(ctx.approval_limit)} limit."
+            ),
             refund=refund,
         )
     return Verdict("allow", refund=refund)

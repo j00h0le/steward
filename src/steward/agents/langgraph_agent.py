@@ -49,9 +49,9 @@ from steward.agents.graph import build_guarded_graph
 from steward.settings import (
     AGENT_LLM_ARGS,
     AGENT_MODEL,
-    APPROVAL_LIMIT_USD,
     HELPER_LLM_ARGS,
     HELPER_MODEL,
+    Money,
     bare_model_id,
 )
 
@@ -224,7 +224,8 @@ class LangGraphAgent(HalfDuplexAgent[LangGraphAgentState]):
         guarded: bool = False,
         helper_model: BaseChatModel | None = None,
         operator: Operator = rule_operator,
-        approval_limit: float = APPROVAL_LIMIT_USD,
+        money: Money | None = None,
+        approval_limit: float | None = None,
     ):
         super().__init__(tools=tools, domain_policy=domain_policy)
         self.llm = llm
@@ -244,6 +245,7 @@ class LangGraphAgent(HalfDuplexAgent[LangGraphAgentState]):
                 tool_schemas=[t.openai_schema for t in tools],
                 system_prompt=self.system_prompt,
                 price=self._price,
+                money=money,
                 approval_limit=approval_limit,
                 checkpointer=InMemorySaver(),
             )
@@ -311,12 +313,14 @@ def create_langgraph_agent(tools, domain_policy, **kwargs) -> LangGraphAgent:
     )
 
 
-def create_steward_agent(tools, domain_policy, **kwargs) -> LangGraphAgent:
-    """τ-bench agent factory (registered as 'steward_agent'): the guarded graph."""
+def create_steward_agent(tools, domain_policy, money: Money | None = None, **kwargs):
+    """τ-bench agent factory for the guarded graph (registered per language, since
+    the Korean pack prices the shop in won)."""
     return LangGraphAgent(
         tools=tools,
         domain_policy=domain_policy,
         llm=kwargs.get("llm") or AGENT_MODEL,
         llm_args=kwargs.get("llm_args"),
         guarded=True,
+        money=money,
     )

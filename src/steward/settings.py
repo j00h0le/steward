@@ -37,6 +37,31 @@ HELPER_LLM_ARGS: dict = {"thinking": {"type": "disabled"}, "max_tokens": 4096}
 APPROVAL_LIMIT_USD = float(os.getenv("STEWARD_APPROVAL_LIMIT_USD", "1000"))
 
 
+@dataclass(frozen=True)
+class Money:
+    """How a language pack prices the shop. τ-bench's Korean pack keeps the same
+    numbers scaled to won: 1 source dollar = 1,000 KRW."""
+
+    code: str = "USD"
+    per_dollar: float = 1.0
+    decimals: int = 2
+
+    def format(self, amount: float) -> str:
+        if self.code == "USD":
+            return f"${amount:,.{self.decimals}f}"
+        return f"{amount:,.{self.decimals}f} {self.code}"
+
+    def approval_limit(self, usd: float = APPROVAL_LIMIT_USD) -> float:
+        return usd * self.per_dollar
+
+
+MONEY = {"en": Money(), "ko": Money("KRW", 1000.0, 0)}
+
+
+def money_for(language: str) -> Money:
+    return MONEY.get(language, Money())
+
+
 def bare_model_id(model: str) -> str:
     """'anthropic/claude-sonnet-5-5' -> 'claude-sonnet-5-5' (for langchain-anthropic)."""
     return model.split("/", 1)[1] if model.startswith("anthropic/") else model

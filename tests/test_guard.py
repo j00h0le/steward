@@ -241,3 +241,27 @@ def test_refunds_are_tracked_from_write_results(mei, env):
         if p.transaction_type == "payment"
     )
     assert refund_total(facts) == pytest.approx(paid + 54.04)
+
+
+def test_approval_limit_follows_the_shop_currency(aarav):
+    """The Korean pack prices the shop in won (1 source dollar = 1,000 KRW)."""
+    from steward.settings import money_for
+
+    won = money_for("ko")
+    facts = {**aarav, "orders": {**aarav["orders"]}}
+    order = facts["orders"]["#W3470184"]
+    facts["orders"]["#W3470184"] = {
+        **order,
+        "items": [{**i, "price": i["price"] * 1000} for i in order["items"]],
+    }
+    args = {
+        "order_id": "#W3470184",
+        "item_ids": ["2366567022"],
+        "payment_method_id": "gift_card_7245904",
+    }  # 54,040 KRW
+    ctx = Context(approval_limit=won.approval_limit(1000), money=won)
+    assert check("return_delivered_order_items", args, facts, ctx).kind == "allow"
+    args["item_ids"] = ["1768466237", "6452271382", "2757705742"]  # 1,067,650 KRW
+    verdict = check("return_delivered_order_items", args, facts, ctx)
+    assert verdict.kind == "needs_approval"
+    assert verdict.reason == "Refund of 1,067,650 KRW is over the 1,000,000 KRW limit."

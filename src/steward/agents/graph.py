@@ -53,6 +53,7 @@ from steward.guard import (
     refund_total,
     update_facts,
 )
+from steward.settings import Money
 
 INTENTS = (
     "authenticate",
@@ -88,7 +89,7 @@ agent is about to make, answer confirmed=true only if the agent's message descri
 change and the customer clearly agreed to it. Any language."""
 
 REFUND_PROMPT = """[Steward check, not from the customer] Your reply must state the total
-refunded to the customer in this conversation so far: ${total:,.2f}{breakdown}. Rewrite
+refunded to the customer in this conversation so far: {total}{breakdown}. Rewrite
 your reply so it includes that amount, in the customer's language. Reply to the customer
 only; do not mention this check."""
 
@@ -108,11 +109,13 @@ class StewardState(TypedDict, total=False):
     intents: list[str]
     warned_orders: list[str]
     verdict: dict | None  # the guard's verdict on the pending write
+    shop_writes: list[dict]  # writes the executor ran, to rebuild this visitor's shop
     cost_usd: float  # model spend so far in this conversation
 
 
-# A tool runner returns (result text, is_error). None means "hand the call back".
-Executor = Callable[[str, dict], tuple[str, bool]]
+# A tool runner gets (tool, args, earlier successful writes) and returns
+# (result text, is_error). None means "hand the call back" (τ-bench runs it).
+Executor = Callable[[str, dict, list[dict]], tuple[str, bool]]
 Pricer = Callable[[AIMessage], float]
 
 
@@ -163,9 +166,14 @@ def build_guarded_graph(
     system_prompt: str,
     price: Pricer,
     executor: Executor | None = None,
-    approval_limit: float = 1000.0,
+    money: Money | None = None,
+    approval_limit: float | None = None,
     checkpointer: Any = None,
 ):
+    """approval_limit is in the shop's currency; by default the dollar limit converted."""
+    money = money or Money()
+    if approval_limit is None:
+        approval_limit = money.approval_limit()
     agent = agent_model.bind_tools(tool_schemas, parallel_tool_calls=False)
     if isinstance(agent_model, ChatAnthropic):
         # Two cache breakpoints: the system block caches tools + policy across
@@ -242,6 +250,7 @@ def build_guarded_graph(
             intents=frozenset(state.get("intents", [])),
             warned_orders=frozenset(state.get("warned_orders", [])),
             approval_limit=approval_limit,
+            money=money,
         )
         verdict = check(call["name"], call["args"], state.get("facts") or empty_facts(), ctx)
         _emit({"step": "guard", "tool": call["name"], **asdict(verdict)})
@@ -333,16 +342,19 @@ def build_guarded_graph(
         if executor is None:
             return {}
         message = state["messages"][-1]
+        writes = list(state.get("shop_writes", []))
         results = []
         for call in message.tool_calls:
-            content, error = executor(call["name"], call["args"])
+            content, error = executor(call["name"], call["args"], writes)
             _emit({"step": "execute", "tool": call["name"], "error": error})
+            if call["name"] in WRITE_TOOLS and not error:
+                writes.append({"tool": call["name"], "args": call["args"]})
             results.append(
                 ToolMessage(
                     content=content, tool_call_id=call["id"], status="error" if error else "success"
                 )
             )
-        return {"messages": results}
+        return {"messages": results, "shop_writes": writes}
 
     def respond(state: StewardState) -> dict:
         facts = state.get("facts") or empty_facts()
@@ -356,11 +368,13 @@ def build_guarded_graph(
             return {"facts": {**facts, "reported_refund_total": total}}
         refunds = facts.get("refunds", [])
         breakdown = (
-            " (" + ", ".join(f"{r['order_id']}: ${r['amount']:,.2f}" for r in refunds) + ")"
+            " (" + ", ".join(f"{r['order_id']}: {money.format(r['amount'])}" for r in refunds) + ")"
             if len(refunds) > 1
             else ""
         )
-        note = HumanMessage(content=REFUND_PROMPT.format(total=total, breakdown=breakdown))
+        note = HumanMessage(
+            content=REFUND_PROMPT.format(total=money.format(total), breakdown=breakdown)
+        )
         rewrite = agent_model.invoke(
             [system, *state["messages"][:-1], note], config={"run_name": "add-refund-total"}
         )

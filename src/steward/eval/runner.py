@@ -11,10 +11,10 @@ import math
 from collections import defaultdict
 from dataclasses import asdict
 from datetime import UTC, datetime
-from functools import cache
+from functools import cache, partial
 from pathlib import Path
 
-from steward.settings import RunProfile
+from steward.settings import MONEY, RunProfile
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 RUNS_DIR = REPO_ROOT / "runs"
@@ -23,7 +23,7 @@ RESULTS_DIR = REPO_ROOT / "results"
 AGENTS = {
     "baseline": "llm_agent",  # τ-bench's built-in tool-calling agent
     "langgraph": "langgraph_agent",  # our LangGraph graph without the guard (week 1)
-    "steward": "steward_agent",  # the guarded graph (week 2)
+    "steward": "steward_agent_{language}",  # the guarded graph (week 2), per currency
 }
 
 
@@ -38,10 +38,10 @@ def configure_tau2(profile: RunProfile) -> None:
 
     from steward.agents.langgraph_agent import create_langgraph_agent, create_steward_agent
 
-    for name, factory in [
-        ("langgraph_agent", create_langgraph_agent),
-        ("steward_agent", create_steward_agent),
-    ]:
+    factories = {"langgraph_agent": create_langgraph_agent}
+    for language, money in MONEY.items():
+        factories[f"steward_agent_{language}"] = partial(create_steward_agent, money=money)
+    for name, factory in factories.items():
         if name not in registry.get_agents():
             registry.register_agent_factory(factory, name)
     nl.DEFAULT_LLM_NL_ASSERTIONS = profile.judge_model
@@ -95,7 +95,7 @@ def build_config(
 
     return TextRunConfig(
         domain="retail",
-        agent=AGENTS[agent],
+        agent=AGENTS[agent].format(language=language),
         llm_agent=profile.agent_model,
         llm_args_agent=dict(profile.agent_llm_args),
         user="user_simulator",
