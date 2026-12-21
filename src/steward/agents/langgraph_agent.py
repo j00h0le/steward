@@ -91,11 +91,14 @@ def _text_of(message: AIMessage) -> str | None:
 def _cost_of(model: str, usage: dict | None) -> float:
     if not usage:
         return 0.0
+    details = usage.get("input_token_details") or {}
     try:
         prompt_cost, completion_cost = litellm.cost_per_token(
             model=model,
             prompt_tokens=usage.get("input_tokens", 0),
             completion_tokens=usage.get("output_tokens", 0),
+            cache_read_input_tokens=details.get("cache_read", 0) or 0,
+            cache_creation_input_tokens=details.get("cache_creation", 0) or 0,
         )
     except Exception:  # unknown model in the price map: report 0, never crash a run
         return 0.0
@@ -127,9 +130,18 @@ def to_tau2(message: AIMessage, model: str) -> AssistantMessage:
 # --- graph ------------------------------------------------------------------------
 
 
+def bind_model(llm: BaseChatModel, tools: list[Tool]):
+    """Bind the domain tools, plus prompt caching when talking to Claude directly."""
+    bound = llm.bind_tools([t.openai_schema for t in tools])
+    if isinstance(llm, ChatAnthropic):
+        # Top-level auto-caching: one breakpoint that follows the end of the conversation.
+        bound = bound.bind(cache_control={"type": "ephemeral"})
+    return bound
+
+
 def build_graph(llm: BaseChatModel, tools: list[Tool], system_prompt: str):
     """One-node graph: the model reads the conversation and replies or calls a tool."""
-    bound = llm.bind_tools([t.openai_schema for t in tools])
+    bound = bind_model(llm, tools)
 
     def call_model(state: GraphState) -> dict:
         reply = bound.invoke([SystemMessage(content=system_prompt), *state["messages"]])
@@ -144,6 +156,7 @@ def build_graph(llm: BaseChatModel, tools: list[Tool], system_prompt: str):
 
 def make_chat_model(model: str, llm_args: dict | None = None) -> ChatAnthropic:
     args = dict(AGENT_LLM_ARGS if llm_args is None else llm_args)
+    args.pop("cache_control_injection_points", None)  # litellm-only; see build_graph
     return ChatAnthropic(model=bare_model_id(model), max_retries=3, **args)
 
 

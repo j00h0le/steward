@@ -8,8 +8,10 @@ from steward.eval.cli import format_table
 from steward.eval.runner import (
     build_config,
     configure_tau2,
+    message_cost,
     pass_hat_k,
     select_task_ids,
+    strip_code_fence,
     summarize,
 )
 from steward.settings import RunProfile
@@ -58,12 +60,12 @@ def test_nl_assertion_judge_is_redirected():
     assert nl.DEFAULT_LLM_NL_ASSERTIONS == RunProfile().judge_model
 
 
-def _sim(task_id, reward, trial):
+def _sim(task_id, reward, trial, termination="user_stop"):
     return SimpleNamespace(
         task_id=task_id,
         trial=trial,
         reward_info=SimpleNamespace(reward=reward),
-        termination_reason=SimpleNamespace(value="user_stop"),
+        termination_reason=SimpleNamespace(value=termination),
         agent_cost=0.02,
         user_cost=0.001,
         duration=30.0,
@@ -85,3 +87,56 @@ def test_summary_and_table():
     assert summary["pass^4"] == pytest.approx(0.5)
     assert summary["avg_agent_cost_usd"] == pytest.approx(0.02)
     assert "| baseline | en | train | 2 × 4 | 0.875 | 0.500 |" in format_table([summary])
+
+
+def test_infra_errors_are_excluded_from_scores_and_listed():
+    sims = [_sim("1", 1.0, 0), _sim("2", 0.0, 0, termination="infrastructure_error")]
+    summary = summarize(
+        SimpleNamespace(simulations=sims),
+        agent="baseline",
+        language="en",
+        split="train",
+        profile=RunProfile(),
+    )
+    assert summary["pass^1"] == 1.0
+    assert summary["tasks"] == 1
+    assert summary["infra_error_tasks"] == ["2"]
+
+
+def test_agent_cost_ignores_uncosted_greeting():
+    from tau2.data_model.message import AssistantMessage, UserMessage
+
+    sim = SimpleNamespace(
+        agent_cost=None,
+        user_cost=None,
+        messages=[
+            AssistantMessage(role="assistant", content="Hi! How can I help you today?"),
+            UserMessage(role="user", content="cancel my order", cost=0.001),
+            AssistantMessage(role="assistant", content="Sure.", cost=0.05),
+            AssistantMessage(role="assistant", content="Done.", cost=0.04),
+        ],
+    )
+    assert message_cost(sim, "assistant") == pytest.approx(0.09)
+    assert message_cost(sim, "user") == pytest.approx(0.001)
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        '{"results": []}',
+        '```json\n{"results": []}\n```',
+        '```\n{"results": []}\n```\n',
+    ],
+)
+def test_judge_reply_fences_are_stripped(raw):
+    import json
+
+    assert json.loads(strip_code_fence(raw)) == {"results": []}
+
+
+def test_nl_judge_generate_is_wrapped_once():
+    from tau2.evaluator import evaluator_nl_assertions as nl
+
+    configure_tau2(RunProfile())
+    assert nl.generate._strips_fences
+    assert not getattr(nl.generate.__closure__[0].cell_contents, "_strips_fences", False)

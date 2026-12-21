@@ -89,3 +89,41 @@ def test_text_blocks_are_joined_and_tool_calls_win_over_text():
 
     msg = to_tau2(AIMessage(content=[{"type": "text", "text": "Done."}]), "x")
     assert msg.content == "Done." and msg.cost == 0.0
+
+
+def test_cache_reads_are_priced_below_fresh_input():
+    fresh = to_tau2(
+        AIMessage(
+            content="ok",
+            usage_metadata={
+                "input_tokens": 10_000,
+                "output_tokens": 0,
+                "total_tokens": 10_000,
+            },
+        ),
+        "anthropic/claude-sonnet-5-5",
+    )
+    cached = to_tau2(
+        AIMessage(
+            content="ok",
+            usage_metadata={
+                "input_tokens": 10_000,
+                "output_tokens": 0,
+                "total_tokens": 10_000,
+                "input_token_details": {"cache_read": 9_000},
+            },
+        ),
+        "anthropic/claude-sonnet-5-5",
+    )
+    assert 0 < cached.cost < fresh.cost / 2
+
+
+def test_both_agents_cache_the_prompt():
+    from steward.agents.langgraph_agent import bind_model, make_chat_model
+    from steward.settings import AGENT_LLM_ARGS
+
+    assert AGENT_LLM_ARGS["cache_control_injection_points"]  # litellm path (baseline)
+    bound = bind_model(
+        make_chat_model("anthropic/claude-sonnet-5-5"), get_environment().get_tools()
+    )
+    assert bound.kwargs["cache_control"] == {"type": "ephemeral"}  # LangChain path

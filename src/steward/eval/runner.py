@@ -43,6 +43,35 @@ def configure_tau2(profile: RunProfile) -> None:
         registry.register_agent_factory(create_langgraph_agent, "langgraph_agent")
     nl.DEFAULT_LLM_NL_ASSERTIONS = profile.judge_model
     nl.DEFAULT_LLM_NL_ASSERTIONS_ARGS = dict(profile.judge_llm_args)
+    if not getattr(nl.generate, "_strips_fences", False):
+        nl.generate = _strip_json_fences(nl.generate)
+
+
+def _strip_json_fences(generate):
+    """Wrap tau2's generate so ```json fenced replies parse.
+
+    The NL-assertion evaluator calls json.loads on the raw reply; GPT judges return
+    bare JSON, Haiku often wraps it in a Markdown code fence, which crashed grading.
+    """
+
+    def wrapped(*args, **kwargs):
+        message = generate(*args, **kwargs)
+        message.content = strip_code_fence(message.content)
+        return message
+
+    wrapped._strips_fences = True
+    return wrapped
+
+
+def strip_code_fence(text: str | None) -> str | None:
+    if not text:
+        return text
+    stripped = text.strip()
+    if stripped.startswith("```"):
+        stripped = stripped.split("\n", 1)[1] if "\n" in stripped else ""
+        if stripped.rstrip().endswith("```"):
+            stripped = stripped.rstrip()[:-3]
+    return stripped.strip()
 
 
 def build_config(
@@ -119,17 +148,36 @@ def pass_hat_k(num_trials: int, successes: int, k: int) -> float:
     return math.comb(successes, k) / math.comb(num_trials, k)
 
 
+def is_infra_error(sim) -> bool:
+    return sim.termination_reason.value == "infrastructure_error" or sim.reward_info is None
+
+
+def message_cost(sim, role: str) -> float:
+    """Sum the cost of one side's messages.
+
+    tau2's own agent_cost is None when any message lacks a cost (the scripted
+    greeting has none), which would zero the whole total.
+    """
+    if not getattr(sim, "messages", None):
+        cost = sim.agent_cost if role == "assistant" else sim.user_cost
+        return cost or 0.0
+    return sum(m.cost or 0.0 for m in sim.messages if getattr(m, "role", None) == role)
+
+
 def summarize(results, *, agent: str, language: str, split: str, profile: RunProfile) -> dict:
     """Reduce a tau2 Results object to the numbers the case study reports."""
     by_task: dict[str, list[float]] = defaultdict(list)
-    costs, user_costs, durations, infra_errors = [], [], [], 0
+    costs, user_costs, durations, errored = [], [], [], []
     for sim in results.simulations:
+        if is_infra_error(sim):
+            # A crash in the harness or the judge says nothing about the agent:
+            # leave it out of the scores and list it so it can be re-run.
+            errored.append(base_task_id(sim.task_id))
+            continue
         reward = sim.reward_info.reward if sim.reward_info else 0.0
-        if sim.termination_reason.value == "infrastructure_error":
-            infra_errors += 1
         by_task[base_task_id(sim.task_id)].append(1.0 if abs(reward - 1.0) < 1e-6 else 0.0)
-        costs.append(sim.agent_cost or 0.0)
-        user_costs.append(sim.user_cost or 0.0)
+        costs.append(message_cost(sim, "assistant"))
+        user_costs.append(message_cost(sim, "user"))
         durations.append(sim.duration)
 
     trials = min((len(v) for v in by_task.values()), default=0)
@@ -138,19 +186,20 @@ def summarize(results, *, agent: str, language: str, split: str, profile: RunPro
         scores = [pass_hat_k(len(v), int(sum(v)), k) for v in by_task.values()]
         pass_k[f"pass^{k}"] = round(sum(scores) / len(scores), 4)
 
-    n = len(results.simulations) or 1
+    n = len(costs) or 1
     return {
         "agent": agent,
         "language": language,
         "split": split,
         "tasks": len(by_task),
         "trials_per_task": trials,
-        "simulations": len(results.simulations),
+        "simulations": len(costs),
         **pass_k,
         "avg_agent_cost_usd": round(sum(costs) / n, 5),
         "avg_user_sim_cost_usd": round(sum(user_costs) / n, 5),
         "avg_duration_s": round(sum(durations) / n, 1),
-        "infra_errors": infra_errors,
+        "infra_errors": len(errored),
+        "infra_error_tasks": sorted(set(errored), key=int),
         "task_success": {t: v for t, v in sorted(by_task.items(), key=lambda x: int(x[0]))},
         "profile": asdict(profile),
         "created_at": datetime.now(UTC).isoformat(timespec="seconds"),

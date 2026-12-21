@@ -17,7 +17,19 @@ HELPER_MODEL = os.getenv("STEWARD_HELPER_MODEL", "anthropic/claude-haiku-5-5")
 # {"temperature": 0.0} must be replaced. Thinking is turned off for every role:
 # tau2 replays history without thinking blocks, and Sonnet 5.5 only accepts
 # "between_tools" as its thinking-off mode.
-AGENT_LLM_ARGS: dict = {"thinking": {"type": "between_tools"}, "max_tokens": 4096}
+# Prompt caching: the ~7k-token policy + tool schemas and the growing conversation
+# are re-sent every turn, so cache reads cut agent input cost by roughly 80%.
+# litellm injects the breakpoints; the LangGraph agent uses Anthropic's top-level
+# cache_control instead. Same caching for both agents keeps the comparison fair.
+CACHE_INJECTION = [
+    {"location": "message", "role": "system"},
+    {"location": "message", "index": -1},
+]
+AGENT_LLM_ARGS: dict = {
+    "thinking": {"type": "between_tools"},
+    "max_tokens": 4096,
+    "cache_control_injection_points": CACHE_INJECTION,
+}
 HELPER_LLM_ARGS: dict = {"thinking": {"type": "disabled"}, "max_tokens": 4096}
 
 
