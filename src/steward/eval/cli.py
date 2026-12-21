@@ -93,6 +93,25 @@ def discover(
     typer.echo(f"Wrote {run_discovery(size)}")
 
 
+@app.command("export-web")
+def export_web() -> None:
+    """Copy result summaries (and the discovery report) into web/lib/data for the
+    results pages. Per-task scores and run profiles stay out of the bundle."""
+    out_dir = RESULTS_DIR.parent / "web" / "lib" / "data"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    keep = ("task_success", "profile", "infra_error_tasks", "unsafe_write_tasks")
+    runs = []
+    for path in sorted(RESULTS_DIR.glob("*.json")):
+        data = json.loads(path.read_text())
+        if path.name == "discovery.json":
+            (out_dir / "discovery.json").write_text(json.dumps(data, ensure_ascii=False))
+            continue
+        row = {k: v for k, v in data.items() if k not in keep}
+        runs.append({"run": path.stem, "client": data.get("client", "retail"), **row})
+    (out_dir / "results.json").write_text(json.dumps(runs, ensure_ascii=False, indent=1) + "\n")
+    typer.echo(f"Wrote {len(runs)} runs to {out_dir}")
+
+
 @app.command()
 def report() -> None:
     """Print every saved summary as a Markdown table."""

@@ -21,6 +21,13 @@ const WRITE_TOOLS = new Set([
   "modify_user_address",
   "return_delivered_order_items",
   "exchange_delivered_order_items",
+  // airline (client #2)
+  "book_reservation",
+  "cancel_reservation",
+  "send_certificate",
+  "update_reservation_baggages",
+  "update_reservation_flights",
+  "update_reservation_passengers",
 ]);
 
 /** Replay the agent's steps into one slip per change it proposed. */
@@ -90,6 +97,18 @@ export function describeChange(tool: string, args: Record<string, unknown>): str
       return `Change the payment method of order ${order}`;
     case "modify_user_address":
       return "Change the customer's default address";
+    case "cancel_reservation":
+      return `Cancel reservation ${args.reservation_id ?? ""}`;
+    case "book_reservation":
+      return `Book a ${String(args.flight_type ?? "").replace("_", " ")} trip, ${args.origin ?? ""} to ${args.destination ?? ""}`;
+    case "send_certificate":
+      return `Send a ${money(Number(args.amount ?? 0))} travel certificate`;
+    case "update_reservation_baggages":
+      return `Change the checked bags on ${args.reservation_id ?? ""}`;
+    case "update_reservation_flights":
+      return `Change the flights on ${args.reservation_id ?? ""} (${String(args.cabin ?? "").replace("_", " ")})`;
+    case "update_reservation_passengers":
+      return `Change the passengers on ${args.reservation_id ?? ""}`;
     default:
       return tool.replaceAll("_", " ");
   }
@@ -100,6 +119,7 @@ const method = (id: unknown) => {
   if (text.startsWith("gift_card")) return "gift card";
   if (text.startsWith("credit_card")) return "credit card";
   if (text.startsWith("paypal")) return "PayPal";
+  if (text.startsWith("certificate")) return "travel certificate";
   return text;
 };
 
@@ -115,6 +135,9 @@ export function changeDetails(
     const isRefund = tool === "return_delivered_order_items";
     rows.push([isRefund ? "Paid back to" : "Payment", method(args.payment_method_id)]);
   }
+  if (args.payment_id) rows.push(["Payment", method(args.payment_id)]);
+  if (tool === "cancel_reservation") rows.push(["Paid back to", "the original payment methods"]);
+  if (args.total_baggages != null) rows.push(["Checked bags", String(args.total_baggages)]);
   if (args.reason) rows.push(["Reason", String(args.reason)]);
   if (args.address1) {
     const parts = [args.address1, args.address2, args.city, args.state, args.zip];
@@ -144,6 +167,37 @@ function blockReason(rule: string, reason: string): string {
       return "The gift card doesn't have enough on it.";
     case "return_or_exchange_is_chosen":
       return "An order can have one return or one exchange, not both. The customer has to choose.";
+    // airline (client #2)
+    case "customer_is_identified":
+      return "The passenger hasn't given a user id the agent has checked yet.";
+    case "reservation_was_looked_up":
+      return "The agent has to look this reservation up first.";
+    case "reservation_belongs_to_customer":
+      return "This reservation belongs to someone else.";
+    case "reservation_is_active":
+      return "This reservation is already cancelled.";
+    case "cancellation_is_allowed":
+      return reason.includes("flown")
+        ? "Part of this trip has been flown, so only a person can help."
+        : "The airline's rules don't allow this cancellation: no insurance, not business, booked over 24 hours ago, and no flight cancelled by the airline.";
+    case "basic_economy_flights_unchanged":
+      return "Basic economy flights can't be changed.";
+    case "route_and_trip_type_unchanged":
+      return "A flight change has to keep the same origin, destination and trip type.";
+    case "cabin_unchanged_after_flying":
+      return "The cabin can't change once part of the trip has been flown.";
+    case "bags_are_only_added":
+      return "Checked bags can be added but not removed.";
+    case "passenger_count_unchanged":
+      return "The number of passengers can't change.";
+    case "payment_is_in_profile":
+      return "That payment method isn't on the passenger's profile, or can't pay for changes.";
+    case "booking_payment_limits":
+      return "A booking can use at most one certificate, one credit card and three gift cards.";
+    case "compensation_is_allowed":
+      return reason.includes("explicitly")
+        ? "The agent may not offer compensation the passenger didn't ask for."
+        : "This compensation isn't allowed, or not at this amount.";
     default:
       return reason;
   }
@@ -159,6 +213,11 @@ const READS: Record<string, string> = {
   list_all_product_types: "Listed the shop's products",
   calculate: "Did a calculation",
   transfer_to_human_agents: "Handed the conversation to a person",
+  get_reservation_details: "Read a reservation",
+  get_flight_status: "Checked a flight's status",
+  search_direct_flight: "Searched direct flights",
+  search_onestop_flight: "Searched one-stop flights",
+  list_all_airports: "Listed the airports",
 };
 
 /** One plain sentence per step, shown while the agent works. */
@@ -171,17 +230,17 @@ export function describeStep(s: Step): string | null {
       return `Read the message as: ${intents.join(", ") || "nothing specific"}`;
     }
     case "guard":
-      if (s.kind === "block") return "Shop rules stopped the change";
+      if (s.kind === "block") return "Policy rules stopped the change";
       return s.kind === "needs_approval"
-        ? "Shop rules passed; the refund needs an operator"
-        : "Shop rules passed";
+        ? "Policy rules passed; the refund needs an operator"
+        : "Policy rules passed";
     case "confirm":
       return s.confirmed ? "Checked the customer said yes" : "The customer hasn't said yes yet";
     case "approve":
       return s.approved ? "Operator approved" : "Operator denied";
     case "execute": {
       const tool = s.tool as string;
-      const text = READS[tool] ?? "Made the change in the shop";
+      const text = READS[tool] ?? "Made the change";
       return s.error ? `${text}, but it failed` : text;
     }
     case "respond":

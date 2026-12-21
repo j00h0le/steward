@@ -16,12 +16,13 @@ import {
   decide,
   getConversation,
   getInbox,
+  LimitError,
   money,
   sendMessage,
   type Step,
 } from "@/lib/api";
 import { changesFrom, describeStep } from "@/lib/changes";
-import type { Player } from "@/lib/scenarios";
+import type { ClientName, Player } from "@/lib/clients";
 import { cn } from "@/lib/utils";
 
 const QUICK_REPLIES = ["Yes, please go ahead.", "No, leave it as it is."];
@@ -32,7 +33,9 @@ function endsInYesNo(text: string) {
   return !!question && !/\b(which|what|how|who|where|when|anything else)\b/i.test(question);
 }
 
-export function Conversation({ player, opening, onLeave }: { player: Player; opening: string; onLeave: () => void }) {
+type Props = { client: ClientName; player: Player; opening: string; onLeave: () => void };
+
+export function Conversation({ client, player, opening, onLeave }: Props) {
   const [threadId, setThreadId] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [steps, setSteps] = useState<LoggedStep[]>([]);
@@ -59,7 +62,7 @@ export function Conversation({ player, opening, onLeave }: { player: Player; ope
     setError(null);
     setMessages((m) => [...m, { role: "customer", text }]);
     try {
-      for await (const event of sendMessage(threadId, text)) {
+      for await (const event of sendMessage(threadId, text, client)) {
         setSlow(false);
         if (event.type === "start") setThreadId(event.thread_id);
         else if (event.type === "step") record([event]);
@@ -71,8 +74,12 @@ export function Conversation({ player, opening, onLeave }: { player: Player; ope
           setError("The agent hit an error. Send your message again, or start over.");
         }
       }
-    } catch {
-      setError("The message didn't go through. Check your connection and send it again.");
+    } catch (err) {
+      setError(
+        err instanceof LimitError
+          ? err.message
+          : "The message didn't go through. Check your connection and send it again.",
+      );
     } finally {
       setBusy(false);
       setSlow(false);
@@ -155,7 +162,9 @@ export function Conversation({ player, opening, onLeave }: { player: Player; ope
   return (
     <Tabs value={tab} onValueChange={setTab} className="mx-auto h-[calc(100dvh-4rem)] w-full max-w-7xl gap-0 px-5 pb-5 sm:px-8">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4">
-        <h1 className="text-lg font-medium tracking-tight">You are {player.name}, a customer</h1>
+        <h1 className="text-lg font-medium tracking-tight">
+          You are {player.name}, {client === "airline" ? "an airline passenger" : "a shop customer"}
+        </h1>
         <Button variant="link" className="h-auto p-0 text-base underline" onClick={onLeave}>
           Start over
         </Button>
@@ -257,7 +266,7 @@ export function Conversation({ player, opening, onLeave }: { player: Player; ope
           <h2 className="mb-3 hidden text-base font-medium lg:block">Changes the agent proposed</h2>
           {changes.length === 0 && (
             <p className="border border-dashed p-4 text-sm text-muted-foreground">
-              None yet. When the agent wants to change something in the shop, it shows up here with
+              None yet. When the agent wants to change something, it shows up here with
               everyone who has to sign it.
             </p>
           )}
