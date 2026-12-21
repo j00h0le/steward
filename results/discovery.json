@@ -1,0 +1,10939 @@
+{
+ "source": "Bitext customer support dataset (CDLA-Sharing-1.0), 27 intents",
+ "messages": 2000,
+ "embedding_model": "BAAI/bge-m3",
+ "clusters_found": 36,
+ "true_intents": 27,
+ "silhouette_by_k": {
+  "12": 0.2364,
+  "14": 0.254,
+  "16": 0.2512,
+  "18": 0.2762,
+  "20": 0.2801,
+  "22": 0.2754,
+  "24": 0.2842,
+  "26": 0.2848,
+  "28": 0.276,
+  "30": 0.2832,
+  "32": 0.2618,
+  "34": 0.2796,
+  "36": 0.2941,
+  "38": 0.2687,
+  "40": 0.2824
+ },
+ "adjusted_rand_index": {
+  "ko": 0.7,
+  "en": 0.701
+ },
+ "normalized_mutual_info_ko": 0.873,
+ "coverage_share": {
+  "handoff": 0.278,
+  "handled": 0.325,
+  "not_covered": 0.398
+ },
+ "clusters": [
+  {
+   "id": 2,
+   "name_en": "Refund policy and status inquiries",
+   "name_ko": "환불 정책 및 진행 상황 문의",
+   "size": 122,
+   "share": 0.061,
+   "coverage": "handoff",
+   "why": "Customers ask about refund eligibility, policy, request steps, and refund status/timing; the agent has no policy-lookup or refund-tracking tool, so it can only look up orders and transfer to a human for refund questions.",
+   "top_intent": "check_refund_policy",
+   "purity": 0.623,
+   "examples": [
+    {
+     "ko": "어떤 경우에 환불을 요청할 수 있는지 확인하고 싶어요.",
+     "en": "I try to check in which cases can I ask to be reimbursed"
+    },
+    {
+     "ko": "환불 정책을 어디서 확인할 수 있는지 모르겠어요.",
+     "en": "I don't know how I can check your refund policy"
+    },
+    {
+     "ko": "어떤 상황에서 환불을 요청할 수 있는지 알려주세요.",
+     "en": "help me see in what situations can I ask for a refund"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "name_en": "Update shipping address",
+   "name_ko": "배송지 주소 변경",
+   "size": 119,
+   "share": 0.0595,
+   "coverage": "handled",
+   "why": "Customers asking to change or add a shipping address are covered by the agent's ability to change a pending order's shipping address and the customer's default address.",
+   "top_intent": "change_shipping_address",
+   "purity": 0.504,
+   "examples": [
+    {
+     "ko": "배송지 주소를 변경하는 데 도움이 필요해요.",
+     "en": "I need help trying to update my deliery address"
+    },
+    {
+     "ko": "배송 주소 변경을 도와주세요.",
+     "en": "i want supports trying to update the shipping address"
+    },
+    {
+     "ko": "배송 주소를 어떻게 변경해야 하는지 모르겠어요.",
+     "en": "i dont know what i have to do to update my shipping address"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name_en": "Check delivery arrival time",
+   "name_ko": "배송 도착 예정일 확인",
+   "size": 78,
+   "share": 0.039,
+   "coverage": "handled",
+   "why": "The agent can look up the customer's orders and product details, which should include shipping status and expected delivery information to answer when an item will arrive.",
+   "top_intent": "delivery_period",
+   "purity": 0.987,
+   "examples": [
+    {
+     "ko": "제 상품이 언제 도착하는지 어디서 볼 수 있나요?",
+     "en": "where can I see when will my article arrive?"
+    },
+    {
+     "ko": "상품을 받을 때까지 얼마나 걸리는지 확인할 수 있나요?",
+     "en": "is it possible to check how soon can i expect the item"
+    },
+    {
+     "ko": "상품이 얼마나 빨리 도착할지 어떻게 확인하나요?",
+     "en": "how to check how soon can i expect the article"
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "name_en": "Report a signup error",
+   "name_ko": "회원가입 오류 신고",
+   "size": 77,
+   "share": 0.0385,
+   "coverage": "handoff",
+   "why": "Customers want to report signup/registration errors, which the agent has no tool to log or fix, so it can only transfer them to a human agent.",
+   "top_intent": "registration_problems",
+   "purity": 0.987,
+   "examples": [
+    {
+     "ko": "회원가입 중 발생한 오류를 신고하고 싶어요. 도와주세요.",
+     "en": "want help to inform of errors with a signup"
+    },
+    {
+     "ko": "사용자 프로필을 열 수가 없는데, 회원가입 오류는 어디에 신고하나요?",
+     "en": "i cant open a user profile where do i report sign-u errors"
+    },
+    {
+     "ko": "2. 회원가입이 안 돼요. 회원가입 문제를 알릴 수 있나요?",
+     "en": "I can't register, can I notify of registration problems?"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "name_en": "File a complaint against company",
+   "name_ko": "회사에 대한 고객 불만 접수",
+   "size": 72,
+   "share": 0.036,
+   "coverage": "handoff",
+   "why": "Customers want to formally lodge a complaint or claim against the company, which is a general grievance process beyond the agent's order tools, so it should be transferred to a human agent.",
+   "top_intent": "complaint",
+   "purity": 1.0,
+   "examples": [
+    {
+     "ko": "고객 클레임을 접수할 수 있나요?",
+     "en": "cani file a customer claim"
+    },
+    {
+     "ko": "귀사에 대해 고객 클레임을 접수하는 데 도움이 필요해요.",
+     "en": "want help filing a cudtomer claim against ur organization"
+    },
+    {
+     "ko": "귀사에 대해 고객 불만을 접수하는 데 도움이 필요해요.",
+     "en": "assistance lodging a customer complaint against your company"
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "name_en": "Request a rebate or refund",
+   "name_ko": "리베이트·환급 요청",
+   "size": 72,
+   "share": 0.036,
+   "coverage": "not_covered",
+   "why": "Customers ask to request rebates, reimbursements, or compensation and check their status, but the agent has no tool or policy for rebates, rewards, or compensation payouts; its refund-like actions are limited to returns and exchanges of delivered items.",
+   "top_intent": "get_refund",
+   "purity": 0.486,
+   "examples": [
+    {
+     "ko": "제 돈에 대한 보상을 요청할 수 있도록 도와주실 수 있나요?",
+     "en": "could you help me to request a compensation of my money?"
+    },
+    {
+     "ko": "제 돈을 반환받으려면 어떻게 해야 하는지 모르겠어요",
+     "en": "I don't know how to demand a restitution of my money"
+    },
+    {
+     "ko": "23. 제 돈에 대한 보상을 요청하는 데 도와주실 수 있나요?",
+     "en": "could ya help me requesting compensations of my money"
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "name_en": "Check order status and tracking",
+   "name_ko": "주문 상태 및 배송 조회",
+   "size": 70,
+   "share": 0.035,
+   "coverage": "handled",
+   "why": "The agent can look up orders by customer and order details, which covers checking current status, shipping progress, and ETA for a given order number.",
+   "top_intent": "track_order",
+   "purity": 0.986,
+   "examples": [
+    {
+     "ko": "주문 {{Order Number}}의 배송 예정일(ETA)이 보이지 않아요.",
+     "en": "icant see the eta of purchase {{Order Number}}"
+    },
+    {
+     "ko": "주문 {{Order Number}}을 찾는 방법을 모르겠어요.",
+     "en": "I do not know what to do to locate order {{Order Number}}"
+    },
+    {
+     "ko": "주문 {{Order Number}}의 현재 상태가 대체 어떻게 된 거예요?",
+     "en": "see order {{Order Number}} fucking current status"
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "name_en": "Open a new account",
+   "name_ko": "새 계정 개설",
+   "size": 69,
+   "share": 0.0345,
+   "coverage": "not_covered",
+   "why": "The messages ask to open or create a new account (often with unfilled template placeholders), but the agent's tools only find existing customers and manage orders, addresses, and payment methods, with no tool to create accounts.",
+   "top_intent": "create_account",
+   "purity": 0.522,
+   "examples": [
+    {
+     "ko": "{{Account Category}} 계정은 어디서 만들 수 있나요?",
+     "en": "where do I create a {{Account Category}} account?"
+    },
+    {
+     "ko": "{{Account Type}} 계정으로 변경하려면 어떻게 해야 하나요?",
+     "en": "what do I ned to do to change to the {{Account Type}} account?"
+    },
+    {
+     "ko": "아버지를 위해 {{Account Type}} 계정을 어떻게 개설하나요?",
+     "en": "how to open a {{Account Type}} account for my dad?"
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "name_en": "Modify an existing order",
+   "name_ko": "주문 수정 (상품 추가·제거·교환)",
+   "size": 69,
+   "share": 0.0345,
+   "coverage": "handled",
+   "why": "The agent can change a pending order's items (add/remove/swap) and can handle exchanges of delivered items, so these requests are within its tools.",
+   "top_intent": "change_order",
+   "purity": 0.986,
+   "examples": [
+    {
+     "ko": "{{Order Number}} 주문의 상품 여러 개를 교환하고 싶어요. 도와주세요.",
+     "en": "help me switch several products of purchase {{Order Number}}"
+    },
+    {
+     "ko": "{{Order Number}} 주문의 상품 하나를 교환해 주세요.",
+     "en": "swap an item of purchase {{Order Number}}"
+    },
+    {
+     "ko": "{{Order Number}} 주문에서 빠진 상품이 있는데, 추가해 주실 수 있나요?",
+     "en": "I missed an item in purchase {{Order Number}}, could you add it?"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name_en": "Check accepted payment methods",
+   "name_ko": "사용 가능한 결제 수단 확인",
+   "size": 68,
+   "share": 0.034,
+   "coverage": "not_covered",
+   "why": "Customers ask which payment methods the shop accepts in general; none of the agent's tools list store-wide accepted payment options (payment method changes apply only to a pending order).",
+   "top_intent": "check_payment_methods",
+   "purity": 1.0,
+   "examples": [
+    {
+     "ko": "결제 수단을 확인할 수 있나요?",
+     "en": "is it possible to see your available payment methods?"
+    },
+    {
+     "ko": "받으실 수 있는 결제 수단 목록을 알려주실 수 있나요?",
+     "en": "need assistance listing your accepted payment options"
+    },
+    {
+     "ko": "어떤 결제 수단이 있는지 확인하고 싶어요",
+     "en": "I want to see what payment options are availabl"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "name_en": "Reach a live agent",
+   "name_ko": "상담원 연결 요청",
+   "size": 68,
+   "share": 0.034,
+   "coverage": "handoff",
+   "why": "Customers want to talk or chat with a live human agent; the agent can't connect to a live channel itself but can transfer the customer to a human with a summary.",
+   "top_intent": "contact_human_agent",
+   "purity": 0.926,
+   "examples": [
+    {
+     "ko": "담당 상담원에게 연결해 주실 수 있나요?",
+     "en": "can ya direct to me an assistant"
+    },
+    {
+     "ko": "2. 실시간 상담원과 연결해 주실 수 있나요?",
+     "en": "can you help me speak to a live agent?"
+    },
+    {
+     "ko": "상담원과 대화를 할 수가 없어요",
+     "en": "I can't speak to an assistant"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "name_en": "Newsletter subscribe or unsubscribe",
+   "name_ko": "뉴스레터 구독 신청·취소",
+   "size": 66,
+   "share": 0.033,
+   "coverage": "not_covered",
+   "why": "The agent's tools cover orders, products, profile, and addresses, but nothing manages newsletter subscriptions, so it can't sign up or cancel a customer.",
+   "top_intent": "newsletter_subscription",
+   "purity": 1.0,
+   "examples": [
+    {
+     "ko": "뉴스레터 구독 취소를 도와주세요.",
+     "en": "help me cancelling my newsletter subscription"
+    },
+    {
+     "ko": "뉴스레터 구독 취소를 도와주실 수 있나요?",
+     "en": "assistance cancelling my newsletter subscription"
+    },
+    {
+     "ko": "뉴스레터 구독을 취소해야 합니다.",
+     "en": "i have to cancel my subscription to ur newsletter"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name_en": "Reset account password or access key",
+   "name_ko": "계정 비밀번호 또는 액세스 키 재설정",
+   "size": 63,
+   "share": 0.0315,
+   "coverage": "not_covered",
+   "why": "Customers want to reset or recover their account password or access key, but the agent's tools only cover finding accounts, orders, addresses, and payment methods, with no credential reset or recovery function.",
+   "top_intent": "recover_password",
+   "purity": 1.0,
+   "examples": [
+    {
+     "ko": "액세스 키 재설정에 대한 정보가 필요해요.",
+     "en": "I need information about the access key reset"
+    },
+    {
+     "ko": "프로필 비밀번호를 찾는 데 도와주세요.",
+     "en": "help to retrieve the password of my profile"
+    },
+    {
+     "ko": "사용자 프로필 비밀번호는 어디서 복구하나요?",
+     "en": "where do I restore the password of my user profile?"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "name_en": "Report a payment problem",
+   "name_ko": "결제 문제 신고",
+   "size": 63,
+   "share": 0.0315,
+   "coverage": "handoff",
+   "why": "The agent has no tool to log or investigate payment failures or errors, so it can only transfer the customer to a human agent with a summary.",
+   "top_intent": "payment_issue",
+   "purity": 1.0,
+   "examples": [
+    {
+     "ko": "결제 관련 오류를 신고하고 싶어요. 정말 짜증나네요.",
+     "en": "I would like to report fucking errors with payment"
+    },
+    {
+     "ko": "결제 문제를 알리고 싶어요. 도와주세요.",
+     "en": "help me to notify of issues with payments"
+    },
+    {
+     "ko": "온라인 결제에 문제가 생겨서 신고하고 싶어요.",
+     "en": "reporting troubles with online payment"
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "name_en": "Cancel a pending order",
+   "name_ko": "주문 취소하기",
+   "size": 63,
+   "share": 0.0315,
+   "coverage": "handled",
+   "why": "Customers ask for help cancelling a specific order by number, which the agent can do for pending orders with its cancel-order tool.",
+   "top_intent": "cancel_order",
+   "purity": 0.921,
+   "examples": [
+    {
+     "ko": "주문 {{Order Number}}에서 상품 하나를 삭제하고 싶어요.",
+     "en": "delete a product from order {{Order Number}}"
+    },
+    {
+     "ko": "주문 {{Order Number}} 취소를 도와주세요.",
+     "en": "I need help cancelling purchase {{Order Number}}"
+    },
+    {
+     "ko": "주문 {{Order Number}} 취소를 도와주세요.",
+     "en": "I need help with canceling purchase {{Order Number}}"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name_en": "Edit account details",
+   "name_ko": "계정 정보 수정",
+   "size": 62,
+   "share": 0.031,
+   "coverage": "handled",
+   "why": "The agent can look up the customer's profile and change the default address, but it has no tool to edit other profile fields such as name or contact details, so coverage is partial and the cluster is best treated as handled only for what the tools support.",
+   "top_intent": "edit_account",
+   "purity": 1.0,
+   "examples": [
+    {
+     "ko": "Freemium 계정의 정보를 수정하고 싶어요.",
+     "en": "correct information on Freemiumaccount"
+    },
+    {
+     "ko": "회원 정보를 수정하려면 어떻게 해야 하나요?",
+     "en": "I need to edit my user, how could I do it?"
+    },
+    {
+     "ko": "사용자 정보를 변경해야 해요.",
+     "en": "i have got to change my user info"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "name_en": "Find or download an invoice",
+   "name_ko": "청구서 찾기 또는 다운로드",
+   "size": 61,
+   "share": 0.0305,
+   "coverage": "not_covered",
+   "why": "Customers want to find, view, download, or have emailed an invoice/receipt from a named sender, but the agent's tools only cover orders, products, profiles, cancellations, changes, returns and exchanges, with no invoice or document retrieval tool.",
+   "top_intent": "check_invoice",
+   "purity": 0.508,
+   "examples": [
+    {
+     "ko": "{{Person Name}}님의 청구서를 보고 싶어요.",
+     "en": "see invoicefrom {{Person Name}}"
+    },
+    {
+     "ko": "{{Person Name}}가 보낸 인보이스를 확인하고 싶어요.",
+     "en": "check invoices from {{Person Name}}"
+    },
+    {
+     "ko": "28. {{Person Name}}님이 보낸 청구서를 찾아주세요.",
+     "en": "look for my invoice from {{Person Name}}"
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "name_en": "Submit product or service feedback",
+   "name_ko": "상품·서비스 리뷰 및 피드백 제출",
+   "size": 61,
+   "share": 0.0305,
+   "coverage": "not_covered",
+   "why": "Customers want to leave reviews, comments, or feedback on products or services, but the agent has no tool to submit or store reviews and no policy for it; it is not an order or account action.",
+   "top_intent": "review",
+   "purity": 1.0,
+   "examples": [
+    {
+     "ko": "회사에 피드백을 남기려면 어떻게 해야 하나요?",
+     "en": "how can i leave my feedback for ur company"
+    },
+    {
+     "ko": "상품에 대한 리뷰를 작성하려면 어떻게 해야 하나요?",
+     "en": "what do I need to do to write an opinion for a product?"
+    },
+    {
+     "ko": "회사에 리뷰를 남기려면 어떻게 해야 하는지 모르겠어요",
+     "en": "i do not know what to doi to leave a review for ur company"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "name_en": "Help placing a new order",
+   "name_ko": "새 상품 주문 도움 요청",
+   "size": 57,
+   "share": 0.0285,
+   "coverage": "handoff",
+   "why": "Customers want guidance on buying several products, but the agent has no tool to create new orders; it can only modify or cancel pending orders, so it should transfer to a human for new purchases.",
+   "top_intent": "place_order",
+   "purity": 1.0,
+   "examples": [
+    {
+     "ko": "여러 상품을 구매하는 데 도움이 필요해요.",
+     "en": "I need assistance purchasing several products"
+    },
+    {
+     "ko": "상품을 적립하려면 어떻게 해야 하는지 모르겠어요.",
+     "en": "I do not know what to do to earn some products"
+    },
+    {
+     "ko": "상품 하나를 구매하는 데 도움이 필요해요.",
+     "en": "I need assistance to acquire an article"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "name_en": "Request a refund or rebate",
+   "name_ko": "환불 또는 환급 요청",
+   "size": 53,
+   "share": 0.0265,
+   "coverage": "handled",
+   "why": "Customers ask for a refund, rebate, or reimbursement of an amount they paid, and the agent can return or exchange delivered items and cancel or modify pending orders to address this.",
+   "top_intent": "track_refund",
+   "purity": 0.547,
+   "examples": [
+    {
+     "ko": "{{Refund Amount}} 달러를 환불해 주세요.",
+     "en": "reimbursing {{Refund Amount}} ddollars"
+    },
+    {
+     "ko": "{{Refund Amount}}달러 환불을 기다리고 있어요.",
+     "en": "I am waiting for a reimbursement of {{Refund Amount}} dollras"
+    },
+    {
+     "ko": "보상금으로 {{Currency Symbol}}{{Refund Amount}}을 받아야 합니다.",
+     "en": "I expect a fucking compensation of {{Currency Symbol}}{{Refund Amount}}"
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "name_en": "Close or delete account tier",
+   "name_ko": "계정 해지/삭제 문의",
+   "size": 52,
+   "share": 0.026,
+   "coverage": "handoff",
+   "why": "Customers ask how to close or delete a gold, standard, pro, or premium account, but the agent has no tool to cancel or delete accounts, only orders, so it can only transfer to a human.",
+   "top_intent": "delete_account",
+   "purity": 1.0,
+   "examples": [
+    {
+     "ko": "{{Account Type}} 계정을 해지하고 싶어요.",
+     "en": "canceling {{Account Type}} account"
+    },
+    {
+     "ko": "{{Account Category}} 계정을 해지하고 싶어요",
+     "en": "close {{Account Category}} account"
+    },
+    {
+     "ko": "프로 계정을 쓰지 않는데, 어떻게 삭제하나요?",
+     "en": "I don't use my bloody pro account, how do I remove it?"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "name_en": "Open or switch account tier",
+   "name_ko": "계정 등급(스탠다드/프로/무료) 개설·전환",
+   "size": 50,
+   "share": 0.025,
+   "coverage": "not_covered",
+   "why": "The messages are about opening, switching to, or using standard/pro/freemium membership account tiers, which is not part of the shop-order tools (orders, products, addresses, returns, payment) this agent has.",
+   "top_intent": "switch_account",
+   "purity": 0.66,
+   "examples": [
+    {
+     "ko": "딸을 위해 새 스탠다드 계정을 개설하고 싶어요.",
+     "en": "opening new standard account for daughter"
+    },
+    {
+     "ko": "5. 일반 계정으로 변경하는 것을 도와주세요.",
+     "en": "help to change to the standard account"
+    },
+    {
+     "ko": "프리미엄 프로필은 어떻게 사용하나요?",
+     "en": "how do I use the freemium profile?"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "name_en": "Manage platinum/premium account tier",
+   "name_ko": "플래티넘/프리미엄 계정 등급 관리",
+   "size": 46,
+   "share": 0.023,
+   "coverage": "not_covered",
+   "why": "The agent's tools cover orders, products, addresses, and profile lookup, but none create, upgrade, modify, cancel, or delete membership/account tiers (platinum, gold, premium), so the agent can only transfer, not resolve.",
+   "top_intent": "create_account",
+   "purity": 0.391,
+   "examples": [
+    {
+     "ko": "플래티넘 계정의 정보를 수정하고 싶어요.",
+     "en": "edit info on platinum accunt"
+    },
+    {
+     "ko": "딸을 위해 골드 계정을 어떻게 개설하는지 모르겠어요.",
+     "en": "I don't know how I can open a gold account for my daughter"
+    },
+    {
+     "ko": "골드 계정으로 변경하는 데 도움이 필요해요",
+     "en": "I want assistance to chjange to the gold account"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "name_en": "Check early termination and withdrawal fees",
+   "name_ko": "조기 해지 및 출금 수수료 확인",
+   "size": 46,
+   "share": 0.023,
+   "coverage": "not_covered",
+   "why": "Customers ask about early termination, cancellation and withdrawal fees, which are financial-account charges; the shop agent has no tool or policy for fee lookups on such accounts.",
+   "top_intent": "check_cancellation_fee",
+   "purity": 1.0,
+   "examples": [
+    {
+     "ko": "조기 해지 수수료는 어떻게 확인하나요?",
+     "en": "hw can i see the early termination fee"
+    },
+    {
+     "ko": "출금 수수료를 확인하는 데 도움이 필요해요.",
+     "en": "need assistance to see the withdrawal fee"
+    },
+    {
+     "ko": "조기 해지 수수료를 확인할 수 있을까요?",
+     "en": "can you help me to see the early termination fees?"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name_en": "Check available shipping options",
+   "name_ko": "이용 가능한 배송 옵션 확인",
+   "size": 45,
+   "share": 0.0225,
+   "coverage": "handled",
+   "why": "Customers ask what delivery methods are offered; the agent can look up shop product/order info to describe shipping options, though no dedicated shipping-options tool exists, so it relies on order and product lookups.",
+   "top_intent": "delivery_options",
+   "purity": 1.0,
+   "examples": [
+    {
+     "ko": "14. 배송 방법을 확인하려면 어떻게 해야 하는지 모르겠어요.",
+     "en": "i dont know what i have to do to see the shipment methods"
+    },
+    {
+     "ko": "배송 방법을 확인하는 데 도움이 필요합니다.",
+     "en": "I want assistance to check the methods for delivery"
+    },
+    {
+     "ko": "이용 가능한 배송 옵션을 확인해야 합니다.",
+     "en": "i have to check what delivery options are available"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "name_en": "Check customer support hours",
+   "name_ko": "고객센터 상담 가능 시간 확인",
+   "size": 45,
+   "share": 0.0225,
+   "coverage": "not_covered",
+   "why": "The agent's tools cover orders, products, profiles, and transfers, but none expose support hours, so this informational question has no tool or policy to answer it.",
+   "top_intent": "contact_customer_service",
+   "purity": 1.0,
+   "examples": [
+    {
+     "ko": "고객지원 상담은 몇 시부터 몇 시까지 전화할 수 있나요?",
+     "en": "will you tell me what hours I can call customer assistance?"
+    },
+    {
+     "ko": "고객 지원팀에 몇 시에 연락할 수 있는지 확인하고 싶어요",
+     "en": "help to see at what time I can contact customer support"
+    },
+    {
+     "ko": "30. 고객지원에 연락할 수 있는 시간을 확인하고 싶어요.",
+     "en": "I try to check what hours I can reach customer assistance"
+    }
+   ]
+  },
+  {
+   "id": 0,
+   "name_en": "Reach customer support",
+   "name_ko": "고객센터 연락 방법 문의",
+   "size": 44,
+   "share": 0.022,
+   "coverage": "handoff",
+   "why": "Customers want to know how to contact or call customer support, including a free phone number; the agent can't give phone numbers itself but can transfer the customer to a human agent.",
+   "top_intent": "contact_customer_service",
+   "purity": 0.955,
+   "examples": [
+    {
+     "ko": "누군가에게 연락하려면 어떻게 해야 하나요?",
+     "en": "what do I have to do to contact someone?"
+    },
+    {
+     "ko": "고객지원팀에 연락하는 방법을 도와주세요.",
+     "en": "I need help to get in touch with customer support"
+    },
+    {
+     "ko": "고객센터와 상담하려면 어떻게 해야 하나요?",
+     "en": "I don't know how to talk with customer service"
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "name_en": "Cancel or edit a pending order",
+   "name_ko": "주문 취소 또는 수정",
+   "size": 34,
+   "share": 0.017,
+   "coverage": "handled",
+   "why": "The agent can cancel a pending order and change a pending order's items, so these requests (cancel, remove an item, edit) are directly supported by its tools, as long as the order is still pending.",
+   "top_intent": "cancel_order",
+   "purity": 0.647,
+   "examples": [
+    {
+     "ko": "{{Order Number}} 주문에서 상품 하나를 뺄 수가 없어요.",
+     "en": "i cannot remove an article from purchase {{Order Number}}"
+    },
+    {
+     "ko": "17. 주문 {{Order Number}} 구매를 어디서 취소할 수 있나요?",
+     "en": "were can i cancel purchase {{Order Number}}"
+    },
+    {
+     "ko": "25. {{Order Number}} 주문을 어떻게 취소하는지 모르겠어요.",
+     "en": "I don't know how to cancel purchase {{Order Number}}"
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "name_en": "Check shipping availability by location",
+   "name_ko": "배송 지역 및 주문 가능 여부 확인",
+   "size": 32,
+   "share": 0.016,
+   "coverage": "not_covered",
+   "why": "Customers ask whether the shop ships to or accepts orders from a given city or country, which is a general policy question the agent has no tool or policy to answer.",
+   "top_intent": "delivery_options",
+   "purity": 1.0,
+   "examples": [
+    {
+     "ko": "{{Delivery City}}에서도 주문할 수 있나요?",
+     "en": "cn I place an order from {{Delivery City}}?"
+    },
+    {
+     "ko": "{{Delivery City}}에서도 주문할 수 있나요?",
+     "en": "can I order from {{Delivery City}}?"
+    },
+    {
+     "ko": "32. {{Delivery Country}}에서도 주문할 수 있나요?",
+     "en": "is it possible to order from {{Delivery Country}}"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name_en": "Update or correct address",
+   "name_ko": "주소 수정 또는 변경",
+   "size": 30,
+   "share": 0.015,
+   "coverage": "handled",
+   "why": "The agent can change a pending order's shipping address and the customer's default address, so these address correction requests fall within its tools.",
+   "top_intent": "change_shipping_address",
+   "purity": 1.0,
+   "examples": [
+    {
+     "ko": "주소를 변경하는 데 도움이 필요해요",
+     "en": "I wantassistance trying to update my address"
+    },
+    {
+     "ko": "주소를 업데이트하는 데 도움이 필요해요",
+     "en": "I need help to updae the address"
+    },
+    {
+     "ko": "주소를 정정하는 데 문제가 있어요",
+     "en": "i have a trouble trying to correct my address"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "name_en": "Find or download an invoice",
+   "name_ko": "청구서/인보이스 찾기 및 다운로드",
+   "size": 27,
+   "share": 0.0135,
+   "coverage": "handled",
+   "why": "Customers ask how to find, view, or download a specific invoice/bill by number; the agent can look up the customer's orders and retrieve the order details tied to that invoice number.",
+   "top_intent": "check_invoice",
+   "purity": 0.593,
+   "examples": [
+    {
+     "ko": "#00108 청구서를 찾으려면 어떻게 해야 하는지 모르겠어요.",
+     "en": "I don't know what I have to do to look for invoice #00108"
+    },
+    {
+     "ko": "40. 청구서 #00108을 확인하려면 어떻게 해야 하는지 모르겠어요.",
+     "en": "I don't know what I need to do to check my invoice #00108"
+    },
+    {
+     "ko": "청구서 #85632를 간단히 확인하는 방법을 모르겠습니다.",
+     "en": "i dont know how to take a quick look at bill #85632"
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "name_en": "View or send an invoice",
+   "name_ko": "송장/청구서 확인 또는 발송",
+   "size": 26,
+   "share": 0.013,
+   "coverage": "not_covered",
+   "why": "Customers want to view, download, or get emailed a copy of invoice #12588, but the agent has no tool to retrieve or send invoice documents (only order lookup, which doesn't provide invoice files).",
+   "top_intent": "check_invoice",
+   "purity": 0.654,
+   "examples": [
+    {
+     "ko": "인보이스 #12588을 받으려면 어떻게 해야 하는지 모르겠어요.",
+     "en": "i do not know what to do to get my invoice #12588"
+    },
+    {
+     "ko": "송장 #12588을 찾고 싶습니다. 도와주세요.",
+     "en": "I want assistance looking for my invoice #12588"
+    },
+    {
+     "ko": "29. 청구서 #12588을 다운로드하는 방법을 모르겠어요.",
+     "en": "i d not know what to do to download bill #12588"
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "name_en": "Check early termination penalty",
+   "name_ko": "조기 해지 위약금 확인",
+   "size": 25,
+   "share": 0.0125,
+   "coverage": "not_covered",
+   "why": "Customers ask how much the early termination or cancellation penalty is and where to see it, but the agent has no tool or policy for contract termination fees; it only handles orders, returns, addresses, and payment changes.",
+   "top_intent": "check_cancellation_fee",
+   "purity": 1.0,
+   "examples": [
+    {
+     "ko": "계약을 위반하면 어떤 페널티가 있나요?",
+     "en": "what are the penalties for breaking the contract ?"
+    },
+    {
+     "ko": "취소 페널티를 어디서 확인하는지 모르겠어요.",
+     "en": "I don't know how to see the cancellation penalties"
+    },
+    {
+     "ko": "취소 페널티를 확인하는 방법을 알려주실 수 있나요?",
+     "en": "canuhelp me to see the cancellation penalty"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "name_en": "Retrieve invoices from a sender",
+   "name_ko": "발신자로부터 송장 받기",
+   "size": 24,
+   "share": 0.012,
+   "coverage": "not_covered",
+   "why": "Customers want to find or download invoices (e.g. #00108) sent by a person or merchant, but the agent has no tool to retrieve, email, or resend invoice documents.",
+   "top_intent": "get_invoice",
+   "purity": 0.583,
+   "examples": [
+    {
+     "ko": "{{Person Name}}의 송장(인보이스)은 어떻게 받을 수 있나요?",
+     "en": "how can I get the invoices from {{Person Name}}?"
+    },
+    {
+     "ko": "송장(인보이스) 받는 방법이요",
+     "en": "getting invoices"
+    },
+    {
+     "ko": "18. {{Person Name}}님이 보낸 메시지를 보내주세요.",
+     "en": "send me bull from {{Person Name}}"
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "name_en": "Reset or recover account PIN",
+   "name_ko": "계정 PIN 재설정 또는 복구",
+   "size": 22,
+   "share": 0.011,
+   "coverage": "not_covered",
+   "why": "Customers ask how to reset, recover, or retrieve a lost or stolen profile/account PIN, but the agent's tools only cover orders, products, profile lookup, addresses and handoff, with no PIN reset or recovery function.",
+   "top_intent": "recover_password",
+   "purity": 1.0,
+   "examples": [
+    {
+     "ko": "10. 사용자 PIN 코드를 분실했어요. 복구를 도와주세요.",
+     "en": "I lost my user PIN code, assistance restoring it"
+    },
+    {
+     "ko": "계정 PIN 번호를 찾을 수 있나요?",
+     "en": "is it possible to retrieve my account PIN?"
+    },
+    {
+     "ko": "사용자 PIN 번호를 재설정하려고 하는데 안 됩니다.",
+     "en": "I am trying to reset the PIN code of my user"
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "name_en": "Download or view an invoice",
+   "name_ko": "청구서/송장 다운로드 또는 확인",
+   "size": 19,
+   "share": 0.0095,
+   "coverage": "not_covered",
+   "why": "Customers want to download or view a bill/invoice/receipt by number, but the agent has no tool to retrieve or send invoice documents; it can only look up orders and products.",
+   "top_intent": "get_invoice",
+   "purity": 0.579,
+   "examples": [
+    {
+     "ko": "송장 #37777을 다운로드하려면 어떻게 해야 할지 모르겠어요",
+     "en": "I don't know what to do to download the invoice #37777"
+    },
+    {
+     "ko": "청구서 #37777을 찾는 것을 도와주실 수 있나요?",
+     "en": "can you help me to find the bill #37777?"
+    },
+    {
+     "ko": "6. 청구서 #37777 때문에 전화드렸습니다",
+     "en": "I am calling to get my bill #37777"
+    }
+   ]
+  }
+ ],
+ "points": [
+  {
+   "x": 52.17,
+   "y": -5.5,
+   "c": 25
+  },
+  {
+   "x": -12.67,
+   "y": 3.73,
+   "c": 5
+  },
+  {
+   "x": -28.06,
+   "y": 18.75,
+   "c": 8
+  },
+  {
+   "x": 33.1,
+   "y": -25.08,
+   "c": 33
+  },
+  {
+   "x": -5.83,
+   "y": 43.31,
+   "c": 31
+  },
+  {
+   "x": 17.67,
+   "y": 28.54,
+   "c": 22
+  },
+  {
+   "x": 15.58,
+   "y": -2.93,
+   "c": 11
+  },
+  {
+   "x": -30.2,
+   "y": -2.83,
+   "c": 19
+  },
+  {
+   "x": 2.74,
+   "y": 24.25,
+   "c": 28
+  },
+  {
+   "x": 6.39,
+   "y": 8.94,
+   "c": 15
+  },
+  {
+   "x": -5.69,
+   "y": 44.03,
+   "c": 31
+  },
+  {
+   "x": -19.36,
+   "y": -37.86,
+   "c": 16
+  },
+  {
+   "x": 0.15,
+   "y": -25.21,
+   "c": 18
+  },
+  {
+   "x": -7.3,
+   "y": 38.17,
+   "c": 31
+  },
+  {
+   "x": 16.56,
+   "y": 27.78,
+   "c": 22
+  },
+  {
+   "x": 40.49,
+   "y": 5.35,
+   "c": 4
+  },
+  {
+   "x": -27.84,
+   "y": 19.84,
+   "c": 8
+  },
+  {
+   "x": 15.6,
+   "y": 30.53,
+   "c": 22
+  },
+  {
+   "x": -1.74,
+   "y": -29.68,
+   "c": 18
+  },
+  {
+   "x": -22.74,
+   "y": -4.55,
+   "c": 19
+  },
+  {
+   "x": -4.19,
+   "y": -13.45,
+   "c": 12
+  },
+  {
+   "x": 39.29,
+   "y": 10.24,
+   "c": 4
+  },
+  {
+   "x": -10.02,
+   "y": 42.59,
+   "c": 31
+  },
+  {
+   "x": -4.12,
+   "y": -11.43,
+   "c": 12
+  },
+  {
+   "x": -56.16,
+   "y": 1.19,
+   "c": 20
+  },
+  {
+   "x": -1.35,
+   "y": -29.93,
+   "c": 18
+  },
+  {
+   "x": 48.09,
+   "y": 22.52,
+   "c": 3
+  },
+  {
+   "x": 44.87,
+   "y": 27.53,
+   "c": 3
+  },
+  {
+   "x": 2.37,
+   "y": 5.66,
+   "c": 15
+  },
+  {
+   "x": 16.66,
+   "y": 27.92,
+   "c": 22
+  },
+  {
+   "x": 6.77,
+   "y": 8.05,
+   "c": 15
+  },
+  {
+   "x": 5.74,
+   "y": 9.2,
+   "c": 15
+  },
+  {
+   "x": -29.26,
+   "y": 19.46,
+   "c": 8
+  },
+  {
+   "x": -2.44,
+   "y": 52.09,
+   "c": 1
+  },
+  {
+   "x": -2.74,
+   "y": -26.51,
+   "c": 18
+  },
+  {
+   "x": -9.42,
+   "y": 45.61,
+   "c": 31
+  },
+  {
+   "x": -1.25,
+   "y": -10.19,
+   "c": 12
+  },
+  {
+   "x": -55.07,
+   "y": 7.71,
+   "c": 13
+  },
+  {
+   "x": 4.61,
+   "y": -50.07,
+   "c": 0
+  },
+  {
+   "x": -27.74,
+   "y": 19.94,
+   "c": 8
+  },
+  {
+   "x": -53.27,
+   "y": -0.89,
+   "c": 20
+  },
+  {
+   "x": 16.37,
+   "y": -3.86,
+   "c": 11
+  },
+  {
+   "x": -26.67,
+   "y": -10.78,
+   "c": 23
+  },
+  {
+   "x": -0.71,
+   "y": -8.89,
+   "c": 12
+  },
+  {
+   "x": 45.75,
+   "y": -2.96,
+   "c": 10
+  },
+  {
+   "x": -3.15,
+   "y": -11.16,
+   "c": 12
+  },
+  {
+   "x": -21.58,
+   "y": -41.51,
+   "c": 16
+  },
+  {
+   "x": 11.09,
+   "y": -30.54,
+   "c": 29
+  },
+  {
+   "x": -35.28,
+   "y": -29.46,
+   "c": 2
+  },
+  {
+   "x": -27.12,
+   "y": -10.54,
+   "c": 23
+  },
+  {
+   "x": 5.13,
+   "y": 8.12,
+   "c": 15
+  },
+  {
+   "x": -0.11,
+   "y": -11.74,
+   "c": 12
+  },
+  {
+   "x": 28.02,
+   "y": -29.05,
+   "c": 33
+  },
+  {
+   "x": -32.71,
+   "y": -18.12,
+   "c": 2
+  },
+  {
+   "x": 2.74,
+   "y": 24.25,
+   "c": 28
+  },
+  {
+   "x": -27.03,
+   "y": -10.57,
+   "c": 23
+  },
+  {
+   "x": -0.57,
+   "y": -12.47,
+   "c": 12
+  },
+  {
+   "x": 13.81,
+   "y": 31.99,
+   "c": 22
+  },
+  {
+   "x": 16.17,
+   "y": 26.35,
+   "c": 22
+  },
+  {
+   "x": -1.18,
+   "y": -10.24,
+   "c": 12
+  },
+  {
+   "x": -4.27,
+   "y": 52.29,
+   "c": 32
+  },
+  {
+   "x": 45.51,
+   "y": 25.79,
+   "c": 3
+  },
+  {
+   "x": -33.55,
+   "y": -27.72,
+   "c": 2
+  },
+  {
+   "x": -18.39,
+   "y": -26.14,
+   "c": 34
+  },
+  {
+   "x": 11.4,
+   "y": -27.23,
+   "c": 29
+  },
+  {
+   "x": 16.81,
+   "y": -2.27,
+   "c": 11
+  },
+  {
+   "x": 37.62,
+   "y": 3.41,
+   "c": 14
+  },
+  {
+   "x": -29.35,
+   "y": 27.7,
+   "c": 26
+  },
+  {
+   "x": 44.14,
+   "y": -3.04,
+   "c": 14
+  },
+  {
+   "x": -53.57,
+   "y": 15.06,
+   "c": 21
+  },
+  {
+   "x": 41.55,
+   "y": 12.47,
+   "c": 4
+  },
+  {
+   "x": 42.41,
+   "y": -10.11,
+   "c": 30
+  },
+  {
+   "x": 2.65,
+   "y": -48.57,
+   "c": 17
+  },
+  {
+   "x": 6.85,
+   "y": -44.11,
+   "c": 0
+  },
+  {
+   "x": -22.9,
+   "y": -36.54,
+   "c": 16
+  },
+  {
+   "x": -14.91,
+   "y": 3.08,
+   "c": 5
+  },
+  {
+   "x": 14.13,
+   "y": 37.66,
+   "c": 22
+  },
+  {
+   "x": -23.8,
+   "y": 36.53,
+   "c": 26
+  },
+  {
+   "x": 16.04,
+   "y": -47.68,
+   "c": 24
+  },
+  {
+   "x": 16.56,
+   "y": 27.78,
+   "c": 22
+  },
+  {
+   "x": -3.18,
+   "y": -11.58,
+   "c": 12
+  },
+  {
+   "x": 1.04,
+   "y": -48.71,
+   "c": 17
+  },
+  {
+   "x": 14.6,
+   "y": -3.29,
+   "c": 11
+  },
+  {
+   "x": -25.74,
+   "y": -25.57,
+   "c": 2
+  },
+  {
+   "x": 42.09,
+   "y": -9.92,
+   "c": 30
+  },
+  {
+   "x": 56.35,
+   "y": -2.08,
+   "c": 25
+  },
+  {
+   "x": 53.96,
+   "y": 1.48,
+   "c": 4
+  },
+  {
+   "x": -2.16,
+   "y": -52.73,
+   "c": 17
+  },
+  {
+   "x": 49.22,
+   "y": 25.03,
+   "c": 3
+  },
+  {
+   "x": 21.19,
+   "y": 25.22,
+   "c": 7
+  },
+  {
+   "x": -29.84,
+   "y": -3.21,
+   "c": 19
+  },
+  {
+   "x": -23.73,
+   "y": -28.61,
+   "c": 2
+  },
+  {
+   "x": -23.79,
+   "y": 21.36,
+   "c": 8
+  },
+  {
+   "x": -11.96,
+   "y": 2.53,
+   "c": 5
+  },
+  {
+   "x": 39.31,
+   "y": 0.97,
+   "c": 14
+  },
+  {
+   "x": 40.75,
+   "y": -4.64,
+   "c": 30
+  },
+  {
+   "x": -11.18,
+   "y": 2.18,
+   "c": 5
+  },
+  {
+   "x": -27.86,
+   "y": -26.88,
+   "c": 2
+  },
+  {
+   "x": -25.81,
+   "y": 18.1,
+   "c": 8
+  },
+  {
+   "x": -4.56,
+   "y": 46.65,
+   "c": 31
+  },
+  {
+   "x": 9.54,
+   "y": -25.17,
+   "c": 29
+  },
+  {
+   "x": 21.6,
+   "y": 25.52,
+   "c": 7
+  },
+  {
+   "x": -26.15,
+   "y": 39.29,
+   "c": 26
+  },
+  {
+   "x": -1.86,
+   "y": -8.93,
+   "c": 12
+  },
+  {
+   "x": -2.49,
+   "y": -14.1,
+   "c": 12
+  },
+  {
+   "x": -24.47,
+   "y": 38.14,
+   "c": 26
+  },
+  {
+   "x": -27.24,
+   "y": -18.36,
+   "c": 2
+  },
+  {
+   "x": 48.58,
+   "y": -5.86,
+   "c": 25
+  },
+  {
+   "x": 40.94,
+   "y": -9.79,
+   "c": 30
+  },
+  {
+   "x": 8.43,
+   "y": -33.92,
+   "c": 29
+  },
+  {
+   "x": 40.97,
+   "y": -9.5,
+   "c": 30
+  },
+  {
+   "x": 6.25,
+   "y": 9.1,
+   "c": 15
+  },
+  {
+   "x": -24.1,
+   "y": -25.84,
+   "c": 34
+  },
+  {
+   "x": 4.7,
+   "y": 9.01,
+   "c": 15
+  },
+  {
+   "x": -26.98,
+   "y": -17.43,
+   "c": 2
+  },
+  {
+   "x": -49.34,
+   "y": 1.6,
+   "c": 6
+  },
+  {
+   "x": 23.24,
+   "y": 26.81,
+   "c": 7
+  },
+  {
+   "x": -23.98,
+   "y": -3.65,
+   "c": 19
+  },
+  {
+   "x": 15.35,
+   "y": -49.21,
+   "c": 24
+  },
+  {
+   "x": -49.22,
+   "y": 1.61,
+   "c": 6
+  },
+  {
+   "x": 8.45,
+   "y": -29.33,
+   "c": 29
+  },
+  {
+   "x": 27.8,
+   "y": -23.77,
+   "c": 33
+  },
+  {
+   "x": 18.29,
+   "y": 26.65,
+   "c": 22
+  },
+  {
+   "x": -4.89,
+   "y": 51.71,
+   "c": 31
+  },
+  {
+   "x": 46.0,
+   "y": 6.4,
+   "c": 10
+  },
+  {
+   "x": 15.05,
+   "y": 32.14,
+   "c": 22
+  },
+  {
+   "x": 50.63,
+   "y": -5.37,
+   "c": 25
+  },
+  {
+   "x": 25.41,
+   "y": -25.21,
+   "c": 33
+  },
+  {
+   "x": 7.36,
+   "y": 10.57,
+   "c": 15
+  },
+  {
+   "x": 6.8,
+   "y": -31.33,
+   "c": 29
+  },
+  {
+   "x": 44.1,
+   "y": 7.82,
+   "c": 4
+  },
+  {
+   "x": -0.2,
+   "y": -54.36,
+   "c": 17
+  },
+  {
+   "x": 14.45,
+   "y": 39.02,
+   "c": 22
+  },
+  {
+   "x": -12.89,
+   "y": 13.9,
+   "c": 9
+  },
+  {
+   "x": 7.71,
+   "y": -28.61,
+   "c": 29
+  },
+  {
+   "x": 39.12,
+   "y": -5.95,
+   "c": 30
+  },
+  {
+   "x": -12.42,
+   "y": 60.09,
+   "c": 1
+  },
+  {
+   "x": -52.58,
+   "y": 0.9,
+   "c": 6
+  },
+  {
+   "x": 40.94,
+   "y": -11.07,
+   "c": 30
+  },
+  {
+   "x": -8.9,
+   "y": 2.01,
+   "c": 5
+  },
+  {
+   "x": 44.56,
+   "y": 25.78,
+   "c": 3
+  },
+  {
+   "x": -22.89,
+   "y": -3.79,
+   "c": 19
+  },
+  {
+   "x": -18.48,
+   "y": -26.31,
+   "c": 34
+  },
+  {
+   "x": -9.18,
+   "y": 42.0,
+   "c": 31
+  },
+  {
+   "x": -0.52,
+   "y": -24.84,
+   "c": 18
+  },
+  {
+   "x": -26.13,
+   "y": 39.97,
+   "c": 26
+  },
+  {
+   "x": 2.05,
+   "y": -46.87,
+   "c": 17
+  },
+  {
+   "x": -53.81,
+   "y": 0.85,
+   "c": 20
+  },
+  {
+   "x": 55.43,
+   "y": -5.16,
+   "c": 25
+  },
+  {
+   "x": 15.75,
+   "y": -52.06,
+   "c": 24
+  },
+  {
+   "x": -22.74,
+   "y": 21.53,
+   "c": 8
+  },
+  {
+   "x": 0.91,
+   "y": 23.45,
+   "c": 28
+  },
+  {
+   "x": -18.29,
+   "y": -27.77,
+   "c": 34
+  },
+  {
+   "x": 22.21,
+   "y": 27.83,
+   "c": 7
+  },
+  {
+   "x": -15.78,
+   "y": 3.93,
+   "c": 5
+  },
+  {
+   "x": 53.59,
+   "y": 3.31,
+   "c": 4
+  },
+  {
+   "x": -29.67,
+   "y": 17.61,
+   "c": 8
+  },
+  {
+   "x": -3.07,
+   "y": -11.79,
+   "c": 12
+  },
+  {
+   "x": -2.38,
+   "y": -50.81,
+   "c": 17
+  },
+  {
+   "x": -55.28,
+   "y": 7.7,
+   "c": 13
+  },
+  {
+   "x": -19.82,
+   "y": -36.56,
+   "c": 16
+  },
+  {
+   "x": 44.38,
+   "y": 7.4,
+   "c": 4
+  },
+  {
+   "x": -3.71,
+   "y": -10.69,
+   "c": 12
+  },
+  {
+   "x": -0.96,
+   "y": -48.53,
+   "c": 17
+  },
+  {
+   "x": 14.95,
+   "y": 34.64,
+   "c": 22
+  },
+  {
+   "x": -24.65,
+   "y": 21.46,
+   "c": 8
+  },
+  {
+   "x": 35.13,
+   "y": -0.91,
+   "c": 14
+  },
+  {
+   "x": 7.19,
+   "y": -32.41,
+   "c": 29
+  },
+  {
+   "x": -10.78,
+   "y": 13.71,
+   "c": 9
+  },
+  {
+   "x": 1.5,
+   "y": -23.04,
+   "c": 18
+  },
+  {
+   "x": -8.96,
+   "y": -0.13,
+   "c": 5
+  },
+  {
+   "x": 23.84,
+   "y": 29.91,
+   "c": 7
+  },
+  {
+   "x": -14.79,
+   "y": 1.83,
+   "c": 5
+  },
+  {
+   "x": -12.56,
+   "y": 3.93,
+   "c": 5
+  },
+  {
+   "x": -1.5,
+   "y": -30.2,
+   "c": 18
+  },
+  {
+   "x": 24.95,
+   "y": -24.81,
+   "c": 33
+  },
+  {
+   "x": 6.29,
+   "y": -22.77,
+   "c": 18
+  },
+  {
+   "x": -10.64,
+   "y": 54.9,
+   "c": 32
+  },
+  {
+   "x": -54.19,
+   "y": 9.92,
+   "c": 6
+  },
+  {
+   "x": 5.27,
+   "y": 10.1,
+   "c": 15
+  },
+  {
+   "x": -33.55,
+   "y": -27.72,
+   "c": 2
+  },
+  {
+   "x": 18.72,
+   "y": -51.51,
+   "c": 24
+  },
+  {
+   "x": 1.54,
+   "y": -51.24,
+   "c": 17
+  },
+  {
+   "x": -10.86,
+   "y": 54.64,
+   "c": 32
+  },
+  {
+   "x": -53.22,
+   "y": 12.99,
+   "c": 21
+  },
+  {
+   "x": -25.41,
+   "y": 17.41,
+   "c": 8
+  },
+  {
+   "x": 17.34,
+   "y": -0.57,
+   "c": 11
+  },
+  {
+   "x": -8.25,
+   "y": 13.62,
+   "c": 9
+  },
+  {
+   "x": 48.66,
+   "y": 24.14,
+   "c": 3
+  },
+  {
+   "x": -0.94,
+   "y": -9.58,
+   "c": 12
+  },
+  {
+   "x": 51.54,
+   "y": -3.58,
+   "c": 25
+  },
+  {
+   "x": -58.99,
+   "y": 8.38,
+   "c": 13
+  },
+  {
+   "x": 9.57,
+   "y": -30.5,
+   "c": 29
+  },
+  {
+   "x": -23.78,
+   "y": -29.75,
+   "c": 2
+  },
+  {
+   "x": 48.88,
+   "y": 22.08,
+   "c": 3
+  },
+  {
+   "x": 29.26,
+   "y": -29.25,
+   "c": 33
+  },
+  {
+   "x": 8.2,
+   "y": -34.13,
+   "c": 29
+  },
+  {
+   "x": 52.02,
+   "y": 9.31,
+   "c": 10
+  },
+  {
+   "x": -8.68,
+   "y": 43.6,
+   "c": 31
+  },
+  {
+   "x": -57.02,
+   "y": -1.37,
+   "c": 20
+  },
+  {
+   "x": -25.79,
+   "y": 35.5,
+   "c": 26
+  },
+  {
+   "x": 9.0,
+   "y": -29.08,
+   "c": 29
+  },
+  {
+   "x": -22.63,
+   "y": -22.93,
+   "c": 34
+  },
+  {
+   "x": -0.22,
+   "y": -13.9,
+   "c": 12
+  },
+  {
+   "x": 2.74,
+   "y": 24.25,
+   "c": 28
+  },
+  {
+   "x": -24.98,
+   "y": 18.35,
+   "c": 8
+  },
+  {
+   "x": -24.25,
+   "y": 15.88,
+   "c": 8
+  },
+  {
+   "x": -21.05,
+   "y": 17.15,
+   "c": 8
+  },
+  {
+   "x": -30.2,
+   "y": -2.83,
+   "c": 19
+  },
+  {
+   "x": -59.55,
+   "y": 7.94,
+   "c": 13
+  },
+  {
+   "x": 49.42,
+   "y": 23.19,
+   "c": 3
+  },
+  {
+   "x": -26.29,
+   "y": 13.79,
+   "c": 8
+  },
+  {
+   "x": 13.12,
+   "y": 28.23,
+   "c": 22
+  },
+  {
+   "x": -34.46,
+   "y": -19.58,
+   "c": 2
+  },
+  {
+   "x": 17.67,
+   "y": 28.54,
+   "c": 22
+  },
+  {
+   "x": -34.09,
+   "y": -29.86,
+   "c": 2
+  },
+  {
+   "x": 37.54,
+   "y": 10.92,
+   "c": 4
+  },
+  {
+   "x": -12.94,
+   "y": 1.29,
+   "c": 5
+  },
+  {
+   "x": -29.84,
+   "y": -3.19,
+   "c": 19
+  },
+  {
+   "x": 42.34,
+   "y": -8.52,
+   "c": 30
+  },
+  {
+   "x": 4.16,
+   "y": 12.51,
+   "c": 15
+  },
+  {
+   "x": -4.53,
+   "y": 51.86,
+   "c": 31
+  },
+  {
+   "x": -34.92,
+   "y": -5.47,
+   "c": 23
+  },
+  {
+   "x": -7.54,
+   "y": 56.84,
+   "c": 32
+  },
+  {
+   "x": -1.4,
+   "y": -9.71,
+   "c": 12
+  },
+  {
+   "x": -11.68,
+   "y": 5.23,
+   "c": 5
+  },
+  {
+   "x": 14.66,
+   "y": -6.19,
+   "c": 11
+  },
+  {
+   "x": -32.36,
+   "y": -7.8,
+   "c": 23
+  },
+  {
+   "x": -8.35,
+   "y": 13.64,
+   "c": 9
+  },
+  {
+   "x": 48.71,
+   "y": 26.22,
+   "c": 3
+  },
+  {
+   "x": -8.78,
+   "y": 55.74,
+   "c": 32
+  },
+  {
+   "x": 17.67,
+   "y": 28.54,
+   "c": 22
+  },
+  {
+   "x": -27.7,
+   "y": -23.23,
+   "c": 34
+  },
+  {
+   "x": 44.59,
+   "y": 25.74,
+   "c": 3
+  },
+  {
+   "x": 2.49,
+   "y": 25.68,
+   "c": 28
+  },
+  {
+   "x": -52.87,
+   "y": -6.75,
+   "c": 20
+  },
+  {
+   "x": 43.19,
+   "y": 24.74,
+   "c": 3
+  },
+  {
+   "x": 7.53,
+   "y": -49.71,
+   "c": 0
+  },
+  {
+   "x": 40.82,
+   "y": -9.74,
+   "c": 30
+  },
+  {
+   "x": 6.24,
+   "y": 11.03,
+   "c": 15
+  },
+  {
+   "x": 3.23,
+   "y": 24.62,
+   "c": 28
+  },
+  {
+   "x": -57.36,
+   "y": -1.23,
+   "c": 20
+  },
+  {
+   "x": -60.18,
+   "y": 8.93,
+   "c": 13
+  },
+  {
+   "x": -23.69,
+   "y": -4.72,
+   "c": 19
+  },
+  {
+   "x": -21.68,
+   "y": -36.17,
+   "c": 16
+  },
+  {
+   "x": -58.35,
+   "y": 2.4,
+   "c": 20
+  },
+  {
+   "x": -49.08,
+   "y": 7.16,
+   "c": 27
+  },
+  {
+   "x": -50.84,
+   "y": -0.34,
+   "c": 6
+  },
+  {
+   "x": 52.01,
+   "y": -5.44,
+   "c": 25
+  },
+  {
+   "x": 21.09,
+   "y": 25.06,
+   "c": 7
+  },
+  {
+   "x": -50.11,
+   "y": 9.31,
+   "c": 27
+  },
+  {
+   "x": -26.15,
+   "y": -6.61,
+   "c": 19
+  },
+  {
+   "x": 56.68,
+   "y": -2.05,
+   "c": 25
+  },
+  {
+   "x": 42.56,
+   "y": -8.33,
+   "c": 30
+  },
+  {
+   "x": 55.9,
+   "y": -7.0,
+   "c": 25
+  },
+  {
+   "x": 7.56,
+   "y": -44.89,
+   "c": 0
+  },
+  {
+   "x": -51.55,
+   "y": -1.73,
+   "c": 6
+  },
+  {
+   "x": 8.76,
+   "y": -32.06,
+   "c": 29
+  },
+  {
+   "x": -14.01,
+   "y": 4.2,
+   "c": 5
+  },
+  {
+   "x": 15.84,
+   "y": -3.24,
+   "c": 11
+  },
+  {
+   "x": -10.75,
+   "y": 52.2,
+   "c": 32
+  },
+  {
+   "x": -33.59,
+   "y": -19.28,
+   "c": 2
+  },
+  {
+   "x": 18.43,
+   "y": -3.06,
+   "c": 11
+  },
+  {
+   "x": 39.24,
+   "y": -5.93,
+   "c": 30
+  },
+  {
+   "x": -55.77,
+   "y": 0.31,
+   "c": 20
+  },
+  {
+   "x": 8.34,
+   "y": -31.08,
+   "c": 29
+  },
+  {
+   "x": 18.23,
+   "y": -8.89,
+   "c": 11
+  },
+  {
+   "x": -11.67,
+   "y": 53.48,
+   "c": 32
+  },
+  {
+   "x": 48.78,
+   "y": 6.47,
+   "c": 10
+  },
+  {
+   "x": 18.28,
+   "y": -8.83,
+   "c": 11
+  },
+  {
+   "x": -0.79,
+   "y": -53.62,
+   "c": 17
+  },
+  {
+   "x": 28.39,
+   "y": -26.9,
+   "c": 33
+  },
+  {
+   "x": -23.92,
+   "y": -4.95,
+   "c": 19
+  },
+  {
+   "x": 9.29,
+   "y": -31.43,
+   "c": 29
+  },
+  {
+   "x": 6.05,
+   "y": -44.45,
+   "c": 0
+  },
+  {
+   "x": 18.43,
+   "y": -3.06,
+   "c": 11
+  },
+  {
+   "x": 3.08,
+   "y": 24.69,
+   "c": 28
+  },
+  {
+   "x": -12.45,
+   "y": 4.08,
+   "c": 5
+  },
+  {
+   "x": 43.81,
+   "y": -9.03,
+   "c": 30
+  },
+  {
+   "x": -22.68,
+   "y": 34.59,
+   "c": 26
+  },
+  {
+   "x": -2.3,
+   "y": -30.37,
+   "c": 18
+  },
+  {
+   "x": 13.38,
+   "y": -6.63,
+   "c": 11
+  },
+  {
+   "x": 13.74,
+   "y": -6.41,
+   "c": 11
+  },
+  {
+   "x": -27.26,
+   "y": 34.21,
+   "c": 26
+  },
+  {
+   "x": -21.07,
+   "y": -35.15,
+   "c": 16
+  },
+  {
+   "x": 43.27,
+   "y": 0.54,
+   "c": 14
+  },
+  {
+   "x": 43.94,
+   "y": 22.88,
+   "c": 3
+  },
+  {
+   "x": 0.01,
+   "y": -25.01,
+   "c": 18
+  },
+  {
+   "x": 43.73,
+   "y": 25.5,
+   "c": 3
+  },
+  {
+   "x": -22.45,
+   "y": -23.37,
+   "c": 34
+  },
+  {
+   "x": -28.2,
+   "y": 36.47,
+   "c": 26
+  },
+  {
+   "x": 52.42,
+   "y": 11.1,
+   "c": 10
+  },
+  {
+   "x": -27.65,
+   "y": -23.22,
+   "c": 34
+  },
+  {
+   "x": -21.38,
+   "y": -14.27,
+   "c": 34
+  },
+  {
+   "x": -0.97,
+   "y": -30.52,
+   "c": 18
+  },
+  {
+   "x": -24.85,
+   "y": 13.29,
+   "c": 8
+  },
+  {
+   "x": 39.31,
+   "y": -0.37,
+   "c": 14
+  },
+  {
+   "x": -21.69,
+   "y": -42.28,
+   "c": 16
+  },
+  {
+   "x": 2.17,
+   "y": -25.14,
+   "c": 18
+  },
+  {
+   "x": -36.42,
+   "y": -30.38,
+   "c": 2
+  },
+  {
+   "x": 14.61,
+   "y": -2.3,
+   "c": 11
+  },
+  {
+   "x": -23.88,
+   "y": -34.99,
+   "c": 16
+  },
+  {
+   "x": 44.71,
+   "y": -9.35,
+   "c": 30
+  },
+  {
+   "x": 57.0,
+   "y": -3.07,
+   "c": 25
+  },
+  {
+   "x": -9.13,
+   "y": 61.33,
+   "c": 1
+  },
+  {
+   "x": -12.96,
+   "y": 57.45,
+   "c": 1
+  },
+  {
+   "x": -20.68,
+   "y": -16.74,
+   "c": 34
+  },
+  {
+   "x": 0.64,
+   "y": -54.79,
+   "c": 17
+  },
+  {
+   "x": -54.98,
+   "y": 15.42,
+   "c": 21
+  },
+  {
+   "x": 4.35,
+   "y": -46.05,
+   "c": 0
+  },
+  {
+   "x": -35.45,
+   "y": -31.03,
+   "c": 2
+  },
+  {
+   "x": 10.71,
+   "y": -33.69,
+   "c": 29
+  },
+  {
+   "x": 2.32,
+   "y": 13.72,
+   "c": 15
+  },
+  {
+   "x": 34.41,
+   "y": -0.51,
+   "c": 14
+  },
+  {
+   "x": 37.65,
+   "y": 11.91,
+   "c": 4
+  },
+  {
+   "x": -21.36,
+   "y": -41.87,
+   "c": 16
+  },
+  {
+   "x": 11.7,
+   "y": 35.58,
+   "c": 22
+  },
+  {
+   "x": 41.0,
+   "y": -5.46,
+   "c": 30
+  },
+  {
+   "x": -12.74,
+   "y": 13.88,
+   "c": 9
+  },
+  {
+   "x": 20.7,
+   "y": 26.81,
+   "c": 7
+  },
+  {
+   "x": 1.11,
+   "y": -28.23,
+   "c": 18
+  },
+  {
+   "x": -34.1,
+   "y": -5.66,
+   "c": 23
+  },
+  {
+   "x": 0.34,
+   "y": -27.27,
+   "c": 18
+  },
+  {
+   "x": -58.88,
+   "y": 1.12,
+   "c": 20
+  },
+  {
+   "x": -33.73,
+   "y": -31.64,
+   "c": 2
+  },
+  {
+   "x": 41.12,
+   "y": -11.02,
+   "c": 30
+  },
+  {
+   "x": -36.37,
+   "y": -29.21,
+   "c": 2
+  },
+  {
+   "x": -59.26,
+   "y": 8.34,
+   "c": 13
+  },
+  {
+   "x": 49.23,
+   "y": 20.74,
+   "c": 3
+  },
+  {
+   "x": 42.23,
+   "y": 28.76,
+   "c": 35
+  },
+  {
+   "x": -7.23,
+   "y": 55.44,
+   "c": 32
+  },
+  {
+   "x": -54.87,
+   "y": 14.79,
+   "c": 21
+  },
+  {
+   "x": 29.57,
+   "y": -25.99,
+   "c": 33
+  },
+  {
+   "x": 43.17,
+   "y": -9.94,
+   "c": 30
+  },
+  {
+   "x": -20.29,
+   "y": -40.41,
+   "c": 16
+  },
+  {
+   "x": 29.31,
+   "y": -23.95,
+   "c": 33
+  },
+  {
+   "x": 19.09,
+   "y": 28.62,
+   "c": 22
+  },
+  {
+   "x": 26.56,
+   "y": -26.68,
+   "c": 33
+  },
+  {
+   "x": -54.58,
+   "y": 0.14,
+   "c": 20
+  },
+  {
+   "x": -11.89,
+   "y": 15.15,
+   "c": 9
+  },
+  {
+   "x": -13.42,
+   "y": 40.31,
+   "c": 31
+  },
+  {
+   "x": 14.49,
+   "y": 38.04,
+   "c": 22
+  },
+  {
+   "x": 44.75,
+   "y": 3.03,
+   "c": 10
+  },
+  {
+   "x": -37.49,
+   "y": -30.04,
+   "c": 2
+  },
+  {
+   "x": -60.22,
+   "y": 9.68,
+   "c": 13
+  },
+  {
+   "x": -8.95,
+   "y": 1.87,
+   "c": 5
+  },
+  {
+   "x": 37.01,
+   "y": 3.79,
+   "c": 14
+  },
+  {
+   "x": -26.51,
+   "y": 26.87,
+   "c": 26
+  },
+  {
+   "x": 44.1,
+   "y": 25.76,
+   "c": 3
+  },
+  {
+   "x": 50.86,
+   "y": -8.32,
+   "c": 25
+  },
+  {
+   "x": 16.13,
+   "y": 24.82,
+   "c": 22
+  },
+  {
+   "x": -20.09,
+   "y": -40.67,
+   "c": 16
+  },
+  {
+   "x": 18.22,
+   "y": 38.05,
+   "c": 22
+  },
+  {
+   "x": -22.22,
+   "y": 19.09,
+   "c": 8
+  },
+  {
+   "x": -58.82,
+   "y": 1.23,
+   "c": 20
+  },
+  {
+   "x": -23.73,
+   "y": 15.19,
+   "c": 8
+  },
+  {
+   "x": 45.89,
+   "y": 3.43,
+   "c": 10
+  },
+  {
+   "x": 20.9,
+   "y": 26.83,
+   "c": 7
+  },
+  {
+   "x": 22.54,
+   "y": 32.11,
+   "c": 22
+  },
+  {
+   "x": -14.23,
+   "y": 5.83,
+   "c": 5
+  },
+  {
+   "x": -10.49,
+   "y": -0.95,
+   "c": 5
+  },
+  {
+   "x": -54.0,
+   "y": 12.84,
+   "c": 21
+  },
+  {
+   "x": -8.73,
+   "y": 58.15,
+   "c": 32
+  },
+  {
+   "x": -8.76,
+   "y": -0.92,
+   "c": 5
+  },
+  {
+   "x": -13.77,
+   "y": -19.67,
+   "c": 34
+  },
+  {
+   "x": -50.6,
+   "y": 9.66,
+   "c": 27
+  },
+  {
+   "x": -26.6,
+   "y": -17.38,
+   "c": 2
+  },
+  {
+   "x": 33.01,
+   "y": -21.5,
+   "c": 33
+  },
+  {
+   "x": -49.46,
+   "y": -0.25,
+   "c": 6
+  },
+  {
+   "x": 42.23,
+   "y": 23.55,
+   "c": 3
+  },
+  {
+   "x": 3.94,
+   "y": 9.83,
+   "c": 15
+  },
+  {
+   "x": -51.05,
+   "y": 8.66,
+   "c": 27
+  },
+  {
+   "x": 27.56,
+   "y": -27.56,
+   "c": 33
+  },
+  {
+   "x": 36.7,
+   "y": -2.1,
+   "c": 30
+  },
+  {
+   "x": -8.96,
+   "y": 4.3,
+   "c": 5
+  },
+  {
+   "x": -1.21,
+   "y": -13.33,
+   "c": 12
+  },
+  {
+   "x": -4.53,
+   "y": -8.86,
+   "c": 12
+  },
+  {
+   "x": -54.03,
+   "y": 12.75,
+   "c": 21
+  },
+  {
+   "x": -12.74,
+   "y": 52.5,
+   "c": 32
+  },
+  {
+   "x": -12.7,
+   "y": 52.32,
+   "c": 32
+  },
+  {
+   "x": -23.59,
+   "y": -20.24,
+   "c": 34
+  },
+  {
+   "x": 17.92,
+   "y": 33.52,
+   "c": 22
+  },
+  {
+   "x": 28.68,
+   "y": -22.92,
+   "c": 33
+  },
+  {
+   "x": -30.11,
+   "y": -6.01,
+   "c": 19
+  },
+  {
+   "x": 14.24,
+   "y": -8.69,
+   "c": 11
+  },
+  {
+   "x": 46.25,
+   "y": 2.93,
+   "c": 10
+  },
+  {
+   "x": -53.85,
+   "y": 1.15,
+   "c": 20
+  },
+  {
+   "x": 55.15,
+   "y": 2.94,
+   "c": 25
+  },
+  {
+   "x": -35.86,
+   "y": -19.47,
+   "c": 2
+  },
+  {
+   "x": 0.36,
+   "y": -22.8,
+   "c": 18
+  },
+  {
+   "x": -12.99,
+   "y": 57.51,
+   "c": 1
+  },
+  {
+   "x": 7.87,
+   "y": -47.24,
+   "c": 0
+  },
+  {
+   "x": 0.27,
+   "y": -29.53,
+   "c": 18
+  },
+  {
+   "x": 0.66,
+   "y": -51.35,
+   "c": 17
+  },
+  {
+   "x": -17.78,
+   "y": -24.67,
+   "c": 34
+  },
+  {
+   "x": 1.12,
+   "y": -28.41,
+   "c": 18
+  },
+  {
+   "x": -27.16,
+   "y": 36.88,
+   "c": 26
+  },
+  {
+   "x": 7.13,
+   "y": 7.0,
+   "c": 15
+  },
+  {
+   "x": 52.1,
+   "y": -6.66,
+   "c": 25
+  },
+  {
+   "x": 3.32,
+   "y": -28.27,
+   "c": 0
+  },
+  {
+   "x": 16.8,
+   "y": -1.87,
+   "c": 11
+  },
+  {
+   "x": -25.53,
+   "y": 14.06,
+   "c": 8
+  },
+  {
+   "x": -53.83,
+   "y": -4.14,
+   "c": 20
+  },
+  {
+   "x": 15.86,
+   "y": 25.58,
+   "c": 22
+  },
+  {
+   "x": 51.25,
+   "y": 10.05,
+   "c": 10
+  },
+  {
+   "x": 37.18,
+   "y": -7.09,
+   "c": 30
+  },
+  {
+   "x": -51.19,
+   "y": -0.35,
+   "c": 6
+  },
+  {
+   "x": 27.41,
+   "y": -26.96,
+   "c": 33
+  },
+  {
+   "x": 8.59,
+   "y": 9.44,
+   "c": 15
+  },
+  {
+   "x": -27.39,
+   "y": -17.86,
+   "c": 2
+  },
+  {
+   "x": 15.58,
+   "y": -2.93,
+   "c": 11
+  },
+  {
+   "x": -25.41,
+   "y": 13.9,
+   "c": 8
+  },
+  {
+   "x": -21.65,
+   "y": -25.66,
+   "c": 34
+  },
+  {
+   "x": -48.91,
+   "y": 10.14,
+   "c": 27
+  },
+  {
+   "x": 16.57,
+   "y": -0.64,
+   "c": 11
+  },
+  {
+   "x": -13.57,
+   "y": 2.89,
+   "c": 5
+  },
+  {
+   "x": 18.42,
+   "y": -7.88,
+   "c": 11
+  },
+  {
+   "x": -24.75,
+   "y": -25.82,
+   "c": 2
+  },
+  {
+   "x": -9.43,
+   "y": 61.0,
+   "c": 1
+  },
+  {
+   "x": 53.18,
+   "y": 1.52,
+   "c": 4
+  },
+  {
+   "x": -27.35,
+   "y": 28.49,
+   "c": 26
+  },
+  {
+   "x": -29.66,
+   "y": -24.03,
+   "c": 2
+  },
+  {
+   "x": 47.68,
+   "y": 24.52,
+   "c": 3
+  },
+  {
+   "x": -7.14,
+   "y": 58.81,
+   "c": 32
+  },
+  {
+   "x": -23.89,
+   "y": 34.14,
+   "c": 26
+  },
+  {
+   "x": -22.52,
+   "y": -41.18,
+   "c": 16
+  },
+  {
+   "x": -49.84,
+   "y": -1.01,
+   "c": 6
+  },
+  {
+   "x": -10.39,
+   "y": 1.84,
+   "c": 5
+  },
+  {
+   "x": -48.87,
+   "y": 10.2,
+   "c": 27
+  },
+  {
+   "x": -60.95,
+   "y": 6.82,
+   "c": 13
+  },
+  {
+   "x": 44.6,
+   "y": 24.4,
+   "c": 3
+  },
+  {
+   "x": 12.35,
+   "y": 35.55,
+   "c": 22
+  },
+  {
+   "x": -54.05,
+   "y": -3.53,
+   "c": 20
+  },
+  {
+   "x": -0.04,
+   "y": -14.17,
+   "c": 12
+  },
+  {
+   "x": 21.87,
+   "y": 25.98,
+   "c": 7
+  },
+  {
+   "x": 51.85,
+   "y": -2.69,
+   "c": 25
+  },
+  {
+   "x": 8.34,
+   "y": -34.17,
+   "c": 29
+  },
+  {
+   "x": 16.14,
+   "y": -8.06,
+   "c": 11
+  },
+  {
+   "x": 15.58,
+   "y": -2.93,
+   "c": 11
+  },
+  {
+   "x": -2.85,
+   "y": -13.71,
+   "c": 12
+  },
+  {
+   "x": -48.74,
+   "y": 7.65,
+   "c": 27
+  },
+  {
+   "x": -25.81,
+   "y": 28.63,
+   "c": 26
+  },
+  {
+   "x": -29.56,
+   "y": -3.95,
+   "c": 19
+  },
+  {
+   "x": -0.56,
+   "y": -8.83,
+   "c": 12
+  },
+  {
+   "x": -5.12,
+   "y": 43.42,
+   "c": 31
+  },
+  {
+   "x": 2.47,
+   "y": -53.42,
+   "c": 17
+  },
+  {
+   "x": -35.18,
+   "y": -18.73,
+   "c": 2
+  },
+  {
+   "x": 3.42,
+   "y": -50.9,
+   "c": 17
+  },
+  {
+   "x": -11.66,
+   "y": 44.21,
+   "c": 31
+  },
+  {
+   "x": -25.24,
+   "y": 26.86,
+   "c": 26
+  },
+  {
+   "x": -34.15,
+   "y": -6.97,
+   "c": 23
+  },
+  {
+   "x": -27.51,
+   "y": -27.88,
+   "c": 2
+  },
+  {
+   "x": 53.98,
+   "y": 2.77,
+   "c": 4
+  },
+  {
+   "x": -0.67,
+   "y": -10.27,
+   "c": 12
+  },
+  {
+   "x": -5.93,
+   "y": 57.6,
+   "c": 32
+  },
+  {
+   "x": -25.8,
+   "y": 28.42,
+   "c": 26
+  },
+  {
+   "x": 18.26,
+   "y": 31.51,
+   "c": 22
+  },
+  {
+   "x": 38.16,
+   "y": 11.75,
+   "c": 4
+  },
+  {
+   "x": 47.28,
+   "y": 7.64,
+   "c": 10
+  },
+  {
+   "x": 40.14,
+   "y": 29.81,
+   "c": 35
+  },
+  {
+   "x": -28.31,
+   "y": -28.3,
+   "c": 2
+  },
+  {
+   "x": 1.32,
+   "y": 11.07,
+   "c": 15
+  },
+  {
+   "x": -22.97,
+   "y": -28.49,
+   "c": 34
+  },
+  {
+   "x": -35.46,
+   "y": -18.51,
+   "c": 2
+  },
+  {
+   "x": 2.49,
+   "y": -34.16,
+   "c": 29
+  },
+  {
+   "x": 0.96,
+   "y": -51.11,
+   "c": 17
+  },
+  {
+   "x": 40.17,
+   "y": 11.25,
+   "c": 4
+  },
+  {
+   "x": -19.99,
+   "y": -20.05,
+   "c": 34
+  },
+  {
+   "x": 15.29,
+   "y": -6.05,
+   "c": 11
+  },
+  {
+   "x": -29.04,
+   "y": -19.85,
+   "c": 2
+  },
+  {
+   "x": -22.45,
+   "y": -36.3,
+   "c": 16
+  },
+  {
+   "x": 16.89,
+   "y": -51.34,
+   "c": 24
+  },
+  {
+   "x": 11.32,
+   "y": 31.09,
+   "c": 22
+  },
+  {
+   "x": 18.03,
+   "y": -7.4,
+   "c": 11
+  },
+  {
+   "x": 6.06,
+   "y": -44.3,
+   "c": 0
+  },
+  {
+   "x": -2.75,
+   "y": -8.57,
+   "c": 12
+  },
+  {
+   "x": -33.78,
+   "y": -19.18,
+   "c": 2
+  },
+  {
+   "x": 38.96,
+   "y": 9.05,
+   "c": 4
+  },
+  {
+   "x": -56.16,
+   "y": 0.87,
+   "c": 20
+  },
+  {
+   "x": -26.28,
+   "y": 17.2,
+   "c": 8
+  },
+  {
+   "x": -57.88,
+   "y": 7.57,
+   "c": 13
+  },
+  {
+   "x": 1.16,
+   "y": 26.81,
+   "c": 28
+  },
+  {
+   "x": 40.84,
+   "y": 10.63,
+   "c": 4
+  },
+  {
+   "x": 45.92,
+   "y": 1.01,
+   "c": 10
+  },
+  {
+   "x": 22.62,
+   "y": 26.32,
+   "c": 7
+  },
+  {
+   "x": 11.32,
+   "y": -28.44,
+   "c": 29
+  },
+  {
+   "x": -1.48,
+   "y": -27.47,
+   "c": 18
+  },
+  {
+   "x": 41.2,
+   "y": 12.28,
+   "c": 4
+  },
+  {
+   "x": 19.59,
+   "y": 35.89,
+   "c": 22
+  },
+  {
+   "x": -16.28,
+   "y": -27.12,
+   "c": 18
+  },
+  {
+   "x": 10.87,
+   "y": -27.62,
+   "c": 29
+  },
+  {
+   "x": 50.56,
+   "y": -3.45,
+   "c": 25
+  },
+  {
+   "x": -24.58,
+   "y": 37.97,
+   "c": 26
+  },
+  {
+   "x": -52.93,
+   "y": -6.61,
+   "c": 20
+  },
+  {
+   "x": -22.17,
+   "y": 36.4,
+   "c": 26
+  },
+  {
+   "x": -12.79,
+   "y": 5.83,
+   "c": 5
+  },
+  {
+   "x": 16.93,
+   "y": 37.56,
+   "c": 22
+  },
+  {
+   "x": 30.07,
+   "y": -28.66,
+   "c": 33
+  },
+  {
+   "x": 31.96,
+   "y": -22.79,
+   "c": 33
+  },
+  {
+   "x": -7.93,
+   "y": 17.26,
+   "c": 9
+  },
+  {
+   "x": -57.41,
+   "y": 6.6,
+   "c": 13
+  },
+  {
+   "x": 18.33,
+   "y": -51.71,
+   "c": 24
+  },
+  {
+   "x": -55.56,
+   "y": 3.37,
+   "c": 20
+  },
+  {
+   "x": -50.99,
+   "y": 7.76,
+   "c": 27
+  },
+  {
+   "x": -15.44,
+   "y": -26.51,
+   "c": 34
+  },
+  {
+   "x": 46.2,
+   "y": 6.99,
+   "c": 10
+  },
+  {
+   "x": -21.03,
+   "y": 17.19,
+   "c": 8
+  },
+  {
+   "x": -27.87,
+   "y": -26.92,
+   "c": 2
+  },
+  {
+   "x": -15.0,
+   "y": 4.34,
+   "c": 5
+  },
+  {
+   "x": 29.08,
+   "y": -28.62,
+   "c": 33
+  },
+  {
+   "x": 0.72,
+   "y": -23.98,
+   "c": 18
+  },
+  {
+   "x": 16.26,
+   "y": 37.79,
+   "c": 22
+  },
+  {
+   "x": 42.61,
+   "y": 5.8,
+   "c": 4
+  },
+  {
+   "x": 16.92,
+   "y": -1.96,
+   "c": 11
+  },
+  {
+   "x": -28.5,
+   "y": 20.07,
+   "c": 8
+  },
+  {
+   "x": 40.5,
+   "y": -5.02,
+   "c": 30
+  },
+  {
+   "x": -26.99,
+   "y": 18.94,
+   "c": 8
+  },
+  {
+   "x": -34.09,
+   "y": -29.86,
+   "c": 2
+  },
+  {
+   "x": 37.28,
+   "y": -7.21,
+   "c": 30
+  },
+  {
+   "x": 50.41,
+   "y": -2.95,
+   "c": 25
+  },
+  {
+   "x": -31.95,
+   "y": -2.64,
+   "c": 23
+  },
+  {
+   "x": 13.25,
+   "y": 34.78,
+   "c": 22
+  },
+  {
+   "x": 0.14,
+   "y": 25.47,
+   "c": 28
+  },
+  {
+   "x": -10.49,
+   "y": 52.99,
+   "c": 32
+  },
+  {
+   "x": 42.68,
+   "y": -9.45,
+   "c": 30
+  },
+  {
+   "x": -3.1,
+   "y": -11.28,
+   "c": 12
+  },
+  {
+   "x": -57.28,
+   "y": -2.3,
+   "c": 20
+  },
+  {
+   "x": 53.13,
+   "y": 1.65,
+   "c": 4
+  },
+  {
+   "x": 16.65,
+   "y": 33.49,
+   "c": 22
+  },
+  {
+   "x": -9.46,
+   "y": 52.5,
+   "c": 32
+  },
+  {
+   "x": -8.41,
+   "y": 17.82,
+   "c": 9
+  },
+  {
+   "x": 44.7,
+   "y": -1.77,
+   "c": 14
+  },
+  {
+   "x": 18.96,
+   "y": -5.38,
+   "c": 11
+  },
+  {
+   "x": 46.84,
+   "y": 23.75,
+   "c": 3
+  },
+  {
+   "x": 2.55,
+   "y": -50.38,
+   "c": 17
+  },
+  {
+   "x": -21.14,
+   "y": -36.59,
+   "c": 16
+  },
+  {
+   "x": 18.94,
+   "y": 35.22,
+   "c": 22
+  },
+  {
+   "x": -30.2,
+   "y": -2.83,
+   "c": 19
+  },
+  {
+   "x": -25.73,
+   "y": 34.34,
+   "c": 26
+  },
+  {
+   "x": -19.45,
+   "y": -23.44,
+   "c": 34
+  },
+  {
+   "x": -33.43,
+   "y": -6.41,
+   "c": 23
+  },
+  {
+   "x": 21.96,
+   "y": 25.8,
+   "c": 7
+  },
+  {
+   "x": 7.54,
+   "y": -49.68,
+   "c": 0
+  },
+  {
+   "x": 17.23,
+   "y": -49.38,
+   "c": 24
+  },
+  {
+   "x": -9.05,
+   "y": 37.63,
+   "c": 31
+  },
+  {
+   "x": -25.68,
+   "y": 35.99,
+   "c": 26
+  },
+  {
+   "x": -33.09,
+   "y": -27.93,
+   "c": 2
+  },
+  {
+   "x": 18.66,
+   "y": -51.32,
+   "c": 24
+  },
+  {
+   "x": 54.31,
+   "y": -1.59,
+   "c": 25
+  },
+  {
+   "x": -54.76,
+   "y": 2.09,
+   "c": 20
+  },
+  {
+   "x": -20.72,
+   "y": -21.81,
+   "c": 34
+  },
+  {
+   "x": -29.24,
+   "y": 14.84,
+   "c": 8
+  },
+  {
+   "x": 12.53,
+   "y": -29.2,
+   "c": 29
+  },
+  {
+   "x": -21.48,
+   "y": -17.31,
+   "c": 34
+  },
+  {
+   "x": 7.56,
+   "y": -49.17,
+   "c": 0
+  },
+  {
+   "x": -27.17,
+   "y": 16.05,
+   "c": 8
+  },
+  {
+   "x": -54.75,
+   "y": 2.82,
+   "c": 20
+  },
+  {
+   "x": -22.57,
+   "y": -36.32,
+   "c": 16
+  },
+  {
+   "x": -4.26,
+   "y": -10.36,
+   "c": 12
+  },
+  {
+   "x": -25.61,
+   "y": -25.8,
+   "c": 2
+  },
+  {
+   "x": 12.16,
+   "y": 31.95,
+   "c": 22
+  },
+  {
+   "x": 50.82,
+   "y": -8.29,
+   "c": 25
+  },
+  {
+   "x": 22.43,
+   "y": 23.88,
+   "c": 7
+  },
+  {
+   "x": -1.43,
+   "y": -47.9,
+   "c": 17
+  },
+  {
+   "x": -13.72,
+   "y": 45.0,
+   "c": 1
+  },
+  {
+   "x": -23.56,
+   "y": -20.18,
+   "c": 34
+  },
+  {
+   "x": 2.51,
+   "y": -34.13,
+   "c": 29
+  },
+  {
+   "x": -36.45,
+   "y": -17.34,
+   "c": 34
+  },
+  {
+   "x": 40.74,
+   "y": 4.43,
+   "c": 4
+  },
+  {
+   "x": 18.29,
+   "y": 28.45,
+   "c": 22
+  },
+  {
+   "x": 8.37,
+   "y": -45.53,
+   "c": 0
+  },
+  {
+   "x": -5.54,
+   "y": 57.6,
+   "c": 32
+  },
+  {
+   "x": 40.65,
+   "y": 27.76,
+   "c": 35
+  },
+  {
+   "x": 18.96,
+   "y": 34.96,
+   "c": 22
+  },
+  {
+   "x": -20.85,
+   "y": -25.84,
+   "c": 34
+  },
+  {
+   "x": 5.86,
+   "y": -44.27,
+   "c": 0
+  },
+  {
+   "x": 14.53,
+   "y": 27.76,
+   "c": 22
+  },
+  {
+   "x": 41.23,
+   "y": 28.39,
+   "c": 35
+  },
+  {
+   "x": -2.34,
+   "y": -28.96,
+   "c": 18
+  },
+  {
+   "x": 23.87,
+   "y": 29.89,
+   "c": 7
+  },
+  {
+   "x": 18.26,
+   "y": -48.71,
+   "c": 24
+  },
+  {
+   "x": -55.58,
+   "y": 13.97,
+   "c": 21
+  },
+  {
+   "x": 39.93,
+   "y": 10.44,
+   "c": 4
+  },
+  {
+   "x": -10.65,
+   "y": 54.9,
+   "c": 32
+  },
+  {
+   "x": 40.34,
+   "y": -7.63,
+   "c": 30
+  },
+  {
+   "x": -1.09,
+   "y": -14.95,
+   "c": 12
+  },
+  {
+   "x": -24.75,
+   "y": 17.91,
+   "c": 8
+  },
+  {
+   "x": 7.34,
+   "y": -47.69,
+   "c": 0
+  },
+  {
+   "x": 47.9,
+   "y": 23.44,
+   "c": 3
+  },
+  {
+   "x": -50.14,
+   "y": 9.02,
+   "c": 27
+  },
+  {
+   "x": -8.52,
+   "y": 38.41,
+   "c": 31
+  },
+  {
+   "x": 17.34,
+   "y": -0.81,
+   "c": 11
+  },
+  {
+   "x": 16.53,
+   "y": 34.91,
+   "c": 22
+  },
+  {
+   "x": 2.01,
+   "y": -25.12,
+   "c": 18
+  },
+  {
+   "x": -25.09,
+   "y": -6.75,
+   "c": 19
+  },
+  {
+   "x": 17.48,
+   "y": -51.31,
+   "c": 24
+  },
+  {
+   "x": -7.04,
+   "y": 37.24,
+   "c": 31
+  },
+  {
+   "x": -33.18,
+   "y": -30.44,
+   "c": 2
+  },
+  {
+   "x": -34.87,
+   "y": -29.77,
+   "c": 2
+  },
+  {
+   "x": 36.27,
+   "y": 1.82,
+   "c": 14
+  },
+  {
+   "x": 45.84,
+   "y": 28.67,
+   "c": 3
+  },
+  {
+   "x": 51.4,
+   "y": -2.73,
+   "c": 25
+  },
+  {
+   "x": 15.22,
+   "y": -2.1,
+   "c": 11
+  },
+  {
+   "x": -26.4,
+   "y": 35.3,
+   "c": 26
+  },
+  {
+   "x": -35.26,
+   "y": -29.23,
+   "c": 2
+  },
+  {
+   "x": -1.37,
+   "y": -46.72,
+   "c": 17
+  },
+  {
+   "x": 39.3,
+   "y": 1.34,
+   "c": 4
+  },
+  {
+   "x": -19.5,
+   "y": -36.64,
+   "c": 16
+  },
+  {
+   "x": 8.14,
+   "y": -29.67,
+   "c": 29
+  },
+  {
+   "x": -14.9,
+   "y": 3.31,
+   "c": 5
+  },
+  {
+   "x": 7.16,
+   "y": -45.38,
+   "c": 0
+  },
+  {
+   "x": -21.5,
+   "y": -17.96,
+   "c": 34
+  },
+  {
+   "x": -11.12,
+   "y": 53.58,
+   "c": 32
+  },
+  {
+   "x": 11.42,
+   "y": -42.55,
+   "c": 0
+  },
+  {
+   "x": -9.54,
+   "y": 44.16,
+   "c": 31
+  },
+  {
+   "x": -10.86,
+   "y": 54.64,
+   "c": 32
+  },
+  {
+   "x": -9.57,
+   "y": 60.96,
+   "c": 1
+  },
+  {
+   "x": 53.11,
+   "y": 8.18,
+   "c": 25
+  },
+  {
+   "x": -20.94,
+   "y": -28.53,
+   "c": 34
+  },
+  {
+   "x": -34.47,
+   "y": -19.45,
+   "c": 2
+  },
+  {
+   "x": -20.94,
+   "y": -28.53,
+   "c": 34
+  },
+  {
+   "x": -54.35,
+   "y": -3.31,
+   "c": 20
+  },
+  {
+   "x": 15.81,
+   "y": -47.79,
+   "c": 24
+  },
+  {
+   "x": 42.77,
+   "y": 5.55,
+   "c": 4
+  },
+  {
+   "x": -28.04,
+   "y": -4.88,
+   "c": 19
+  },
+  {
+   "x": 29.96,
+   "y": -23.24,
+   "c": 33
+  },
+  {
+   "x": -23.28,
+   "y": -40.44,
+   "c": 16
+  },
+  {
+   "x": 31.09,
+   "y": -27.75,
+   "c": 33
+  },
+  {
+   "x": 31.23,
+   "y": -22.2,
+   "c": 33
+  },
+  {
+   "x": 37.62,
+   "y": 3.41,
+   "c": 14
+  },
+  {
+   "x": -20.12,
+   "y": -36.74,
+   "c": 16
+  },
+  {
+   "x": 18.11,
+   "y": -7.4,
+   "c": 11
+  },
+  {
+   "x": 2.74,
+   "y": 24.25,
+   "c": 28
+  },
+  {
+   "x": -28.55,
+   "y": -27.07,
+   "c": 2
+  },
+  {
+   "x": 45.62,
+   "y": -2.77,
+   "c": 14
+  },
+  {
+   "x": 6.6,
+   "y": -32.39,
+   "c": 29
+  },
+  {
+   "x": 0.83,
+   "y": -26.27,
+   "c": 18
+  },
+  {
+   "x": 6.08,
+   "y": -23.28,
+   "c": 18
+  },
+  {
+   "x": 37.27,
+   "y": -7.6,
+   "c": 30
+  },
+  {
+   "x": -33.6,
+   "y": -29.44,
+   "c": 2
+  },
+  {
+   "x": 13.05,
+   "y": 30.93,
+   "c": 22
+  },
+  {
+   "x": 43.2,
+   "y": 1.5,
+   "c": 14
+  },
+  {
+   "x": 45.89,
+   "y": 28.88,
+   "c": 3
+  },
+  {
+   "x": -52.89,
+   "y": 14.56,
+   "c": 21
+  },
+  {
+   "x": -22.88,
+   "y": 18.91,
+   "c": 8
+  },
+  {
+   "x": 44.54,
+   "y": -9.32,
+   "c": 30
+  },
+  {
+   "x": -8.0,
+   "y": 37.78,
+   "c": 31
+  },
+  {
+   "x": -54.08,
+   "y": -3.67,
+   "c": 20
+  },
+  {
+   "x": -6.44,
+   "y": 59.41,
+   "c": 32
+  },
+  {
+   "x": 23.35,
+   "y": 23.8,
+   "c": 7
+  },
+  {
+   "x": 47.24,
+   "y": 25.29,
+   "c": 3
+  },
+  {
+   "x": 54.53,
+   "y": -2.5,
+   "c": 25
+  },
+  {
+   "x": 5.06,
+   "y": -46.41,
+   "c": 0
+  },
+  {
+   "x": 40.27,
+   "y": 11.31,
+   "c": 4
+  },
+  {
+   "x": -10.93,
+   "y": 2.82,
+   "c": 5
+  },
+  {
+   "x": -11.42,
+   "y": 46.0,
+   "c": 31
+  },
+  {
+   "x": 18.44,
+   "y": 31.2,
+   "c": 22
+  },
+  {
+   "x": 30.48,
+   "y": -21.48,
+   "c": 33
+  },
+  {
+   "x": -8.03,
+   "y": 14.98,
+   "c": 9
+  },
+  {
+   "x": -21.48,
+   "y": -37.43,
+   "c": 16
+  },
+  {
+   "x": 10.23,
+   "y": -24.55,
+   "c": 29
+  },
+  {
+   "x": 2.09,
+   "y": 12.72,
+   "c": 15
+  },
+  {
+   "x": 14.21,
+   "y": -50.17,
+   "c": 24
+  },
+  {
+   "x": 8.41,
+   "y": -34.5,
+   "c": 29
+  },
+  {
+   "x": -0.87,
+   "y": -46.8,
+   "c": 17
+  },
+  {
+   "x": -8.98,
+   "y": 38.1,
+   "c": 31
+  },
+  {
+   "x": -60.29,
+   "y": 10.11,
+   "c": 13
+  },
+  {
+   "x": -29.66,
+   "y": -24.31,
+   "c": 2
+  },
+  {
+   "x": -9.95,
+   "y": 1.07,
+   "c": 5
+  },
+  {
+   "x": 11.42,
+   "y": -42.56,
+   "c": 0
+  },
+  {
+   "x": 42.61,
+   "y": 5.8,
+   "c": 4
+  },
+  {
+   "x": -8.17,
+   "y": 57.1,
+   "c": 32
+  },
+  {
+   "x": 4.99,
+   "y": -45.08,
+   "c": 0
+  },
+  {
+   "x": 35.99,
+   "y": 0.93,
+   "c": 14
+  },
+  {
+   "x": -3.73,
+   "y": -13.05,
+   "c": 12
+  },
+  {
+   "x": 36.52,
+   "y": 1.88,
+   "c": 14
+  },
+  {
+   "x": 2.98,
+   "y": -54.0,
+   "c": 0
+  },
+  {
+   "x": -3.93,
+   "y": 53.57,
+   "c": 32
+  },
+  {
+   "x": 43.54,
+   "y": 0.14,
+   "c": 14
+  },
+  {
+   "x": 0.82,
+   "y": -33.64,
+   "c": 18
+  },
+  {
+   "x": 38.31,
+   "y": -8.79,
+   "c": 30
+  },
+  {
+   "x": -29.58,
+   "y": -23.32,
+   "c": 2
+  },
+  {
+   "x": -11.8,
+   "y": 59.23,
+   "c": 1
+  },
+  {
+   "x": 42.44,
+   "y": -10.07,
+   "c": 30
+  },
+  {
+   "x": 2.74,
+   "y": 24.25,
+   "c": 28
+  },
+  {
+   "x": 16.93,
+   "y": 27.69,
+   "c": 22
+  },
+  {
+   "x": -59.4,
+   "y": 9.0,
+   "c": 13
+  },
+  {
+   "x": -0.81,
+   "y": -51.43,
+   "c": 17
+  },
+  {
+   "x": -22.07,
+   "y": -37.44,
+   "c": 16
+  },
+  {
+   "x": 27.41,
+   "y": -26.95,
+   "c": 33
+  },
+  {
+   "x": -33.63,
+   "y": -31.11,
+   "c": 2
+  },
+  {
+   "x": 15.24,
+   "y": -48.3,
+   "c": 24
+  },
+  {
+   "x": -21.28,
+   "y": -26.37,
+   "c": 34
+  },
+  {
+   "x": -24.43,
+   "y": 36.65,
+   "c": 26
+  },
+  {
+   "x": -6.92,
+   "y": 56.93,
+   "c": 32
+  },
+  {
+   "x": -23.06,
+   "y": -4.34,
+   "c": 19
+  },
+  {
+   "x": 6.62,
+   "y": -47.67,
+   "c": 0
+  },
+  {
+   "x": -22.14,
+   "y": -20.44,
+   "c": 34
+  },
+  {
+   "x": 16.56,
+   "y": 27.78,
+   "c": 22
+  },
+  {
+   "x": -59.7,
+   "y": 8.96,
+   "c": 13
+  },
+  {
+   "x": -27.91,
+   "y": 20.15,
+   "c": 8
+  },
+  {
+   "x": 7.39,
+   "y": 8.08,
+   "c": 15
+  },
+  {
+   "x": -9.7,
+   "y": 43.69,
+   "c": 31
+  },
+  {
+   "x": -25.39,
+   "y": 17.47,
+   "c": 8
+  },
+  {
+   "x": -10.39,
+   "y": 54.57,
+   "c": 32
+  },
+  {
+   "x": -0.7,
+   "y": -52.38,
+   "c": 17
+  },
+  {
+   "x": 47.52,
+   "y": 7.81,
+   "c": 10
+  },
+  {
+   "x": 46.59,
+   "y": 23.34,
+   "c": 3
+  },
+  {
+   "x": 1.71,
+   "y": -23.1,
+   "c": 18
+  },
+  {
+   "x": 5.87,
+   "y": 9.55,
+   "c": 15
+  },
+  {
+   "x": 15.77,
+   "y": -1.12,
+   "c": 11
+  },
+  {
+   "x": 54.78,
+   "y": -6.43,
+   "c": 25
+  },
+  {
+   "x": -11.23,
+   "y": 3.21,
+   "c": 5
+  },
+  {
+   "x": 29.96,
+   "y": -23.24,
+   "c": 33
+  },
+  {
+   "x": 13.95,
+   "y": 37.53,
+   "c": 22
+  },
+  {
+   "x": -27.1,
+   "y": 35.76,
+   "c": 26
+  },
+  {
+   "x": 5.18,
+   "y": 10.1,
+   "c": 15
+  },
+  {
+   "x": 0.84,
+   "y": 24.27,
+   "c": 28
+  },
+  {
+   "x": -27.07,
+   "y": 28.18,
+   "c": 26
+  },
+  {
+   "x": 52.42,
+   "y": -5.54,
+   "c": 25
+  },
+  {
+   "x": 16.99,
+   "y": 33.41,
+   "c": 22
+  },
+  {
+   "x": -21.48,
+   "y": -36.25,
+   "c": 16
+  },
+  {
+   "x": -50.04,
+   "y": 9.32,
+   "c": 27
+  },
+  {
+   "x": 1.13,
+   "y": -53.71,
+   "c": 17
+  },
+  {
+   "x": 15.08,
+   "y": 31.19,
+   "c": 22
+  },
+  {
+   "x": 49.17,
+   "y": 21.1,
+   "c": 3
+  },
+  {
+   "x": 29.7,
+   "y": -23.21,
+   "c": 33
+  },
+  {
+   "x": -55.2,
+   "y": 2.04,
+   "c": 20
+  },
+  {
+   "x": -5.69,
+   "y": 48.17,
+   "c": 1
+  },
+  {
+   "x": 11.46,
+   "y": 29.81,
+   "c": 22
+  },
+  {
+   "x": -22.14,
+   "y": -30.01,
+   "c": 34
+  },
+  {
+   "x": 44.11,
+   "y": 23.42,
+   "c": 3
+  },
+  {
+   "x": 53.97,
+   "y": 2.8,
+   "c": 4
+  },
+  {
+   "x": 49.29,
+   "y": 7.98,
+   "c": 10
+  },
+  {
+   "x": 15.65,
+   "y": 32.39,
+   "c": 22
+  },
+  {
+   "x": -27.43,
+   "y": -17.85,
+   "c": 2
+  },
+  {
+   "x": -55.13,
+   "y": 7.8,
+   "c": 13
+  },
+  {
+   "x": 17.88,
+   "y": -1.56,
+   "c": 11
+  },
+  {
+   "x": 42.4,
+   "y": 0.71,
+   "c": 14
+  },
+  {
+   "x": -20.58,
+   "y": -31.02,
+   "c": 34
+  },
+  {
+   "x": -0.73,
+   "y": -9.62,
+   "c": 12
+  },
+  {
+   "x": -27.22,
+   "y": -17.12,
+   "c": 2
+  },
+  {
+   "x": -20.59,
+   "y": -39.09,
+   "c": 16
+  },
+  {
+   "x": -6.56,
+   "y": 49.16,
+   "c": 1
+  },
+  {
+   "x": 13.57,
+   "y": -29.72,
+   "c": 29
+  },
+  {
+   "x": 2.78,
+   "y": 8.56,
+   "c": 15
+  },
+  {
+   "x": -21.48,
+   "y": -14.38,
+   "c": 34
+  },
+  {
+   "x": 11.17,
+   "y": 32.2,
+   "c": 22
+  },
+  {
+   "x": 14.1,
+   "y": -30.5,
+   "c": 29
+  },
+  {
+   "x": 11.47,
+   "y": -29.45,
+   "c": 29
+  },
+  {
+   "x": 31.13,
+   "y": -23.14,
+   "c": 33
+  },
+  {
+   "x": -1.51,
+   "y": -26.22,
+   "c": 18
+  },
+  {
+   "x": 15.52,
+   "y": 30.24,
+   "c": 22
+  },
+  {
+   "x": -3.99,
+   "y": 43.7,
+   "c": 31
+  },
+  {
+   "x": -9.02,
+   "y": 42.4,
+   "c": 31
+  },
+  {
+   "x": -55.47,
+   "y": 14.1,
+   "c": 21
+  },
+  {
+   "x": 46.11,
+   "y": 27.16,
+   "c": 3
+  },
+  {
+   "x": 36.44,
+   "y": -3.42,
+   "c": 30
+  },
+  {
+   "x": -30.46,
+   "y": -3.56,
+   "c": 19
+  },
+  {
+   "x": -10.94,
+   "y": 17.34,
+   "c": 9
+  },
+  {
+   "x": 37.6,
+   "y": 3.42,
+   "c": 14
+  },
+  {
+   "x": -2.03,
+   "y": -9.82,
+   "c": 12
+  },
+  {
+   "x": -7.74,
+   "y": 37.12,
+   "c": 31
+  },
+  {
+   "x": 45.51,
+   "y": 27.51,
+   "c": 3
+  },
+  {
+   "x": -5.39,
+   "y": 57.92,
+   "c": 32
+  },
+  {
+   "x": 40.17,
+   "y": 29.62,
+   "c": 35
+  },
+  {
+   "x": 15.08,
+   "y": -6.98,
+   "c": 11
+  },
+  {
+   "x": 6.75,
+   "y": -32.35,
+   "c": 29
+  },
+  {
+   "x": 11.29,
+   "y": -42.68,
+   "c": 0
+  },
+  {
+   "x": -26.07,
+   "y": -28.98,
+   "c": 2
+  },
+  {
+   "x": 15.52,
+   "y": -49.54,
+   "c": 24
+  },
+  {
+   "x": -9.62,
+   "y": 52.29,
+   "c": 32
+  },
+  {
+   "x": -49.08,
+   "y": 7.12,
+   "c": 27
+  },
+  {
+   "x": -21.59,
+   "y": -41.5,
+   "c": 16
+  },
+  {
+   "x": 24.38,
+   "y": 24.64,
+   "c": 7
+  },
+  {
+   "x": 56.37,
+   "y": -0.81,
+   "c": 25
+  },
+  {
+   "x": -19.92,
+   "y": -23.32,
+   "c": 34
+  },
+  {
+   "x": 18.81,
+   "y": -6.52,
+   "c": 11
+  },
+  {
+   "x": -28.13,
+   "y": -4.93,
+   "c": 19
+  },
+  {
+   "x": 31.21,
+   "y": -28.01,
+   "c": 33
+  },
+  {
+   "x": 17.79,
+   "y": -5.69,
+   "c": 11
+  },
+  {
+   "x": 13.85,
+   "y": 26.84,
+   "c": 22
+  },
+  {
+   "x": 55.49,
+   "y": -5.24,
+   "c": 25
+  },
+  {
+   "x": 47.75,
+   "y": 6.58,
+   "c": 10
+  },
+  {
+   "x": -58.68,
+   "y": 0.19,
+   "c": 20
+  },
+  {
+   "x": 14.54,
+   "y": -48.09,
+   "c": 24
+  },
+  {
+   "x": -24.01,
+   "y": -22.27,
+   "c": 34
+  },
+  {
+   "x": 19.74,
+   "y": 24.64,
+   "c": 7
+  },
+  {
+   "x": 7.34,
+   "y": -50.7,
+   "c": 0
+  },
+  {
+   "x": -0.51,
+   "y": -28.95,
+   "c": 18
+  },
+  {
+   "x": 56.4,
+   "y": -2.98,
+   "c": 25
+  },
+  {
+   "x": 54.47,
+   "y": 7.03,
+   "c": 25
+  },
+  {
+   "x": -3.06,
+   "y": -27.76,
+   "c": 18
+  },
+  {
+   "x": 46.46,
+   "y": 7.06,
+   "c": 10
+  },
+  {
+   "x": 31.28,
+   "y": -22.43,
+   "c": 33
+  },
+  {
+   "x": -56.74,
+   "y": 0.86,
+   "c": 20
+  },
+  {
+   "x": -27.75,
+   "y": -28.39,
+   "c": 2
+  },
+  {
+   "x": 2.05,
+   "y": 26.72,
+   "c": 28
+  },
+  {
+   "x": 23.24,
+   "y": 24.04,
+   "c": 7
+  },
+  {
+   "x": -51.29,
+   "y": -2.4,
+   "c": 6
+  },
+  {
+   "x": 11.86,
+   "y": -32.47,
+   "c": 29
+  },
+  {
+   "x": -1.07,
+   "y": -48.9,
+   "c": 17
+  },
+  {
+   "x": -28.86,
+   "y": 25.58,
+   "c": 26
+  },
+  {
+   "x": -4.08,
+   "y": 44.25,
+   "c": 31
+  },
+  {
+   "x": 46.05,
+   "y": 27.52,
+   "c": 3
+  },
+  {
+   "x": 47.61,
+   "y": 24.62,
+   "c": 3
+  },
+  {
+   "x": 29.85,
+   "y": -22.33,
+   "c": 33
+  },
+  {
+   "x": -32.48,
+   "y": -17.41,
+   "c": 2
+  },
+  {
+   "x": 23.73,
+   "y": 25.59,
+   "c": 7
+  },
+  {
+   "x": 3.65,
+   "y": 11.58,
+   "c": 15
+  },
+  {
+   "x": -55.9,
+   "y": 14.83,
+   "c": 21
+  },
+  {
+   "x": 48.48,
+   "y": 1.09,
+   "c": 10
+  },
+  {
+   "x": 18.27,
+   "y": -48.69,
+   "c": 24
+  },
+  {
+   "x": 27.85,
+   "y": -26.46,
+   "c": 33
+  },
+  {
+   "x": 55.9,
+   "y": -7.0,
+   "c": 25
+  },
+  {
+   "x": 7.66,
+   "y": -29.19,
+   "c": 29
+  },
+  {
+   "x": 48.74,
+   "y": -5.99,
+   "c": 25
+  },
+  {
+   "x": 44.42,
+   "y": 25.79,
+   "c": 3
+  },
+  {
+   "x": -0.57,
+   "y": -9.52,
+   "c": 12
+  },
+  {
+   "x": -55.52,
+   "y": 0.26,
+   "c": 20
+  },
+  {
+   "x": -5.51,
+   "y": 58.05,
+   "c": 32
+  },
+  {
+   "x": -59.08,
+   "y": -0.05,
+   "c": 20
+  },
+  {
+   "x": -7.24,
+   "y": 36.93,
+   "c": 31
+  },
+  {
+   "x": -19.53,
+   "y": -36.6,
+   "c": 16
+  },
+  {
+   "x": 6.23,
+   "y": -47.35,
+   "c": 0
+  },
+  {
+   "x": 9.02,
+   "y": -32.67,
+   "c": 29
+  },
+  {
+   "x": -28.62,
+   "y": -3.04,
+   "c": 19
+  },
+  {
+   "x": 11.91,
+   "y": -29.0,
+   "c": 29
+  },
+  {
+   "x": -2.74,
+   "y": -26.91,
+   "c": 18
+  },
+  {
+   "x": 9.03,
+   "y": -32.87,
+   "c": 29
+  },
+  {
+   "x": -20.64,
+   "y": -30.38,
+   "c": 34
+  },
+  {
+   "x": 5.3,
+   "y": -52.34,
+   "c": 17
+  },
+  {
+   "x": 14.2,
+   "y": 37.81,
+   "c": 22
+  },
+  {
+   "x": 16.16,
+   "y": -1.42,
+   "c": 11
+  },
+  {
+   "x": 0.49,
+   "y": -47.84,
+   "c": 17
+  },
+  {
+   "x": -57.15,
+   "y": -1.4,
+   "c": 20
+  },
+  {
+   "x": -59.76,
+   "y": 7.69,
+   "c": 13
+  },
+  {
+   "x": -50.73,
+   "y": 7.94,
+   "c": 27
+  },
+  {
+   "x": -28.65,
+   "y": 26.09,
+   "c": 26
+  },
+  {
+   "x": -33.97,
+   "y": -5.78,
+   "c": 23
+  },
+  {
+   "x": -1.56,
+   "y": -14.09,
+   "c": 12
+  },
+  {
+   "x": -32.84,
+   "y": -18.3,
+   "c": 2
+  },
+  {
+   "x": 53.06,
+   "y": -5.24,
+   "c": 25
+  },
+  {
+   "x": 22.9,
+   "y": 31.42,
+   "c": 22
+  },
+  {
+   "x": -55.36,
+   "y": -3.72,
+   "c": 20
+  },
+  {
+   "x": -10.47,
+   "y": 53.68,
+   "c": 32
+  },
+  {
+   "x": -54.17,
+   "y": -3.18,
+   "c": 20
+  },
+  {
+   "x": 16.04,
+   "y": 25.73,
+   "c": 22
+  },
+  {
+   "x": -22.63,
+   "y": -17.68,
+   "c": 34
+  },
+  {
+   "x": -17.88,
+   "y": -24.64,
+   "c": 34
+  },
+  {
+   "x": 53.18,
+   "y": 1.52,
+   "c": 4
+  },
+  {
+   "x": 14.54,
+   "y": -48.07,
+   "c": 24
+  },
+  {
+   "x": -8.43,
+   "y": 15.01,
+   "c": 9
+  },
+  {
+   "x": -35.18,
+   "y": -27.71,
+   "c": 2
+  },
+  {
+   "x": -35.18,
+   "y": -27.71,
+   "c": 2
+  },
+  {
+   "x": 22.9,
+   "y": 31.42,
+   "c": 22
+  },
+  {
+   "x": 4.01,
+   "y": 11.62,
+   "c": 15
+  },
+  {
+   "x": 17.42,
+   "y": 26.12,
+   "c": 22
+  },
+  {
+   "x": -54.01,
+   "y": -3.13,
+   "c": 20
+  },
+  {
+   "x": 51.36,
+   "y": 10.9,
+   "c": 10
+  },
+  {
+   "x": 18.43,
+   "y": -8.2,
+   "c": 11
+  },
+  {
+   "x": 7.32,
+   "y": -45.41,
+   "c": 0
+  },
+  {
+   "x": 42.41,
+   "y": -10.11,
+   "c": 30
+  },
+  {
+   "x": -54.02,
+   "y": -3.15,
+   "c": 20
+  },
+  {
+   "x": 6.0,
+   "y": 7.87,
+   "c": 15
+  },
+  {
+   "x": 44.88,
+   "y": 27.52,
+   "c": 3
+  },
+  {
+   "x": -17.33,
+   "y": -25.51,
+   "c": 34
+  },
+  {
+   "x": 3.42,
+   "y": -50.95,
+   "c": 17
+  },
+  {
+   "x": -30.48,
+   "y": -2.69,
+   "c": 19
+  },
+  {
+   "x": 14.33,
+   "y": 33.82,
+   "c": 22
+  },
+  {
+   "x": -10.03,
+   "y": 16.18,
+   "c": 9
+  },
+  {
+   "x": 2.12,
+   "y": -25.06,
+   "c": 18
+  },
+  {
+   "x": -22.23,
+   "y": -34.72,
+   "c": 16
+  },
+  {
+   "x": -22.46,
+   "y": -24.61,
+   "c": 34
+  },
+  {
+   "x": -25.51,
+   "y": 16.74,
+   "c": 8
+  },
+  {
+   "x": -9.63,
+   "y": 55.89,
+   "c": 32
+  },
+  {
+   "x": -11.03,
+   "y": 1.66,
+   "c": 5
+  },
+  {
+   "x": -11.26,
+   "y": 53.77,
+   "c": 32
+  },
+  {
+   "x": -24.24,
+   "y": -30.06,
+   "c": 2
+  },
+  {
+   "x": 7.56,
+   "y": -34.39,
+   "c": 29
+  },
+  {
+   "x": 37.85,
+   "y": 11.66,
+   "c": 4
+  },
+  {
+   "x": -27.9,
+   "y": 20.45,
+   "c": 8
+  },
+  {
+   "x": 0.03,
+   "y": -53.22,
+   "c": 17
+  },
+  {
+   "x": 15.24,
+   "y": 32.22,
+   "c": 22
+  },
+  {
+   "x": -60.38,
+   "y": 8.67,
+   "c": 13
+  },
+  {
+   "x": -27.61,
+   "y": 18.03,
+   "c": 8
+  },
+  {
+   "x": 39.42,
+   "y": -5.62,
+   "c": 30
+  },
+  {
+   "x": -11.18,
+   "y": 16.65,
+   "c": 9
+  },
+  {
+   "x": 51.97,
+   "y": -4.52,
+   "c": 25
+  },
+  {
+   "x": -55.25,
+   "y": 0.68,
+   "c": 20
+  },
+  {
+   "x": 47.81,
+   "y": 8.28,
+   "c": 10
+  },
+  {
+   "x": -9.6,
+   "y": 55.49,
+   "c": 32
+  },
+  {
+   "x": 35.63,
+   "y": 1.63,
+   "c": 14
+  },
+  {
+   "x": 51.09,
+   "y": 9.12,
+   "c": 10
+  },
+  {
+   "x": 39.16,
+   "y": -2.81,
+   "c": 30
+  },
+  {
+   "x": -60.31,
+   "y": 8.43,
+   "c": 13
+  },
+  {
+   "x": 18.5,
+   "y": 37.88,
+   "c": 22
+  },
+  {
+   "x": -11.84,
+   "y": 57.75,
+   "c": 1
+  },
+  {
+   "x": 4.4,
+   "y": -50.05,
+   "c": 17
+  },
+  {
+   "x": 14.03,
+   "y": -49.04,
+   "c": 24
+  },
+  {
+   "x": 2.74,
+   "y": 24.25,
+   "c": 28
+  },
+  {
+   "x": -10.45,
+   "y": 17.3,
+   "c": 9
+  },
+  {
+   "x": 0.31,
+   "y": 25.67,
+   "c": 28
+  },
+  {
+   "x": 1.32,
+   "y": 11.21,
+   "c": 15
+  },
+  {
+   "x": 18.43,
+   "y": 31.27,
+   "c": 22
+  },
+  {
+   "x": 40.43,
+   "y": 11.64,
+   "c": 4
+  },
+  {
+   "x": 56.28,
+   "y": -2.9,
+   "c": 25
+  },
+  {
+   "x": 5.05,
+   "y": -51.91,
+   "c": 17
+  },
+  {
+   "x": -10.06,
+   "y": 42.96,
+   "c": 31
+  },
+  {
+   "x": 1.09,
+   "y": -53.97,
+   "c": 17
+  },
+  {
+   "x": -25.7,
+   "y": -7.0,
+   "c": 19
+  },
+  {
+   "x": -8.17,
+   "y": 43.87,
+   "c": 31
+  },
+  {
+   "x": 48.96,
+   "y": -9.15,
+   "c": 33
+  },
+  {
+   "x": 1.88,
+   "y": -49.55,
+   "c": 17
+  },
+  {
+   "x": 40.98,
+   "y": 27.41,
+   "c": 35
+  },
+  {
+   "x": -55.24,
+   "y": 7.73,
+   "c": 13
+  },
+  {
+   "x": 10.31,
+   "y": -47.36,
+   "c": 0
+  },
+  {
+   "x": 15.32,
+   "y": -49.49,
+   "c": 24
+  },
+  {
+   "x": 46.27,
+   "y": 9.49,
+   "c": 4
+  },
+  {
+   "x": -24.78,
+   "y": -29.13,
+   "c": 2
+  },
+  {
+   "x": 43.24,
+   "y": -0.07,
+   "c": 14
+  },
+  {
+   "x": -34.31,
+   "y": -28.97,
+   "c": 2
+  },
+  {
+   "x": -24.85,
+   "y": 37.78,
+   "c": 26
+  },
+  {
+   "x": -11.26,
+   "y": 16.88,
+   "c": 9
+  },
+  {
+   "x": -22.35,
+   "y": 35.57,
+   "c": 26
+  },
+  {
+   "x": 41.09,
+   "y": 10.37,
+   "c": 4
+  },
+  {
+   "x": -6.47,
+   "y": 59.17,
+   "c": 32
+  },
+  {
+   "x": -27.47,
+   "y": -19.33,
+   "c": 2
+  },
+  {
+   "x": -25.08,
+   "y": 38.06,
+   "c": 26
+  },
+  {
+   "x": 46.11,
+   "y": 21.62,
+   "c": 3
+  },
+  {
+   "x": -27.31,
+   "y": 20.71,
+   "c": 8
+  },
+  {
+   "x": -6.25,
+   "y": -12.69,
+   "c": 12
+  },
+  {
+   "x": -0.73,
+   "y": -10.21,
+   "c": 12
+  },
+  {
+   "x": -34.31,
+   "y": -28.97,
+   "c": 2
+  },
+  {
+   "x": 17.29,
+   "y": 33.56,
+   "c": 22
+  },
+  {
+   "x": -11.03,
+   "y": 44.55,
+   "c": 31
+  },
+  {
+   "x": 42.37,
+   "y": 9.7,
+   "c": 10
+  },
+  {
+   "x": -26.31,
+   "y": 16.94,
+   "c": 8
+  },
+  {
+   "x": 40.71,
+   "y": 4.38,
+   "c": 4
+  },
+  {
+   "x": 48.98,
+   "y": 25.53,
+   "c": 3
+  },
+  {
+   "x": 50.34,
+   "y": 11.74,
+   "c": 10
+  },
+  {
+   "x": -56.07,
+   "y": 14.78,
+   "c": 21
+  },
+  {
+   "x": 31.58,
+   "y": -22.99,
+   "c": 33
+  },
+  {
+   "x": 0.4,
+   "y": -53.11,
+   "c": 17
+  },
+  {
+   "x": -28.21,
+   "y": -28.33,
+   "c": 2
+  },
+  {
+   "x": -5.27,
+   "y": 42.89,
+   "c": 31
+  },
+  {
+   "x": -2.97,
+   "y": -8.51,
+   "c": 12
+  },
+  {
+   "x": -53.75,
+   "y": 13.0,
+   "c": 21
+  },
+  {
+   "x": -13.19,
+   "y": 3.73,
+   "c": 5
+  },
+  {
+   "x": -56.91,
+   "y": -0.28,
+   "c": 20
+  },
+  {
+   "x": -28.71,
+   "y": 20.2,
+   "c": 8
+  },
+  {
+   "x": 34.84,
+   "y": -0.47,
+   "c": 14
+  },
+  {
+   "x": 2.0,
+   "y": -54.64,
+   "c": 17
+  },
+  {
+   "x": 1.83,
+   "y": -49.58,
+   "c": 17
+  },
+  {
+   "x": 8.17,
+   "y": -45.42,
+   "c": 0
+  },
+  {
+   "x": 48.02,
+   "y": 4.11,
+   "c": 10
+  },
+  {
+   "x": 48.24,
+   "y": 6.48,
+   "c": 10
+  },
+  {
+   "x": 30.09,
+   "y": -23.97,
+   "c": 33
+  },
+  {
+   "x": 8.52,
+   "y": -49.68,
+   "c": 0
+  },
+  {
+   "x": -20.89,
+   "y": 16.7,
+   "c": 8
+  },
+  {
+   "x": 27.96,
+   "y": -25.14,
+   "c": 33
+  },
+  {
+   "x": 6.66,
+   "y": -22.47,
+   "c": 18
+  },
+  {
+   "x": 1.56,
+   "y": -47.67,
+   "c": 17
+  },
+  {
+   "x": -54.15,
+   "y": 9.95,
+   "c": 6
+  },
+  {
+   "x": -6.25,
+   "y": -12.7,
+   "c": 12
+  },
+  {
+   "x": 8.28,
+   "y": -29.61,
+   "c": 29
+  },
+  {
+   "x": -24.88,
+   "y": 16.52,
+   "c": 8
+  },
+  {
+   "x": -50.55,
+   "y": -1.96,
+   "c": 6
+  },
+  {
+   "x": -14.36,
+   "y": 1.78,
+   "c": 5
+  },
+  {
+   "x": 33.37,
+   "y": -23.4,
+   "c": 33
+  },
+  {
+   "x": -13.11,
+   "y": 1.17,
+   "c": 5
+  },
+  {
+   "x": 18.12,
+   "y": 29.1,
+   "c": 22
+  },
+  {
+   "x": -34.69,
+   "y": -27.67,
+   "c": 2
+  },
+  {
+   "x": -18.21,
+   "y": -26.12,
+   "c": 34
+  },
+  {
+   "x": -28.88,
+   "y": -19.73,
+   "c": 2
+  },
+  {
+   "x": -19.41,
+   "y": -37.85,
+   "c": 16
+  },
+  {
+   "x": -6.19,
+   "y": -12.62,
+   "c": 12
+  },
+  {
+   "x": 0.66,
+   "y": -23.44,
+   "c": 18
+  },
+  {
+   "x": 38.85,
+   "y": 9.47,
+   "c": 4
+  },
+  {
+   "x": 50.55,
+   "y": -3.37,
+   "c": 25
+  },
+  {
+   "x": -26.25,
+   "y": 28.84,
+   "c": 26
+  },
+  {
+   "x": 37.08,
+   "y": 3.51,
+   "c": 14
+  },
+  {
+   "x": 46.28,
+   "y": 9.45,
+   "c": 4
+  },
+  {
+   "x": -53.18,
+   "y": 13.18,
+   "c": 21
+  },
+  {
+   "x": -1.53,
+   "y": -8.31,
+   "c": 12
+  },
+  {
+   "x": -33.09,
+   "y": -27.93,
+   "c": 2
+  },
+  {
+   "x": -10.56,
+   "y": 4.24,
+   "c": 5
+  },
+  {
+   "x": 39.26,
+   "y": -2.85,
+   "c": 30
+  },
+  {
+   "x": -0.52,
+   "y": -14.74,
+   "c": 12
+  },
+  {
+   "x": -30.08,
+   "y": -4.67,
+   "c": 19
+  },
+  {
+   "x": 48.69,
+   "y": -5.95,
+   "c": 25
+  },
+  {
+   "x": 0.86,
+   "y": -23.0,
+   "c": 18
+  },
+  {
+   "x": -0.82,
+   "y": 25.91,
+   "c": 28
+  },
+  {
+   "x": 15.21,
+   "y": -48.1,
+   "c": 24
+  },
+  {
+   "x": -27.16,
+   "y": -19.66,
+   "c": 2
+  },
+  {
+   "x": -4.26,
+   "y": -10.04,
+   "c": 12
+  },
+  {
+   "x": -31.62,
+   "y": -28.16,
+   "c": 2
+  },
+  {
+   "x": -8.99,
+   "y": 52.8,
+   "c": 32
+  },
+  {
+   "x": 49.29,
+   "y": 7.98,
+   "c": 10
+  },
+  {
+   "x": -29.26,
+   "y": 15.99,
+   "c": 8
+  },
+  {
+   "x": -9.96,
+   "y": 17.09,
+   "c": 9
+  },
+  {
+   "x": -24.44,
+   "y": 16.47,
+   "c": 8
+  },
+  {
+   "x": 48.96,
+   "y": 6.37,
+   "c": 10
+  },
+  {
+   "x": 17.17,
+   "y": -0.94,
+   "c": 11
+  },
+  {
+   "x": -35.71,
+   "y": -18.36,
+   "c": 2
+  },
+  {
+   "x": -8.48,
+   "y": 15.04,
+   "c": 9
+  },
+  {
+   "x": 1.79,
+   "y": -45.93,
+   "c": 17
+  },
+  {
+   "x": 37.36,
+   "y": -8.67,
+   "c": 30
+  },
+  {
+   "x": 45.83,
+   "y": 3.66,
+   "c": 10
+  },
+  {
+   "x": 23.81,
+   "y": 25.77,
+   "c": 7
+  },
+  {
+   "x": -20.87,
+   "y": -28.59,
+   "c": 34
+  },
+  {
+   "x": 2.93,
+   "y": -48.38,
+   "c": 0
+  },
+  {
+   "x": -5.83,
+   "y": -10.33,
+   "c": 12
+  },
+  {
+   "x": 41.28,
+   "y": -10.86,
+   "c": 30
+  },
+  {
+   "x": -54.24,
+   "y": 9.84,
+   "c": 6
+  },
+  {
+   "x": 13.86,
+   "y": -30.48,
+   "c": 29
+  },
+  {
+   "x": -24.82,
+   "y": -25.72,
+   "c": 2
+  },
+  {
+   "x": 14.7,
+   "y": -5.86,
+   "c": 11
+  },
+  {
+   "x": 46.85,
+   "y": 20.64,
+   "c": 3
+  },
+  {
+   "x": -22.69,
+   "y": -41.79,
+   "c": 16
+  },
+  {
+   "x": -1.73,
+   "y": -28.4,
+   "c": 18
+  },
+  {
+   "x": -32.57,
+   "y": -5.43,
+   "c": 23
+  },
+  {
+   "x": 18.06,
+   "y": -50.94,
+   "c": 24
+  },
+  {
+   "x": 16.56,
+   "y": -48.3,
+   "c": 24
+  },
+  {
+   "x": -10.51,
+   "y": 14.44,
+   "c": 9
+  },
+  {
+   "x": -23.11,
+   "y": 19.83,
+   "c": 8
+  },
+  {
+   "x": 26.14,
+   "y": -24.54,
+   "c": 33
+  },
+  {
+   "x": 54.74,
+   "y": 1.45,
+   "c": 4
+  },
+  {
+   "x": 40.71,
+   "y": 11.69,
+   "c": 4
+  },
+  {
+   "x": 51.69,
+   "y": -3.35,
+   "c": 25
+  },
+  {
+   "x": -26.32,
+   "y": -18.94,
+   "c": 2
+  },
+  {
+   "x": -10.86,
+   "y": 54.65,
+   "c": 32
+  },
+  {
+   "x": -48.42,
+   "y": 8.84,
+   "c": 27
+  },
+  {
+   "x": -4.57,
+   "y": 46.72,
+   "c": 31
+  },
+  {
+   "x": 38.98,
+   "y": 9.04,
+   "c": 4
+  },
+  {
+   "x": 20.69,
+   "y": 34.36,
+   "c": 22
+  },
+  {
+   "x": -20.6,
+   "y": -21.38,
+   "c": 34
+  },
+  {
+   "x": -50.66,
+   "y": -1.05,
+   "c": 6
+  },
+  {
+   "x": 6.62,
+   "y": 10.16,
+   "c": 15
+  },
+  {
+   "x": -18.3,
+   "y": -27.24,
+   "c": 34
+  },
+  {
+   "x": -11.9,
+   "y": 57.89,
+   "c": 1
+  },
+  {
+   "x": -8.25,
+   "y": 14.86,
+   "c": 9
+  },
+  {
+   "x": 17.75,
+   "y": -0.79,
+   "c": 11
+  },
+  {
+   "x": -51.56,
+   "y": -1.16,
+   "c": 6
+  },
+  {
+   "x": 53.11,
+   "y": 1.31,
+   "c": 4
+  },
+  {
+   "x": -25.14,
+   "y": 38.2,
+   "c": 26
+  },
+  {
+   "x": -27.85,
+   "y": -4.78,
+   "c": 19
+  },
+  {
+   "x": 0.21,
+   "y": -26.66,
+   "c": 18
+  },
+  {
+   "x": -11.07,
+   "y": 0.99,
+   "c": 5
+  },
+  {
+   "x": -13.63,
+   "y": 4.93,
+   "c": 5
+  },
+  {
+   "x": 17.1,
+   "y": -1.04,
+   "c": 11
+  },
+  {
+   "x": 9.57,
+   "y": -31.2,
+   "c": 29
+  },
+  {
+   "x": -34.41,
+   "y": -7.15,
+   "c": 23
+  },
+  {
+   "x": 17.24,
+   "y": 33.59,
+   "c": 22
+  },
+  {
+   "x": 13.71,
+   "y": 38.03,
+   "c": 22
+  },
+  {
+   "x": 29.94,
+   "y": -28.26,
+   "c": 33
+  },
+  {
+   "x": -25.79,
+   "y": 35.5,
+   "c": 26
+  },
+  {
+   "x": -55.16,
+   "y": -3.63,
+   "c": 20
+  },
+  {
+   "x": 18.66,
+   "y": 32.2,
+   "c": 22
+  },
+  {
+   "x": -4.02,
+   "y": -11.43,
+   "c": 12
+  },
+  {
+   "x": -25.47,
+   "y": 37.97,
+   "c": 26
+  },
+  {
+   "x": -3.93,
+   "y": 44.61,
+   "c": 31
+  },
+  {
+   "x": -11.12,
+   "y": 53.58,
+   "c": 32
+  },
+  {
+   "x": -53.27,
+   "y": 13.27,
+   "c": 21
+  },
+  {
+   "x": -3.41,
+   "y": -26.88,
+   "c": 18
+  },
+  {
+   "x": -2.75,
+   "y": -13.42,
+   "c": 12
+  },
+  {
+   "x": -3.98,
+   "y": 44.64,
+   "c": 31
+  },
+  {
+   "x": 29.15,
+   "y": -28.68,
+   "c": 33
+  },
+  {
+   "x": 46.9,
+   "y": -0.71,
+   "c": 10
+  },
+  {
+   "x": -54.43,
+   "y": 9.44,
+   "c": 6
+  },
+  {
+   "x": 43.93,
+   "y": 24.04,
+   "c": 3
+  },
+  {
+   "x": 16.01,
+   "y": -50.21,
+   "c": 24
+  },
+  {
+   "x": 47.96,
+   "y": 23.29,
+   "c": 3
+  },
+  {
+   "x": 44.37,
+   "y": 7.4,
+   "c": 4
+  },
+  {
+   "x": 12.89,
+   "y": 34.81,
+   "c": 22
+  },
+  {
+   "x": -26.32,
+   "y": 34.38,
+   "c": 26
+  },
+  {
+   "x": -33.13,
+   "y": -4.39,
+   "c": 23
+  },
+  {
+   "x": -29.02,
+   "y": -5.59,
+   "c": 19
+  },
+  {
+   "x": 21.04,
+   "y": 24.21,
+   "c": 7
+  },
+  {
+   "x": 0.03,
+   "y": -53.22,
+   "c": 17
+  },
+  {
+   "x": 17.94,
+   "y": -3.27,
+   "c": 11
+  },
+  {
+   "x": 5.38,
+   "y": 12.43,
+   "c": 15
+  },
+  {
+   "x": -35.26,
+   "y": -29.23,
+   "c": 2
+  },
+  {
+   "x": -10.61,
+   "y": 15.43,
+   "c": 9
+  },
+  {
+   "x": 16.14,
+   "y": -51.7,
+   "c": 24
+  },
+  {
+   "x": 1.23,
+   "y": -26.85,
+   "c": 18
+  },
+  {
+   "x": -28.57,
+   "y": -17.64,
+   "c": 2
+  },
+  {
+   "x": 3.17,
+   "y": 10.69,
+   "c": 15
+  },
+  {
+   "x": -9.62,
+   "y": 52.29,
+   "c": 32
+  },
+  {
+   "x": -8.81,
+   "y": 55.32,
+   "c": 32
+  },
+  {
+   "x": 15.89,
+   "y": -2.29,
+   "c": 11
+  },
+  {
+   "x": 1.85,
+   "y": -49.3,
+   "c": 17
+  },
+  {
+   "x": -60.29,
+   "y": 6.58,
+   "c": 13
+  },
+  {
+   "x": 5.3,
+   "y": -52.22,
+   "c": 17
+  },
+  {
+   "x": 47.47,
+   "y": -3.36,
+   "c": 25
+  },
+  {
+   "x": 29.64,
+   "y": -21.06,
+   "c": 33
+  },
+  {
+   "x": 15.41,
+   "y": -51.25,
+   "c": 24
+  },
+  {
+   "x": -49.1,
+   "y": 6.78,
+   "c": 27
+  },
+  {
+   "x": 17.76,
+   "y": -5.71,
+   "c": 11
+  },
+  {
+   "x": 2.74,
+   "y": -27.98,
+   "c": 18
+  },
+  {
+   "x": -1.54,
+   "y": -14.58,
+   "c": 12
+  },
+  {
+   "x": 2.88,
+   "y": -54.04,
+   "c": 17
+  },
+  {
+   "x": -11.06,
+   "y": 53.01,
+   "c": 32
+  },
+  {
+   "x": -25.73,
+   "y": 16.91,
+   "c": 8
+  },
+  {
+   "x": 12.16,
+   "y": 35.33,
+   "c": 22
+  },
+  {
+   "x": 28.84,
+   "y": -26.69,
+   "c": 33
+  },
+  {
+   "x": 49.45,
+   "y": -0.83,
+   "c": 10
+  },
+  {
+   "x": -13.36,
+   "y": 43.87,
+   "c": 1
+  },
+  {
+   "x": -5.39,
+   "y": 57.92,
+   "c": 32
+  },
+  {
+   "x": -28.65,
+   "y": -28.96,
+   "c": 2
+  },
+  {
+   "x": -21.8,
+   "y": -37.3,
+   "c": 16
+  },
+  {
+   "x": 11.86,
+   "y": -32.48,
+   "c": 29
+  },
+  {
+   "x": 25.92,
+   "y": -23.52,
+   "c": 33
+  },
+  {
+   "x": -25.94,
+   "y": 13.96,
+   "c": 8
+  },
+  {
+   "x": 18.59,
+   "y": 32.04,
+   "c": 22
+  },
+  {
+   "x": 7.77,
+   "y": -44.82,
+   "c": 0
+  },
+  {
+   "x": 1.26,
+   "y": -33.54,
+   "c": 18
+  },
+  {
+   "x": 30.23,
+   "y": -22.75,
+   "c": 33
+  },
+  {
+   "x": 42.17,
+   "y": 6.59,
+   "c": 4
+  },
+  {
+   "x": -11.21,
+   "y": 17.48,
+   "c": 9
+  },
+  {
+   "x": -1.92,
+   "y": -29.86,
+   "c": 18
+  },
+  {
+   "x": -23.55,
+   "y": -34.31,
+   "c": 16
+  },
+  {
+   "x": -8.21,
+   "y": 42.96,
+   "c": 31
+  },
+  {
+   "x": 11.48,
+   "y": -31.37,
+   "c": 29
+  },
+  {
+   "x": 41.35,
+   "y": -8.3,
+   "c": 30
+  },
+  {
+   "x": 12.7,
+   "y": 33.97,
+   "c": 22
+  },
+  {
+   "x": -23.96,
+   "y": 19.35,
+   "c": 8
+  },
+  {
+   "x": 35.62,
+   "y": 0.03,
+   "c": 14
+  },
+  {
+   "x": 11.92,
+   "y": -29.35,
+   "c": 29
+  },
+  {
+   "x": -28.08,
+   "y": 18.43,
+   "c": 8
+  },
+  {
+   "x": -32.1,
+   "y": -27.94,
+   "c": 2
+  },
+  {
+   "x": -11.59,
+   "y": 59.93,
+   "c": 1
+  },
+  {
+   "x": -19.24,
+   "y": -35.44,
+   "c": 16
+  },
+  {
+   "x": -0.34,
+   "y": -49.01,
+   "c": 17
+  },
+  {
+   "x": 37.16,
+   "y": 2.1,
+   "c": 14
+  },
+  {
+   "x": -23.17,
+   "y": -25.65,
+   "c": 34
+  },
+  {
+   "x": 20.79,
+   "y": 25.85,
+   "c": 7
+  },
+  {
+   "x": -22.23,
+   "y": -28.62,
+   "c": 34
+  },
+  {
+   "x": -32.67,
+   "y": -18.32,
+   "c": 2
+  },
+  {
+   "x": 48.64,
+   "y": -5.91,
+   "c": 25
+  },
+  {
+   "x": -27.1,
+   "y": 35.76,
+   "c": 26
+  },
+  {
+   "x": -22.54,
+   "y": -41.2,
+   "c": 16
+  },
+  {
+   "x": -33.6,
+   "y": -29.44,
+   "c": 2
+  },
+  {
+   "x": 6.68,
+   "y": -22.47,
+   "c": 18
+  },
+  {
+   "x": -53.49,
+   "y": 15.17,
+   "c": 21
+  },
+  {
+   "x": 1.56,
+   "y": -27.34,
+   "c": 18
+  },
+  {
+   "x": 15.0,
+   "y": -47.74,
+   "c": 24
+  },
+  {
+   "x": -27.29,
+   "y": 28.34,
+   "c": 26
+  },
+  {
+   "x": 0.12,
+   "y": -53.56,
+   "c": 17
+  },
+  {
+   "x": -22.93,
+   "y": -4.38,
+   "c": 19
+  },
+  {
+   "x": 42.8,
+   "y": 24.7,
+   "c": 3
+  },
+  {
+   "x": -23.41,
+   "y": -28.61,
+   "c": 34
+  },
+  {
+   "x": 44.02,
+   "y": 23.55,
+   "c": 3
+  },
+  {
+   "x": -36.16,
+   "y": -17.71,
+   "c": 34
+  },
+  {
+   "x": -3.77,
+   "y": -26.58,
+   "c": 18
+  },
+  {
+   "x": -56.81,
+   "y": -2.88,
+   "c": 20
+  },
+  {
+   "x": -24.12,
+   "y": 21.4,
+   "c": 8
+  },
+  {
+   "x": 32.92,
+   "y": -23.98,
+   "c": 33
+  },
+  {
+   "x": -13.58,
+   "y": 44.94,
+   "c": 1
+  },
+  {
+   "x": 1.49,
+   "y": 11.65,
+   "c": 15
+  },
+  {
+   "x": -54.85,
+   "y": 3.13,
+   "c": 20
+  },
+  {
+   "x": -8.13,
+   "y": 17.25,
+   "c": 9
+  },
+  {
+   "x": -11.03,
+   "y": 44.55,
+   "c": 31
+  },
+  {
+   "x": -2.55,
+   "y": -30.13,
+   "c": 18
+  },
+  {
+   "x": -8.92,
+   "y": 55.4,
+   "c": 32
+  },
+  {
+   "x": 3.23,
+   "y": 5.42,
+   "c": 15
+  },
+  {
+   "x": -55.43,
+   "y": 0.62,
+   "c": 20
+  },
+  {
+   "x": -21.06,
+   "y": 17.72,
+   "c": 8
+  },
+  {
+   "x": -3.96,
+   "y": 53.59,
+   "c": 1
+  },
+  {
+   "x": 12.49,
+   "y": 31.51,
+   "c": 22
+  },
+  {
+   "x": -12.41,
+   "y": 42.99,
+   "c": 31
+  },
+  {
+   "x": -34.56,
+   "y": -19.38,
+   "c": 2
+  },
+  {
+   "x": -4.84,
+   "y": 16.69,
+   "c": 9
+  },
+  {
+   "x": 37.56,
+   "y": 3.43,
+   "c": 14
+  },
+  {
+   "x": 14.4,
+   "y": 38.8,
+   "c": 22
+  },
+  {
+   "x": 53.31,
+   "y": -4.94,
+   "c": 25
+  },
+  {
+   "x": 35.2,
+   "y": 2.72,
+   "c": 14
+  },
+  {
+   "x": -26.35,
+   "y": -6.52,
+   "c": 19
+  },
+  {
+   "x": 18.52,
+   "y": 32.11,
+   "c": 22
+  },
+  {
+   "x": -13.76,
+   "y": 1.68,
+   "c": 5
+  },
+  {
+   "x": 47.51,
+   "y": 8.81,
+   "c": 10
+  },
+  {
+   "x": -34.31,
+   "y": -28.97,
+   "c": 2
+  },
+  {
+   "x": -31.44,
+   "y": -31.34,
+   "c": 34
+  },
+  {
+   "x": 30.02,
+   "y": -28.31,
+   "c": 33
+  },
+  {
+   "x": 18.19,
+   "y": -7.44,
+   "c": 11
+  },
+  {
+   "x": 45.3,
+   "y": 3.06,
+   "c": 10
+  },
+  {
+   "x": -53.07,
+   "y": -6.28,
+   "c": 20
+  },
+  {
+   "x": -2.07,
+   "y": 53.93,
+   "c": 1
+  },
+  {
+   "x": 36.13,
+   "y": 1.76,
+   "c": 14
+  },
+  {
+   "x": 31.07,
+   "y": -23.47,
+   "c": 33
+  },
+  {
+   "x": 20.24,
+   "y": 33.64,
+   "c": 22
+  },
+  {
+   "x": 0.31,
+   "y": 25.67,
+   "c": 28
+  },
+  {
+   "x": -13.68,
+   "y": 16.21,
+   "c": 9
+  },
+  {
+   "x": 47.73,
+   "y": 8.27,
+   "c": 10
+  },
+  {
+   "x": 40.62,
+   "y": 4.72,
+   "c": 4
+  },
+  {
+   "x": -11.94,
+   "y": 2.67,
+   "c": 5
+  },
+  {
+   "x": -26.66,
+   "y": -6.38,
+   "c": 19
+  },
+  {
+   "x": -8.02,
+   "y": 57.09,
+   "c": 32
+  },
+  {
+   "x": 21.2,
+   "y": 25.15,
+   "c": 7
+  },
+  {
+   "x": 1.17,
+   "y": -53.75,
+   "c": 17
+  },
+  {
+   "x": 13.06,
+   "y": 28.33,
+   "c": 22
+  },
+  {
+   "x": 35.56,
+   "y": -0.6,
+   "c": 14
+  },
+  {
+   "x": -28.85,
+   "y": 17.8,
+   "c": 8
+  },
+  {
+   "x": -57.31,
+   "y": 2.82,
+   "c": 20
+  },
+  {
+   "x": -4.4,
+   "y": -11.11,
+   "c": 12
+  },
+  {
+   "x": 56.16,
+   "y": -3.44,
+   "c": 25
+  },
+  {
+   "x": -34.28,
+   "y": -18.14,
+   "c": 2
+  },
+  {
+   "x": -7.84,
+   "y": 14.7,
+   "c": 9
+  },
+  {
+   "x": 36.91,
+   "y": -6.75,
+   "c": 30
+  },
+  {
+   "x": -26.48,
+   "y": 35.94,
+   "c": 26
+  },
+  {
+   "x": 46.82,
+   "y": -0.6,
+   "c": 10
+  },
+  {
+   "x": -19.68,
+   "y": -38.04,
+   "c": 16
+  },
+  {
+   "x": 40.71,
+   "y": 4.07,
+   "c": 14
+  },
+  {
+   "x": 18.28,
+   "y": 28.47,
+   "c": 22
+  },
+  {
+   "x": -10.55,
+   "y": 44.21,
+   "c": 31
+  },
+  {
+   "x": 13.97,
+   "y": 37.69,
+   "c": 22
+  },
+  {
+   "x": -50.55,
+   "y": 8.39,
+   "c": 27
+  },
+  {
+   "x": -33.34,
+   "y": -17.97,
+   "c": 2
+  },
+  {
+   "x": 0.18,
+   "y": 25.1,
+   "c": 28
+  },
+  {
+   "x": 16.29,
+   "y": -7.74,
+   "c": 11
+  },
+  {
+   "x": 39.32,
+   "y": 9.02,
+   "c": 4
+  },
+  {
+   "x": -35.28,
+   "y": -29.46,
+   "c": 2
+  },
+  {
+   "x": 51.4,
+   "y": -2.73,
+   "c": 25
+  },
+  {
+   "x": 0.25,
+   "y": 24.34,
+   "c": 28
+  },
+  {
+   "x": 46.18,
+   "y": 2.99,
+   "c": 10
+  },
+  {
+   "x": -59.92,
+   "y": 7.91,
+   "c": 13
+  },
+  {
+   "x": -8.16,
+   "y": 54.31,
+   "c": 32
+  },
+  {
+   "x": -26.14,
+   "y": 14.09,
+   "c": 8
+  },
+  {
+   "x": 17.66,
+   "y": -50.54,
+   "c": 24
+  },
+  {
+   "x": 41.67,
+   "y": 30.8,
+   "c": 35
+  },
+  {
+   "x": -27.35,
+   "y": 35.63,
+   "c": 26
+  },
+  {
+   "x": -26.32,
+   "y": 19.59,
+   "c": 8
+  },
+  {
+   "x": -5.44,
+   "y": 43.49,
+   "c": 31
+  },
+  {
+   "x": 0.3,
+   "y": 25.72,
+   "c": 28
+  },
+  {
+   "x": -4.68,
+   "y": 51.79,
+   "c": 31
+  },
+  {
+   "x": -56.99,
+   "y": 1.85,
+   "c": 20
+  },
+  {
+   "x": 17.6,
+   "y": 26.17,
+   "c": 22
+  },
+  {
+   "x": 13.41,
+   "y": 27.78,
+   "c": 22
+  },
+  {
+   "x": 1.71,
+   "y": -53.41,
+   "c": 17
+  },
+  {
+   "x": -32.74,
+   "y": -18.19,
+   "c": 2
+  },
+  {
+   "x": 56.32,
+   "y": -2.1,
+   "c": 25
+  },
+  {
+   "x": 15.55,
+   "y": 30.45,
+   "c": 22
+  },
+  {
+   "x": 4.39,
+   "y": 10.16,
+   "c": 15
+  },
+  {
+   "x": 42.65,
+   "y": -8.43,
+   "c": 30
+  },
+  {
+   "x": 35.05,
+   "y": -0.7,
+   "c": 14
+  },
+  {
+   "x": 0.98,
+   "y": -51.13,
+   "c": 17
+  },
+  {
+   "x": 36.36,
+   "y": -3.58,
+   "c": 30
+  },
+  {
+   "x": -8.61,
+   "y": 37.88,
+   "c": 31
+  },
+  {
+   "x": 7.53,
+   "y": -49.71,
+   "c": 0
+  },
+  {
+   "x": 55.68,
+   "y": -3.24,
+   "c": 25
+  },
+  {
+   "x": 7.46,
+   "y": -31.35,
+   "c": 29
+  },
+  {
+   "x": 39.43,
+   "y": 0.66,
+   "c": 14
+  },
+  {
+   "x": -1.32,
+   "y": -49.2,
+   "c": 17
+  },
+  {
+   "x": -2.36,
+   "y": -48.44,
+   "c": 17
+  },
+  {
+   "x": -8.34,
+   "y": 57.67,
+   "c": 32
+  },
+  {
+   "x": 17.32,
+   "y": 33.9,
+   "c": 22
+  },
+  {
+   "x": 1.23,
+   "y": 11.03,
+   "c": 15
+  },
+  {
+   "x": -22.74,
+   "y": -41.81,
+   "c": 16
+  },
+  {
+   "x": 45.7,
+   "y": 28.03,
+   "c": 3
+  },
+  {
+   "x": 23.19,
+   "y": 27.04,
+   "c": 7
+  },
+  {
+   "x": -11.23,
+   "y": 55.43,
+   "c": 32
+  },
+  {
+   "x": -0.52,
+   "y": -26.69,
+   "c": 18
+  },
+  {
+   "x": -30.42,
+   "y": -3.17,
+   "c": 19
+  },
+  {
+   "x": -58.19,
+   "y": -1.35,
+   "c": 20
+  },
+  {
+   "x": 16.64,
+   "y": 37.7,
+   "c": 22
+  },
+  {
+   "x": -55.05,
+   "y": 14.71,
+   "c": 21
+  },
+  {
+   "x": -28.82,
+   "y": 28.17,
+   "c": 26
+  },
+  {
+   "x": -8.66,
+   "y": 15.91,
+   "c": 9
+  },
+  {
+   "x": -23.68,
+   "y": -22.16,
+   "c": 34
+  },
+  {
+   "x": 15.35,
+   "y": -49.21,
+   "c": 24
+  },
+  {
+   "x": 53.98,
+   "y": 2.77,
+   "c": 4
+  },
+  {
+   "x": -22.05,
+   "y": -19.6,
+   "c": 34
+  },
+  {
+   "x": -18.48,
+   "y": -25.07,
+   "c": 34
+  },
+  {
+   "x": -55.78,
+   "y": 1.92,
+   "c": 20
+  },
+  {
+   "x": -29.49,
+   "y": -25.29,
+   "c": 2
+  },
+  {
+   "x": -32.41,
+   "y": -17.28,
+   "c": 2
+  },
+  {
+   "x": -9.89,
+   "y": 55.74,
+   "c": 32
+  },
+  {
+   "x": -26.61,
+   "y": -18.59,
+   "c": 2
+  },
+  {
+   "x": 54.92,
+   "y": -0.96,
+   "c": 25
+  },
+  {
+   "x": 48.34,
+   "y": -5.52,
+   "c": 25
+  },
+  {
+   "x": 11.6,
+   "y": -31.29,
+   "c": 29
+  },
+  {
+   "x": -28.68,
+   "y": 26.01,
+   "c": 26
+  },
+  {
+   "x": -15.29,
+   "y": 3.88,
+   "c": 5
+  },
+  {
+   "x": 40.07,
+   "y": 28.93,
+   "c": 35
+  },
+  {
+   "x": 1.22,
+   "y": -33.36,
+   "c": 18
+  },
+  {
+   "x": 47.73,
+   "y": -1.75,
+   "c": 25
+  },
+  {
+   "x": 50.48,
+   "y": -3.78,
+   "c": 25
+  },
+  {
+   "x": -55.37,
+   "y": 14.07,
+   "c": 21
+  },
+  {
+   "x": 34.78,
+   "y": -0.44,
+   "c": 14
+  },
+  {
+   "x": -25.94,
+   "y": 39.68,
+   "c": 26
+  },
+  {
+   "x": -28.67,
+   "y": 35.34,
+   "c": 26
+  },
+  {
+   "x": 5.12,
+   "y": 8.09,
+   "c": 15
+  },
+  {
+   "x": 15.62,
+   "y": 30.54,
+   "c": 22
+  },
+  {
+   "x": -23.52,
+   "y": -34.16,
+   "c": 16
+  },
+  {
+   "x": -32.02,
+   "y": -31.43,
+   "c": 34
+  },
+  {
+   "x": -10.75,
+   "y": 15.39,
+   "c": 9
+  },
+  {
+   "x": 54.48,
+   "y": 7.02,
+   "c": 25
+  },
+  {
+   "x": -13.54,
+   "y": 2.95,
+   "c": 5
+  },
+  {
+   "x": 15.77,
+   "y": -50.45,
+   "c": 24
+  },
+  {
+   "x": -27.57,
+   "y": 18.34,
+   "c": 8
+  },
+  {
+   "x": 14.59,
+   "y": 27.86,
+   "c": 22
+  },
+  {
+   "x": 30.52,
+   "y": -24.1,
+   "c": 33
+  },
+  {
+   "x": -4.0,
+   "y": 53.4,
+   "c": 32
+  },
+  {
+   "x": -54.42,
+   "y": 14.66,
+   "c": 21
+  },
+  {
+   "x": -4.39,
+   "y": -10.93,
+   "c": 12
+  },
+  {
+   "x": 17.27,
+   "y": -1.01,
+   "c": 11
+  },
+  {
+   "x": 47.14,
+   "y": -5.45,
+   "c": 14
+  },
+  {
+   "x": -9.95,
+   "y": -0.47,
+   "c": 5
+  },
+  {
+   "x": 41.41,
+   "y": 12.3,
+   "c": 4
+  },
+  {
+   "x": -30.04,
+   "y": -5.6,
+   "c": 19
+  },
+  {
+   "x": 24.39,
+   "y": 24.63,
+   "c": 7
+  },
+  {
+   "x": 16.71,
+   "y": -50.09,
+   "c": 24
+  },
+  {
+   "x": 43.91,
+   "y": 24.1,
+   "c": 3
+  },
+  {
+   "x": 23.25,
+   "y": 24.17,
+   "c": 7
+  },
+  {
+   "x": -31.59,
+   "y": -28.28,
+   "c": 2
+  },
+  {
+   "x": -32.9,
+   "y": -4.76,
+   "c": 23
+  },
+  {
+   "x": -29.44,
+   "y": 19.59,
+   "c": 8
+  },
+  {
+   "x": -20.65,
+   "y": -30.31,
+   "c": 34
+  },
+  {
+   "x": 16.56,
+   "y": 34.04,
+   "c": 22
+  },
+  {
+   "x": 40.33,
+   "y": 13.13,
+   "c": 4
+  },
+  {
+   "x": -9.18,
+   "y": 3.86,
+   "c": 5
+  },
+  {
+   "x": -1.42,
+   "y": -31.21,
+   "c": 18
+  },
+  {
+   "x": -55.47,
+   "y": 7.81,
+   "c": 13
+  },
+  {
+   "x": -23.14,
+   "y": 16.01,
+   "c": 8
+  },
+  {
+   "x": -49.34,
+   "y": -0.04,
+   "c": 6
+  },
+  {
+   "x": 43.89,
+   "y": 22.79,
+   "c": 3
+  },
+  {
+   "x": 8.68,
+   "y": -34.8,
+   "c": 29
+  },
+  {
+   "x": -3.51,
+   "y": -25.56,
+   "c": 18
+  },
+  {
+   "x": 42.87,
+   "y": 1.58,
+   "c": 14
+  },
+  {
+   "x": 17.02,
+   "y": -8.68,
+   "c": 11
+  },
+  {
+   "x": -27.49,
+   "y": 29.24,
+   "c": 26
+  },
+  {
+   "x": 26.97,
+   "y": -27.16,
+   "c": 33
+  },
+  {
+   "x": -23.05,
+   "y": 38.12,
+   "c": 26
+  },
+  {
+   "x": -55.4,
+   "y": -0.59,
+   "c": 20
+  },
+  {
+   "x": -26.72,
+   "y": 38.12,
+   "c": 26
+  },
+  {
+   "x": 0.61,
+   "y": -46.19,
+   "c": 17
+  },
+  {
+   "x": 3.74,
+   "y": -49.45,
+   "c": 17
+  },
+  {
+   "x": -3.23,
+   "y": -7.93,
+   "c": 12
+  },
+  {
+   "x": 13.53,
+   "y": -50.02,
+   "c": 24
+  },
+  {
+   "x": 3.59,
+   "y": 23.68,
+   "c": 28
+  },
+  {
+   "x": 5.34,
+   "y": -47.16,
+   "c": 0
+  },
+  {
+   "x": 56.56,
+   "y": -0.81,
+   "c": 25
+  },
+  {
+   "x": 3.21,
+   "y": -54.74,
+   "c": 0
+  },
+  {
+   "x": -37.52,
+   "y": -30.04,
+   "c": 2
+  },
+  {
+   "x": 52.32,
+   "y": 1.98,
+   "c": 4
+  },
+  {
+   "x": 13.43,
+   "y": -50.34,
+   "c": 24
+  },
+  {
+   "x": -31.42,
+   "y": -31.58,
+   "c": 34
+  },
+  {
+   "x": 10.4,
+   "y": -47.44,
+   "c": 0
+  },
+  {
+   "x": -0.21,
+   "y": -23.81,
+   "c": 18
+  },
+  {
+   "x": -9.79,
+   "y": 2.7,
+   "c": 5
+  },
+  {
+   "x": 4.79,
+   "y": -53.08,
+   "c": 17
+  },
+  {
+   "x": 2.26,
+   "y": 13.56,
+   "c": 15
+  },
+  {
+   "x": -34.99,
+   "y": -31.39,
+   "c": 2
+  },
+  {
+   "x": 47.66,
+   "y": 1.45,
+   "c": 10
+  },
+  {
+   "x": 19.47,
+   "y": 36.45,
+   "c": 22
+  },
+  {
+   "x": -23.53,
+   "y": 15.08,
+   "c": 8
+  },
+  {
+   "x": 17.77,
+   "y": -48.5,
+   "c": 24
+  },
+  {
+   "x": 14.6,
+   "y": -51.81,
+   "c": 24
+  },
+  {
+   "x": -29.29,
+   "y": -26.73,
+   "c": 2
+  },
+  {
+   "x": 14.48,
+   "y": -3.2,
+   "c": 11
+  },
+  {
+   "x": -21.28,
+   "y": -39.18,
+   "c": 16
+  },
+  {
+   "x": -22.87,
+   "y": -4.44,
+   "c": 19
+  },
+  {
+   "x": 32.44,
+   "y": -22.61,
+   "c": 33
+  },
+  {
+   "x": -50.73,
+   "y": -0.13,
+   "c": 6
+  },
+  {
+   "x": -11.24,
+   "y": 42.51,
+   "c": 31
+  },
+  {
+   "x": -34.39,
+   "y": -4.82,
+   "c": 23
+  },
+  {
+   "x": -9.45,
+   "y": 61.05,
+   "c": 1
+  },
+  {
+   "x": -56.78,
+   "y": 1.06,
+   "c": 20
+  },
+  {
+   "x": -24.35,
+   "y": -22.25,
+   "c": 2
+  },
+  {
+   "x": 6.24,
+   "y": -22.47,
+   "c": 18
+  },
+  {
+   "x": 53.18,
+   "y": 1.52,
+   "c": 4
+  },
+  {
+   "x": -13.08,
+   "y": 46.15,
+   "c": 26
+  },
+  {
+   "x": -2.61,
+   "y": -52.18,
+   "c": 17
+  },
+  {
+   "x": 1.64,
+   "y": -23.11,
+   "c": 18
+  },
+  {
+   "x": -23.27,
+   "y": -3.3,
+   "c": 19
+  },
+  {
+   "x": -1.9,
+   "y": 54.24,
+   "c": 1
+  },
+  {
+   "x": -33.89,
+   "y": -27.68,
+   "c": 2
+  },
+  {
+   "x": 7.61,
+   "y": 9.06,
+   "c": 15
+  },
+  {
+   "x": 3.55,
+   "y": 5.38,
+   "c": 15
+  },
+  {
+   "x": -34.54,
+   "y": -19.87,
+   "c": 2
+  },
+  {
+   "x": 20.76,
+   "y": 33.6,
+   "c": 22
+  },
+  {
+   "x": -4.85,
+   "y": 16.68,
+   "c": 9
+  },
+  {
+   "x": -21.13,
+   "y": -29.33,
+   "c": 34
+  },
+  {
+   "x": -9.45,
+   "y": -0.05,
+   "c": 5
+  },
+  {
+   "x": 40.25,
+   "y": 12.82,
+   "c": 4
+  },
+  {
+   "x": 6.29,
+   "y": 7.94,
+   "c": 15
+  },
+  {
+   "x": 18.2,
+   "y": -48.81,
+   "c": 24
+  },
+  {
+   "x": -24.62,
+   "y": 34.51,
+   "c": 26
+  },
+  {
+   "x": -28.97,
+   "y": 25.29,
+   "c": 8
+  },
+  {
+   "x": 29.34,
+   "y": -25.83,
+   "c": 33
+  },
+  {
+   "x": -6.58,
+   "y": 49.23,
+   "c": 1
+  },
+  {
+   "x": -28.33,
+   "y": -4.15,
+   "c": 19
+  },
+  {
+   "x": 26.14,
+   "y": -24.62,
+   "c": 33
+  },
+  {
+   "x": 4.28,
+   "y": 11.09,
+   "c": 15
+  },
+  {
+   "x": 16.43,
+   "y": 33.47,
+   "c": 22
+  },
+  {
+   "x": 45.04,
+   "y": 22.62,
+   "c": 3
+  },
+  {
+   "x": 36.03,
+   "y": -0.49,
+   "c": 14
+  },
+  {
+   "x": -0.45,
+   "y": -29.29,
+   "c": 18
+  },
+  {
+   "x": -9.54,
+   "y": 44.16,
+   "c": 31
+  },
+  {
+   "x": -13.62,
+   "y": 16.19,
+   "c": 9
+  },
+  {
+   "x": 38.3,
+   "y": -8.59,
+   "c": 30
+  },
+  {
+   "x": -51.35,
+   "y": -0.33,
+   "c": 6
+  },
+  {
+   "x": -10.54,
+   "y": 44.7,
+   "c": 31
+  },
+  {
+   "x": -35.26,
+   "y": -29.22,
+   "c": 2
+  },
+  {
+   "x": 5.76,
+   "y": -44.42,
+   "c": 0
+  },
+  {
+   "x": -7.77,
+   "y": 37.1,
+   "c": 31
+  },
+  {
+   "x": 6.78,
+   "y": 10.22,
+   "c": 15
+  },
+  {
+   "x": 45.01,
+   "y": 2.84,
+   "c": 10
+  },
+  {
+   "x": 32.54,
+   "y": -24.95,
+   "c": 33
+  },
+  {
+   "x": -21.44,
+   "y": -17.16,
+   "c": 34
+  },
+  {
+   "x": -9.61,
+   "y": 52.97,
+   "c": 32
+  },
+  {
+   "x": -23.65,
+   "y": -18.44,
+   "c": 34
+  },
+  {
+   "x": 48.7,
+   "y": -4.08,
+   "c": 25
+  },
+  {
+   "x": -27.96,
+   "y": 18.72,
+   "c": 8
+  },
+  {
+   "x": 13.63,
+   "y": -30.17,
+   "c": 29
+  },
+  {
+   "x": -10.78,
+   "y": 13.73,
+   "c": 9
+  },
+  {
+   "x": -33.89,
+   "y": -27.68,
+   "c": 2
+  },
+  {
+   "x": 47.45,
+   "y": 21.47,
+   "c": 3
+  },
+  {
+   "x": 47.33,
+   "y": 1.59,
+   "c": 10
+  },
+  {
+   "x": 16.34,
+   "y": 25.57,
+   "c": 22
+  },
+  {
+   "x": -34.87,
+   "y": -28.86,
+   "c": 2
+  },
+  {
+   "x": -2.03,
+   "y": 53.96,
+   "c": 1
+  },
+  {
+   "x": -22.71,
+   "y": -39.31,
+   "c": 16
+  },
+  {
+   "x": -23.86,
+   "y": -34.93,
+   "c": 16
+  },
+  {
+   "x": -0.32,
+   "y": -13.91,
+   "c": 12
+  },
+  {
+   "x": -58.36,
+   "y": 1.01,
+   "c": 20
+  },
+  {
+   "x": 18.28,
+   "y": 28.02,
+   "c": 22
+  },
+  {
+   "x": -23.99,
+   "y": 16.34,
+   "c": 8
+  },
+  {
+   "x": -32.31,
+   "y": -7.03,
+   "c": 23
+  },
+  {
+   "x": -20.64,
+   "y": -39.74,
+   "c": 16
+  },
+  {
+   "x": -25.72,
+   "y": 17.2,
+   "c": 8
+  },
+  {
+   "x": 32.19,
+   "y": -26.25,
+   "c": 33
+  },
+  {
+   "x": -1.6,
+   "y": -8.32,
+   "c": 12
+  },
+  {
+   "x": -10.77,
+   "y": 1.61,
+   "c": 5
+  },
+  {
+   "x": 32.73,
+   "y": -21.88,
+   "c": 33
+  },
+  {
+   "x": 16.53,
+   "y": -7.79,
+   "c": 11
+  },
+  {
+   "x": -23.8,
+   "y": -4.33,
+   "c": 19
+  },
+  {
+   "x": 30.77,
+   "y": -28.65,
+   "c": 33
+  },
+  {
+   "x": -14.9,
+   "y": 3.31,
+   "c": 5
+  },
+  {
+   "x": -23.98,
+   "y": 16.29,
+   "c": 8
+  },
+  {
+   "x": 7.13,
+   "y": -31.1,
+   "c": 29
+  },
+  {
+   "x": 7.04,
+   "y": -43.6,
+   "c": 0
+  },
+  {
+   "x": -27.2,
+   "y": 15.73,
+   "c": 8
+  },
+  {
+   "x": -2.21,
+   "y": -52.87,
+   "c": 17
+  },
+  {
+   "x": 29.52,
+   "y": -29.68,
+   "c": 33
+  },
+  {
+   "x": 52.35,
+   "y": -5.92,
+   "c": 25
+  },
+  {
+   "x": -28.28,
+   "y": 16.79,
+   "c": 8
+  },
+  {
+   "x": -7.7,
+   "y": 36.64,
+   "c": 31
+  },
+  {
+   "x": 47.74,
+   "y": -1.76,
+   "c": 25
+  },
+  {
+   "x": 45.89,
+   "y": 3.76,
+   "c": 10
+  },
+  {
+   "x": -0.45,
+   "y": -12.37,
+   "c": 12
+  },
+  {
+   "x": 37.5,
+   "y": -8.83,
+   "c": 30
+  },
+  {
+   "x": -27.35,
+   "y": 15.46,
+   "c": 8
+  },
+  {
+   "x": -27.62,
+   "y": 15.21,
+   "c": 8
+  },
+  {
+   "x": -12.59,
+   "y": 55.05,
+   "c": 32
+  },
+  {
+   "x": -20.3,
+   "y": -40.07,
+   "c": 16
+  },
+  {
+   "x": -7.46,
+   "y": 15.53,
+   "c": 9
+  },
+  {
+   "x": -36.39,
+   "y": -30.96,
+   "c": 2
+  },
+  {
+   "x": 3.78,
+   "y": 23.99,
+   "c": 28
+  },
+  {
+   "x": 10.53,
+   "y": 33.67,
+   "c": 22
+  },
+  {
+   "x": -20.85,
+   "y": 17.73,
+   "c": 8
+  },
+  {
+   "x": -34.95,
+   "y": -20.21,
+   "c": 2
+  },
+  {
+   "x": -12.25,
+   "y": 55.6,
+   "c": 32
+  },
+  {
+   "x": 41.24,
+   "y": 3.81,
+   "c": 14
+  },
+  {
+   "x": -8.03,
+   "y": 1.73,
+   "c": 5
+  },
+  {
+   "x": -25.11,
+   "y": 21.7,
+   "c": 8
+  },
+  {
+   "x": -33.28,
+   "y": -6.53,
+   "c": 23
+  },
+  {
+   "x": 14.43,
+   "y": 28.87,
+   "c": 22
+  },
+  {
+   "x": 2.68,
+   "y": 10.1,
+   "c": 15
+  },
+  {
+   "x": -8.82,
+   "y": 18.17,
+   "c": 9
+  },
+  {
+   "x": -48.7,
+   "y": 7.64,
+   "c": 27
+  },
+  {
+   "x": -26.26,
+   "y": 26.67,
+   "c": 26
+  },
+  {
+   "x": -9.14,
+   "y": 3.45,
+   "c": 5
+  },
+  {
+   "x": -54.12,
+   "y": 16.05,
+   "c": 21
+  },
+  {
+   "x": -11.17,
+   "y": 58.58,
+   "c": 1
+  },
+  {
+   "x": -11.42,
+   "y": 41.64,
+   "c": 31
+  },
+  {
+   "x": -2.41,
+   "y": -11.67,
+   "c": 12
+  },
+  {
+   "x": -51.69,
+   "y": 0.1,
+   "c": 6
+  },
+  {
+   "x": 24.62,
+   "y": -24.84,
+   "c": 33
+  },
+  {
+   "x": -26.03,
+   "y": -17.71,
+   "c": 2
+  },
+  {
+   "x": -23.97,
+   "y": 17.74,
+   "c": 8
+  },
+  {
+   "x": 18.36,
+   "y": 31.24,
+   "c": 22
+  },
+  {
+   "x": -4.15,
+   "y": -14.0,
+   "c": 12
+  },
+  {
+   "x": 44.59,
+   "y": 23.63,
+   "c": 3
+  },
+  {
+   "x": -10.17,
+   "y": 17.02,
+   "c": 9
+  },
+  {
+   "x": 55.53,
+   "y": -6.88,
+   "c": 25
+  },
+  {
+   "x": -24.24,
+   "y": -30.28,
+   "c": 2
+  },
+  {
+   "x": -10.77,
+   "y": 1.61,
+   "c": 5
+  },
+  {
+   "x": -55.42,
+   "y": 13.24,
+   "c": 21
+  },
+  {
+   "x": 36.67,
+   "y": -2.21,
+   "c": 30
+  },
+  {
+   "x": -13.18,
+   "y": -0.59,
+   "c": 5
+  },
+  {
+   "x": 15.13,
+   "y": -7.6,
+   "c": 11
+  },
+  {
+   "x": -13.13,
+   "y": -0.41,
+   "c": 5
+  },
+  {
+   "x": 21.36,
+   "y": 23.31,
+   "c": 7
+  },
+  {
+   "x": -30.03,
+   "y": -4.35,
+   "c": 19
+  },
+  {
+   "x": -8.74,
+   "y": 16.92,
+   "c": 9
+  },
+  {
+   "x": -21.4,
+   "y": -36.22,
+   "c": 16
+  },
+  {
+   "x": 54.05,
+   "y": -0.97,
+   "c": 25
+  },
+  {
+   "x": -26.54,
+   "y": -18.56,
+   "c": 2
+  },
+  {
+   "x": -20.71,
+   "y": -42.53,
+   "c": 16
+  },
+  {
+   "x": -21.38,
+   "y": -18.71,
+   "c": 34
+  },
+  {
+   "x": -34.09,
+   "y": -29.86,
+   "c": 2
+  },
+  {
+   "x": 1.52,
+   "y": -47.59,
+   "c": 17
+  },
+  {
+   "x": -49.59,
+   "y": -1.48,
+   "c": 6
+  },
+  {
+   "x": -12.39,
+   "y": 44.36,
+   "c": 31
+  },
+  {
+   "x": -55.5,
+   "y": 15.14,
+   "c": 21
+  },
+  {
+   "x": 44.68,
+   "y": -1.81,
+   "c": 14
+  },
+  {
+   "x": -5.51,
+   "y": 43.79,
+   "c": 31
+  },
+  {
+   "x": 48.55,
+   "y": 25.15,
+   "c": 3
+  },
+  {
+   "x": 47.26,
+   "y": 22.5,
+   "c": 3
+  },
+  {
+   "x": 0.84,
+   "y": 24.27,
+   "c": 28
+  },
+  {
+   "x": 13.78,
+   "y": 27.18,
+   "c": 22
+  },
+  {
+   "x": 18.55,
+   "y": 35.3,
+   "c": 22
+  },
+  {
+   "x": 46.1,
+   "y": 25.82,
+   "c": 3
+  },
+  {
+   "x": -11.86,
+   "y": 1.1,
+   "c": 5
+  },
+  {
+   "x": 29.62,
+   "y": -21.37,
+   "c": 33
+  },
+  {
+   "x": -27.52,
+   "y": 28.49,
+   "c": 26
+  },
+  {
+   "x": 0.97,
+   "y": -22.85,
+   "c": 18
+  },
+  {
+   "x": 46.12,
+   "y": 21.92,
+   "c": 3
+  },
+  {
+   "x": -22.98,
+   "y": 19.32,
+   "c": 8
+  },
+  {
+   "x": 42.15,
+   "y": 30.04,
+   "c": 35
+  },
+  {
+   "x": -32.99,
+   "y": -29.2,
+   "c": 2
+  },
+  {
+   "x": -5.44,
+   "y": -9.47,
+   "c": 12
+  },
+  {
+   "x": 1.26,
+   "y": -33.56,
+   "c": 18
+  },
+  {
+   "x": -9.32,
+   "y": 44.51,
+   "c": 31
+  },
+  {
+   "x": -28.38,
+   "y": 19.02,
+   "c": 8
+  },
+  {
+   "x": 18.51,
+   "y": -2.58,
+   "c": 11
+  },
+  {
+   "x": -13.6,
+   "y": 0.13,
+   "c": 5
+  },
+  {
+   "x": 0.84,
+   "y": 24.27,
+   "c": 28
+  },
+  {
+   "x": 38.41,
+   "y": -4.28,
+   "c": 30
+  },
+  {
+   "x": -60.46,
+   "y": 8.46,
+   "c": 13
+  },
+  {
+   "x": 16.56,
+   "y": 37.71,
+   "c": 22
+  },
+  {
+   "x": -21.52,
+   "y": -41.5,
+   "c": 16
+  },
+  {
+   "x": -29.58,
+   "y": -23.34,
+   "c": 2
+  },
+  {
+   "x": -4.07,
+   "y": 53.47,
+   "c": 32
+  },
+  {
+   "x": -4.4,
+   "y": -11.11,
+   "c": 12
+  },
+  {
+   "x": 43.13,
+   "y": 1.53,
+   "c": 14
+  },
+  {
+   "x": 10.12,
+   "y": -24.79,
+   "c": 29
+  },
+  {
+   "x": -5.9,
+   "y": 43.66,
+   "c": 31
+  },
+  {
+   "x": 11.7,
+   "y": -31.55,
+   "c": 29
+  },
+  {
+   "x": 48.87,
+   "y": 0.76,
+   "c": 10
+  },
+  {
+   "x": -23.94,
+   "y": -3.65,
+   "c": 19
+  },
+  {
+   "x": -10.32,
+   "y": 14.79,
+   "c": 9
+  },
+  {
+   "x": 2.38,
+   "y": 5.64,
+   "c": 15
+  },
+  {
+   "x": -58.31,
+   "y": -1.36,
+   "c": 20
+  },
+  {
+   "x": -6.12,
+   "y": -10.63,
+   "c": 12
+  },
+  {
+   "x": 47.79,
+   "y": 21.47,
+   "c": 3
+  },
+  {
+   "x": -22.21,
+   "y": 36.25,
+   "c": 26
+  },
+  {
+   "x": 51.4,
+   "y": -2.73,
+   "c": 25
+  },
+  {
+   "x": 30.52,
+   "y": -24.1,
+   "c": 33
+  },
+  {
+   "x": -23.16,
+   "y": 19.8,
+   "c": 8
+  },
+  {
+   "x": 45.72,
+   "y": 0.93,
+   "c": 10
+  },
+  {
+   "x": 3.19,
+   "y": 12.77,
+   "c": 15
+  },
+  {
+   "x": 14.74,
+   "y": -48.06,
+   "c": 24
+  },
+  {
+   "x": 53.79,
+   "y": 0.81,
+   "c": 4
+  },
+  {
+   "x": 0.25,
+   "y": 24.34,
+   "c": 28
+  },
+  {
+   "x": 29.16,
+   "y": -25.27,
+   "c": 33
+  },
+  {
+   "x": 0.32,
+   "y": 25.61,
+   "c": 28
+  },
+  {
+   "x": 37.65,
+   "y": 11.4,
+   "c": 4
+  },
+  {
+   "x": -20.01,
+   "y": -23.31,
+   "c": 34
+  },
+  {
+   "x": 44.55,
+   "y": 7.38,
+   "c": 4
+  },
+  {
+   "x": -10.74,
+   "y": 1.48,
+   "c": 5
+  },
+  {
+   "x": -12.21,
+   "y": 59.95,
+   "c": 1
+  },
+  {
+   "x": -12.37,
+   "y": 57.77,
+   "c": 1
+  },
+  {
+   "x": 40.72,
+   "y": 29.5,
+   "c": 35
+  },
+  {
+   "x": -23.71,
+   "y": -29.92,
+   "c": 2
+  },
+  {
+   "x": -55.52,
+   "y": -3.81,
+   "c": 20
+  },
+  {
+   "x": -1.33,
+   "y": -26.09,
+   "c": 18
+  },
+  {
+   "x": 40.14,
+   "y": 11.18,
+   "c": 4
+  },
+  {
+   "x": -27.52,
+   "y": 28.49,
+   "c": 26
+  },
+  {
+   "x": 41.78,
+   "y": 28.94,
+   "c": 35
+  },
+  {
+   "x": -58.66,
+   "y": 9.78,
+   "c": 13
+  },
+  {
+   "x": -11.17,
+   "y": 0.39,
+   "c": 5
+  },
+  {
+   "x": -22.52,
+   "y": -41.18,
+   "c": 16
+  },
+  {
+   "x": -58.54,
+   "y": 0.72,
+   "c": 20
+  },
+  {
+   "x": -25.4,
+   "y": 16.08,
+   "c": 8
+  },
+  {
+   "x": -28.04,
+   "y": -4.88,
+   "c": 19
+  },
+  {
+   "x": 18.9,
+   "y": 35.31,
+   "c": 22
+  },
+  {
+   "x": -57.08,
+   "y": 9.19,
+   "c": 6
+  },
+  {
+   "x": 40.3,
+   "y": -5.0,
+   "c": 30
+  },
+  {
+   "x": 53.16,
+   "y": 0.75,
+   "c": 4
+  },
+  {
+   "x": -8.66,
+   "y": 15.82,
+   "c": 9
+  },
+  {
+   "x": -32.77,
+   "y": -5.16,
+   "c": 23
+  },
+  {
+   "x": -21.85,
+   "y": -40.72,
+   "c": 16
+  },
+  {
+   "x": 41.12,
+   "y": 10.32,
+   "c": 4
+  },
+  {
+   "x": -21.41,
+   "y": -35.4,
+   "c": 16
+  },
+  {
+   "x": -21.77,
+   "y": -29.89,
+   "c": 34
+  },
+  {
+   "x": 29.09,
+   "y": -21.5,
+   "c": 33
+  },
+  {
+   "x": -9.97,
+   "y": 42.53,
+   "c": 31
+  },
+  {
+   "x": -55.88,
+   "y": 14.61,
+   "c": 21
+  },
+  {
+   "x": 22.89,
+   "y": 31.43,
+   "c": 22
+  },
+  {
+   "x": 53.04,
+   "y": 8.25,
+   "c": 10
+  },
+  {
+   "x": -27.52,
+   "y": 28.49,
+   "c": 26
+  },
+  {
+   "x": 12.22,
+   "y": 33.93,
+   "c": 22
+  },
+  {
+   "x": -20.59,
+   "y": -30.43,
+   "c": 34
+  },
+  {
+   "x": 18.6,
+   "y": 32.02,
+   "c": 22
+  },
+  {
+   "x": -8.82,
+   "y": 38.05,
+   "c": 31
+  },
+  {
+   "x": 54.05,
+   "y": -0.97,
+   "c": 25
+  },
+  {
+   "x": -27.51,
+   "y": -27.88,
+   "c": 2
+  },
+  {
+   "x": -11.23,
+   "y": 16.79,
+   "c": 9
+  },
+  {
+   "x": 29.77,
+   "y": -22.67,
+   "c": 33
+  },
+  {
+   "x": -26.18,
+   "y": 27.85,
+   "c": 26
+  },
+  {
+   "x": -54.84,
+   "y": 3.06,
+   "c": 20
+  },
+  {
+   "x": -9.75,
+   "y": 60.8,
+   "c": 1
+  },
+  {
+   "x": 14.85,
+   "y": 25.94,
+   "c": 22
+  },
+  {
+   "x": 47.09,
+   "y": 20.98,
+   "c": 3
+  },
+  {
+   "x": 45.72,
+   "y": 3.32,
+   "c": 10
+  },
+  {
+   "x": 10.89,
+   "y": -32.73,
+   "c": 29
+  },
+  {
+   "x": -21.47,
+   "y": -18.38,
+   "c": 34
+  },
+  {
+   "x": -25.95,
+   "y": -6.74,
+   "c": 19
+  },
+  {
+   "x": -32.35,
+   "y": -17.23,
+   "c": 2
+  },
+  {
+   "x": -55.15,
+   "y": 0.5,
+   "c": 20
+  },
+  {
+   "x": -22.21,
+   "y": -24.51,
+   "c": 34
+  },
+  {
+   "x": 0.66,
+   "y": -50.4,
+   "c": 17
+  },
+  {
+   "x": -20.58,
+   "y": -38.2,
+   "c": 16
+  },
+  {
+   "x": -28.26,
+   "y": -17.61,
+   "c": 2
+  },
+  {
+   "x": -11.19,
+   "y": 2.18,
+   "c": 5
+  },
+  {
+   "x": 13.23,
+   "y": -29.77,
+   "c": 29
+  },
+  {
+   "x": 15.5,
+   "y": 32.45,
+   "c": 22
+  },
+  {
+   "x": -0.68,
+   "y": -28.72,
+   "c": 18
+  },
+  {
+   "x": 22.09,
+   "y": 25.71,
+   "c": 7
+  },
+  {
+   "x": 36.0,
+   "y": -0.48,
+   "c": 14
+  },
+  {
+   "x": 46.12,
+   "y": 28.08,
+   "c": 3
+  },
+  {
+   "x": 51.09,
+   "y": 9.12,
+   "c": 10
+  },
+  {
+   "x": 7.54,
+   "y": -48.93,
+   "c": 0
+  },
+  {
+   "x": -11.05,
+   "y": 5.75,
+   "c": 5
+  },
+  {
+   "x": 42.18,
+   "y": 29.87,
+   "c": 35
+  },
+  {
+   "x": 0.44,
+   "y": -53.1,
+   "c": 17
+  },
+  {
+   "x": -26.29,
+   "y": -18.56,
+   "c": 2
+  },
+  {
+   "x": -56.78,
+   "y": 0.98,
+   "c": 20
+  },
+  {
+   "x": -53.22,
+   "y": 13.06,
+   "c": 21
+  },
+  {
+   "x": 14.18,
+   "y": -49.76,
+   "c": 24
+  },
+  {
+   "x": -21.08,
+   "y": -26.17,
+   "c": 34
+  },
+  {
+   "x": -57.91,
+   "y": 1.51,
+   "c": 20
+  },
+  {
+   "x": 3.93,
+   "y": 5.1,
+   "c": 15
+  },
+  {
+   "x": 14.28,
+   "y": -50.12,
+   "c": 24
+  },
+  {
+   "x": 40.88,
+   "y": 27.78,
+   "c": 35
+  },
+  {
+   "x": -18.34,
+   "y": -25.09,
+   "c": 34
+  },
+  {
+   "x": 5.65,
+   "y": -22.45,
+   "c": 18
+  },
+  {
+   "x": 47.47,
+   "y": -3.4,
+   "c": 25
+  },
+  {
+   "x": -11.7,
+   "y": 16.0,
+   "c": 9
+  },
+  {
+   "x": -7.17,
+   "y": 52.44,
+   "c": 32
+  },
+  {
+   "x": -36.4,
+   "y": -28.37,
+   "c": 2
+  },
+  {
+   "x": -36.63,
+   "y": -27.19,
+   "c": 2
+  },
+  {
+   "x": -22.8,
+   "y": 15.97,
+   "c": 8
+  },
+  {
+   "x": -8.79,
+   "y": 1.12,
+   "c": 5
+  },
+  {
+   "x": 48.04,
+   "y": 23.33,
+   "c": 3
+  },
+  {
+   "x": -0.09,
+   "y": -54.38,
+   "c": 17
+  },
+  {
+   "x": 10.36,
+   "y": -24.26,
+   "c": 29
+  },
+  {
+   "x": 51.27,
+   "y": -8.52,
+   "c": 25
+  },
+  {
+   "x": 3.08,
+   "y": 23.41,
+   "c": 28
+  },
+  {
+   "x": -12.49,
+   "y": 4.81,
+   "c": 5
+  },
+  {
+   "x": -21.38,
+   "y": -14.27,
+   "c": 34
+  },
+  {
+   "x": -25.79,
+   "y": 37.41,
+   "c": 26
+  },
+  {
+   "x": 5.12,
+   "y": -43.46,
+   "c": 0
+  },
+  {
+   "x": -30.87,
+   "y": -3.93,
+   "c": 19
+  },
+  {
+   "x": -27.54,
+   "y": 36.62,
+   "c": 26
+  },
+  {
+   "x": -8.93,
+   "y": 45.04,
+   "c": 31
+  },
+  {
+   "x": 47.18,
+   "y": 22.59,
+   "c": 3
+  },
+  {
+   "x": 38.78,
+   "y": -9.32,
+   "c": 30
+  },
+  {
+   "x": 52.63,
+   "y": 2.32,
+   "c": 4
+  },
+  {
+   "x": -4.93,
+   "y": -11.91,
+   "c": 12
+  },
+  {
+   "x": 13.08,
+   "y": -7.22,
+   "c": 11
+  },
+  {
+   "x": 2.26,
+   "y": 8.05,
+   "c": 15
+  },
+  {
+   "x": 8.18,
+   "y": -23.59,
+   "c": 29
+  },
+  {
+   "x": -24.06,
+   "y": -3.54,
+   "c": 19
+  },
+  {
+   "x": 2.37,
+   "y": -46.05,
+   "c": 17
+  },
+  {
+   "x": 17.35,
+   "y": -3.66,
+   "c": 11
+  },
+  {
+   "x": 43.28,
+   "y": 23.27,
+   "c": 3
+  },
+  {
+   "x": -23.55,
+   "y": 17.49,
+   "c": 8
+  },
+  {
+   "x": 37.29,
+   "y": 2.14,
+   "c": 14
+  },
+  {
+   "x": -9.46,
+   "y": 18.32,
+   "c": 9
+  },
+  {
+   "x": -10.04,
+   "y": 13.12,
+   "c": 9
+  },
+  {
+   "x": 0.95,
+   "y": 23.47,
+   "c": 28
+  },
+  {
+   "x": 7.1,
+   "y": 6.9,
+   "c": 15
+  },
+  {
+   "x": -56.13,
+   "y": 1.4,
+   "c": 20
+  },
+  {
+   "x": 38.39,
+   "y": -4.22,
+   "c": 30
+  },
+  {
+   "x": 42.76,
+   "y": -0.64,
+   "c": 14
+  },
+  {
+   "x": -25.38,
+   "y": 35.43,
+   "c": 26
+  },
+  {
+   "x": 19.93,
+   "y": 31.15,
+   "c": 22
+  },
+  {
+   "x": 53.89,
+   "y": 2.65,
+   "c": 4
+  },
+  {
+   "x": 0.6,
+   "y": -26.31,
+   "c": 18
+  },
+  {
+   "x": -11.49,
+   "y": 1.94,
+   "c": 5
+  },
+  {
+   "x": 41.52,
+   "y": 29.74,
+   "c": 35
+  },
+  {
+   "x": 47.66,
+   "y": 3.91,
+   "c": 10
+  },
+  {
+   "x": -0.94,
+   "y": -48.63,
+   "c": 17
+  },
+  {
+   "x": -22.55,
+   "y": -17.91,
+   "c": 34
+  },
+  {
+   "x": 16.76,
+   "y": -7.16,
+   "c": 11
+  },
+  {
+   "x": 3.11,
+   "y": -54.26,
+   "c": 0
+  },
+  {
+   "x": 43.47,
+   "y": 0.08,
+   "c": 14
+  },
+  {
+   "x": 27.25,
+   "y": -28.88,
+   "c": 33
+  },
+  {
+   "x": 6.67,
+   "y": 7.87,
+   "c": 15
+  },
+  {
+   "x": 27.34,
+   "y": -25.9,
+   "c": 33
+  },
+  {
+   "x": 52.45,
+   "y": -3.38,
+   "c": 25
+  },
+  {
+   "x": 48.38,
+   "y": 6.49,
+   "c": 10
+  },
+  {
+   "x": -8.15,
+   "y": 55.0,
+   "c": 32
+  },
+  {
+   "x": 51.44,
+   "y": 11.06,
+   "c": 10
+  },
+  {
+   "x": -8.17,
+   "y": 44.07,
+   "c": 31
+  },
+  {
+   "x": 1.09,
+   "y": -33.31,
+   "c": 18
+  },
+  {
+   "x": -0.82,
+   "y": -47.09,
+   "c": 17
+  },
+  {
+   "x": 40.64,
+   "y": 27.47,
+   "c": 35
+  },
+  {
+   "x": 40.79,
+   "y": 29.41,
+   "c": 35
+  },
+  {
+   "x": 53.24,
+   "y": 0.79,
+   "c": 4
+  },
+  {
+   "x": -27.89,
+   "y": 17.6,
+   "c": 8
+  },
+  {
+   "x": -8.84,
+   "y": 14.52,
+   "c": 9
+  },
+  {
+   "x": -8.91,
+   "y": 38.7,
+   "c": 31
+  },
+  {
+   "x": -58.06,
+   "y": 8.84,
+   "c": 13
+  },
+  {
+   "x": -26.17,
+   "y": -29.0,
+   "c": 2
+  },
+  {
+   "x": -15.26,
+   "y": -26.5,
+   "c": 18
+  },
+  {
+   "x": 32.37,
+   "y": -25.45,
+   "c": 33
+  },
+  {
+   "x": -2.04,
+   "y": 53.94,
+   "c": 1
+  },
+  {
+   "x": -11.27,
+   "y": 54.81,
+   "c": 32
+  },
+  {
+   "x": -11.59,
+   "y": 59.85,
+   "c": 1
+  },
+  {
+   "x": -3.64,
+   "y": -13.04,
+   "c": 12
+  },
+  {
+   "x": 40.61,
+   "y": -5.03,
+   "c": 30
+  },
+  {
+   "x": 44.3,
+   "y": -2.71,
+   "c": 14
+  },
+  {
+   "x": -30.25,
+   "y": -1.91,
+   "c": 19
+  },
+  {
+   "x": 14.4,
+   "y": -5.9,
+   "c": 11
+  },
+  {
+   "x": 39.8,
+   "y": -7.12,
+   "c": 30
+  },
+  {
+   "x": 17.4,
+   "y": -1.36,
+   "c": 11
+  },
+  {
+   "x": -2.43,
+   "y": -27.12,
+   "c": 18
+  },
+  {
+   "x": -24.81,
+   "y": 16.62,
+   "c": 8
+  },
+  {
+   "x": 4.38,
+   "y": 12.61,
+   "c": 15
+  },
+  {
+   "x": -0.18,
+   "y": -49.04,
+   "c": 17
+  },
+  {
+   "x": 6.06,
+   "y": 9.66,
+   "c": 15
+  },
+  {
+   "x": -49.87,
+   "y": 9.39,
+   "c": 27
+  },
+  {
+   "x": -29.65,
+   "y": -23.61,
+   "c": 2
+  },
+  {
+   "x": 2.48,
+   "y": 25.51,
+   "c": 28
+  },
+  {
+   "x": -57.31,
+   "y": -1.19,
+   "c": 20
+  },
+  {
+   "x": -14.9,
+   "y": 3.31,
+   "c": 5
+  },
+  {
+   "x": -55.1,
+   "y": 1.67,
+   "c": 20
+  },
+  {
+   "x": -11.63,
+   "y": 59.84,
+   "c": 1
+  },
+  {
+   "x": -20.09,
+   "y": -38.97,
+   "c": 16
+  },
+  {
+   "x": 7.15,
+   "y": -45.39,
+   "c": 0
+  },
+  {
+   "x": 14.17,
+   "y": 33.7,
+   "c": 22
+  },
+  {
+   "x": -55.8,
+   "y": 0.54,
+   "c": 20
+  },
+  {
+   "x": -33.44,
+   "y": -6.43,
+   "c": 23
+  },
+  {
+   "x": 13.57,
+   "y": 27.39,
+   "c": 22
+  },
+  {
+   "x": 30.12,
+   "y": -22.28,
+   "c": 33
+  },
+  {
+   "x": -50.44,
+   "y": -0.97,
+   "c": 6
+  },
+  {
+   "x": 28.45,
+   "y": -26.91,
+   "c": 33
+  },
+  {
+   "x": -26.59,
+   "y": 35.94,
+   "c": 26
+  },
+  {
+   "x": 8.75,
+   "y": -45.98,
+   "c": 0
+  },
+  {
+   "x": -25.33,
+   "y": 13.96,
+   "c": 8
+  },
+  {
+   "x": -21.99,
+   "y": -19.62,
+   "c": 34
+  },
+  {
+   "x": 4.8,
+   "y": -46.11,
+   "c": 0
+  },
+  {
+   "x": -9.15,
+   "y": 53.89,
+   "c": 32
+  },
+  {
+   "x": -5.74,
+   "y": 52.11,
+   "c": 31
+  },
+  {
+   "x": 26.02,
+   "y": -24.25,
+   "c": 33
+  },
+  {
+   "x": 42.68,
+   "y": -8.54,
+   "c": 30
+  },
+  {
+   "x": 6.78,
+   "y": 7.95,
+   "c": 15
+  },
+  {
+   "x": 30.45,
+   "y": -21.03,
+   "c": 33
+  },
+  {
+   "x": 1.8,
+   "y": 12.12,
+   "c": 15
+  },
+  {
+   "x": 40.82,
+   "y": 4.43,
+   "c": 4
+  },
+  {
+   "x": 2.21,
+   "y": 7.95,
+   "c": 15
+  },
+  {
+   "x": 14.64,
+   "y": -6.13,
+   "c": 11
+  },
+  {
+   "x": 39.34,
+   "y": -0.1,
+   "c": 14
+  },
+  {
+   "x": -23.73,
+   "y": -29.8,
+   "c": 2
+  },
+  {
+   "x": -10.57,
+   "y": 0.3,
+   "c": 5
+  },
+  {
+   "x": -12.18,
+   "y": 57.86,
+   "c": 1
+  },
+  {
+   "x": -5.28,
+   "y": 43.2,
+   "c": 31
+  },
+  {
+   "x": 16.66,
+   "y": 28.13,
+   "c": 22
+  },
+  {
+   "x": 19.05,
+   "y": -1.09,
+   "c": 11
+  },
+  {
+   "x": -10.39,
+   "y": 54.57,
+   "c": 32
+  },
+  {
+   "x": -23.1,
+   "y": 19.96,
+   "c": 8
+  },
+  {
+   "x": -32.32,
+   "y": -27.9,
+   "c": 2
+  },
+  {
+   "x": -1.43,
+   "y": -28.32,
+   "c": 18
+  },
+  {
+   "x": -14.17,
+   "y": 4.91,
+   "c": 5
+  },
+  {
+   "x": -9.97,
+   "y": 44.61,
+   "c": 31
+  },
+  {
+   "x": -25.67,
+   "y": 37.9,
+   "c": 26
+  },
+  {
+   "x": -10.39,
+   "y": 54.57,
+   "c": 32
+  },
+  {
+   "x": 47.21,
+   "y": 21.35,
+   "c": 3
+  },
+  {
+   "x": -4.25,
+   "y": -11.37,
+   "c": 12
+  },
+  {
+   "x": 26.19,
+   "y": -24.63,
+   "c": 33
+  },
+  {
+   "x": -31.59,
+   "y": -28.28,
+   "c": 2
+  },
+  {
+   "x": -48.75,
+   "y": 9.35,
+   "c": 27
+  },
+  {
+   "x": -25.87,
+   "y": 18.0,
+   "c": 8
+  },
+  {
+   "x": -29.43,
+   "y": -28.29,
+   "c": 2
+  },
+  {
+   "x": 14.63,
+   "y": -8.3,
+   "c": 11
+  },
+  {
+   "x": 40.46,
+   "y": 27.53,
+   "c": 35
+  },
+  {
+   "x": 28.02,
+   "y": -27.28,
+   "c": 33
+  },
+  {
+   "x": -24.95,
+   "y": -25.7,
+   "c": 2
+  },
+  {
+   "x": 26.13,
+   "y": -24.32,
+   "c": 33
+  },
+  {
+   "x": 31.96,
+   "y": -22.79,
+   "c": 33
+  },
+  {
+   "x": -25.84,
+   "y": 16.87,
+   "c": 8
+  },
+  {
+   "x": -22.52,
+   "y": -41.18,
+   "c": 16
+  },
+  {
+   "x": 46.05,
+   "y": 21.74,
+   "c": 3
+  },
+  {
+   "x": -11.14,
+   "y": 5.22,
+   "c": 5
+  },
+  {
+   "x": -29.48,
+   "y": -25.32,
+   "c": 2
+  },
+  {
+   "x": 45.96,
+   "y": 1.05,
+   "c": 10
+  },
+  {
+   "x": 19.3,
+   "y": 36.17,
+   "c": 22
+  },
+  {
+   "x": -0.6,
+   "y": -51.38,
+   "c": 17
+  },
+  {
+   "x": 49.11,
+   "y": 20.88,
+   "c": 3
+  },
+  {
+   "x": -11.27,
+   "y": 42.37,
+   "c": 31
+  },
+  {
+   "x": 12.03,
+   "y": 33.68,
+   "c": 22
+  },
+  {
+   "x": -25.97,
+   "y": 27.76,
+   "c": 26
+  },
+  {
+   "x": -49.54,
+   "y": 1.89,
+   "c": 6
+  },
+  {
+   "x": 13.53,
+   "y": 32.96,
+   "c": 22
+  },
+  {
+   "x": 15.58,
+   "y": -2.93,
+   "c": 11
+  },
+  {
+   "x": -9.29,
+   "y": 53.73,
+   "c": 32
+  },
+  {
+   "x": -0.39,
+   "y": 23.82,
+   "c": 28
+  },
+  {
+   "x": 54.47,
+   "y": 2.43,
+   "c": 4
+  },
+  {
+   "x": 51.21,
+   "y": 9.27,
+   "c": 10
+  },
+  {
+   "x": -56.73,
+   "y": -0.42,
+   "c": 20
+  },
+  {
+   "x": 15.69,
+   "y": 30.38,
+   "c": 22
+  },
+  {
+   "x": 56.7,
+   "y": -2.05,
+   "c": 25
+  },
+  {
+   "x": 29.72,
+   "y": -28.48,
+   "c": 33
+  },
+  {
+   "x": 53.47,
+   "y": 1.55,
+   "c": 4
+  },
+  {
+   "x": -14.24,
+   "y": 4.84,
+   "c": 5
+  },
+  {
+   "x": 1.09,
+   "y": -28.11,
+   "c": 18
+  },
+  {
+   "x": -30.04,
+   "y": -5.6,
+   "c": 19
+  },
+  {
+   "x": 15.88,
+   "y": -50.67,
+   "c": 24
+  },
+  {
+   "x": -2.84,
+   "y": -26.57,
+   "c": 18
+  },
+  {
+   "x": 30.99,
+   "y": -24.38,
+   "c": 33
+  },
+  {
+   "x": -5.7,
+   "y": 43.9,
+   "c": 31
+  },
+  {
+   "x": -55.74,
+   "y": 7.3,
+   "c": 13
+  },
+  {
+   "x": 34.81,
+   "y": -0.42,
+   "c": 14
+  },
+  {
+   "x": 11.93,
+   "y": -32.27,
+   "c": 29
+  },
+  {
+   "x": 5.87,
+   "y": -47.17,
+   "c": 0
+  },
+  {
+   "x": 11.48,
+   "y": 29.84,
+   "c": 22
+  },
+  {
+   "x": -11.5,
+   "y": 44.94,
+   "c": 31
+  },
+  {
+   "x": 17.5,
+   "y": -51.39,
+   "c": 24
+  },
+  {
+   "x": 46.74,
+   "y": 25.55,
+   "c": 3
+  },
+  {
+   "x": -2.84,
+   "y": -8.57,
+   "c": 12
+  },
+  {
+   "x": 9.76,
+   "y": -31.4,
+   "c": 29
+  },
+  {
+   "x": 39.41,
+   "y": 11.1,
+   "c": 4
+  },
+  {
+   "x": 8.14,
+   "y": -29.67,
+   "c": 29
+  },
+  {
+   "x": -27.28,
+   "y": 34.87,
+   "c": 26
+  },
+  {
+   "x": 16.3,
+   "y": -3.75,
+   "c": 11
+  },
+  {
+   "x": 18.67,
+   "y": -51.5,
+   "c": 24
+  },
+  {
+   "x": -0.8,
+   "y": -48.64,
+   "c": 17
+  },
+  {
+   "x": 32.14,
+   "y": -25.4,
+   "c": 33
+  },
+  {
+   "x": -0.8,
+   "y": -29.17,
+   "c": 18
+  },
+  {
+   "x": 16.8,
+   "y": 28.94,
+   "c": 22
+  },
+  {
+   "x": -5.39,
+   "y": 57.92,
+   "c": 32
+  },
+  {
+   "x": -11.45,
+   "y": 5.65,
+   "c": 5
+  },
+  {
+   "x": 17.2,
+   "y": -49.03,
+   "c": 24
+  },
+  {
+   "x": -2.86,
+   "y": -26.97,
+   "c": 18
+  },
+  {
+   "x": 52.2,
+   "y": 9.9,
+   "c": 10
+  },
+  {
+   "x": -34.53,
+   "y": -19.5,
+   "c": 2
+  },
+  {
+   "x": -9.59,
+   "y": 1.08,
+   "c": 5
+  },
+  {
+   "x": 55.09,
+   "y": -0.79,
+   "c": 25
+  },
+  {
+   "x": 47.83,
+   "y": 1.4,
+   "c": 10
+  },
+  {
+   "x": -36.63,
+   "y": -27.38,
+   "c": 2
+  },
+  {
+   "x": -7.31,
+   "y": 15.08,
+   "c": 9
+  },
+  {
+   "x": 52.08,
+   "y": -6.7,
+   "c": 25
+  },
+  {
+   "x": 6.55,
+   "y": 11.21,
+   "c": 15
+  },
+  {
+   "x": -3.02,
+   "y": -25.75,
+   "c": 18
+  },
+  {
+   "x": 3.06,
+   "y": 25.75,
+   "c": 28
+  },
+  {
+   "x": 42.28,
+   "y": 23.56,
+   "c": 3
+  },
+  {
+   "x": 13.13,
+   "y": -28.62,
+   "c": 29
+  },
+  {
+   "x": 16.49,
+   "y": -8.24,
+   "c": 11
+  },
+  {
+   "x": -58.19,
+   "y": -2.16,
+   "c": 20
+  },
+  {
+   "x": -56.38,
+   "y": -1.28,
+   "c": 20
+  },
+  {
+   "x": 14.43,
+   "y": -7.3,
+   "c": 11
+  },
+  {
+   "x": 13.09,
+   "y": -28.44,
+   "c": 29
+  },
+  {
+   "x": -8.93,
+   "y": 57.06,
+   "c": 32
+  },
+  {
+   "x": -12.66,
+   "y": 53.65,
+   "c": 32
+  },
+  {
+   "x": 42.99,
+   "y": 5.29,
+   "c": 4
+  },
+  {
+   "x": 10.82,
+   "y": 33.75,
+   "c": 22
+  },
+  {
+   "x": 5.37,
+   "y": -23.05,
+   "c": 18
+  },
+  {
+   "x": -5.24,
+   "y": -13.08,
+   "c": 12
+  },
+  {
+   "x": 51.21,
+   "y": -2.11,
+   "c": 25
+  },
+  {
+   "x": -27.36,
+   "y": 27.64,
+   "c": 26
+  },
+  {
+   "x": 7.59,
+   "y": -23.08,
+   "c": 18
+  },
+  {
+   "x": -9.56,
+   "y": 13.58,
+   "c": 9
+  },
+  {
+   "x": 42.27,
+   "y": 29.12,
+   "c": 35
+  },
+  {
+   "x": 1.74,
+   "y": 7.63,
+   "c": 15
+  },
+  {
+   "x": 19.28,
+   "y": 24.63,
+   "c": 7
+  },
+  {
+   "x": -5.28,
+   "y": -11.22,
+   "c": 12
+  },
+  {
+   "x": -10.83,
+   "y": -1.05,
+   "c": 5
+  },
+  {
+   "x": -56.26,
+   "y": 14.96,
+   "c": 21
+  },
+  {
+   "x": -13.96,
+   "y": 45.04,
+   "c": 1
+  },
+  {
+   "x": -9.45,
+   "y": 61.61,
+   "c": 1
+  },
+  {
+   "x": -34.74,
+   "y": -4.52,
+   "c": 23
+  },
+  {
+   "x": -30.36,
+   "y": -5.4,
+   "c": 19
+  },
+  {
+   "x": 49.48,
+   "y": 23.28,
+   "c": 3
+  },
+  {
+   "x": 42.72,
+   "y": -10.79,
+   "c": 30
+  },
+  {
+   "x": -60.18,
+   "y": 9.23,
+   "c": 13
+  },
+  {
+   "x": 20.1,
+   "y": 31.29,
+   "c": 22
+  },
+  {
+   "x": -6.6,
+   "y": 49.22,
+   "c": 1
+  },
+  {
+   "x": -7.8,
+   "y": 43.64,
+   "c": 31
+  },
+  {
+   "x": -11.88,
+   "y": 42.56,
+   "c": 31
+  },
+  {
+   "x": -54.46,
+   "y": 2.26,
+   "c": 20
+  },
+  {
+   "x": 11.99,
+   "y": -29.13,
+   "c": 29
+  },
+  {
+   "x": 32.02,
+   "y": -23.29,
+   "c": 33
+  },
+  {
+   "x": 41.29,
+   "y": 28.55,
+   "c": 35
+  },
+  {
+   "x": -11.86,
+   "y": 42.45,
+   "c": 31
+  },
+  {
+   "x": 7.49,
+   "y": -31.66,
+   "c": 29
+  },
+  {
+   "x": 19.39,
+   "y": 24.03,
+   "c": 7
+  },
+  {
+   "x": 55.53,
+   "y": -6.88,
+   "c": 25
+  },
+  {
+   "x": -11.21,
+   "y": 42.55,
+   "c": 31
+  },
+  {
+   "x": 14.64,
+   "y": 27.98,
+   "c": 22
+  },
+  {
+   "x": 4.37,
+   "y": 10.22,
+   "c": 15
+  },
+  {
+   "x": -26.31,
+   "y": 35.25,
+   "c": 26
+  },
+  {
+   "x": -10.55,
+   "y": 15.29,
+   "c": 9
+  },
+  {
+   "x": -22.7,
+   "y": -17.77,
+   "c": 34
+  },
+  {
+   "x": -22.22,
+   "y": -17.2,
+   "c": 34
+  },
+  {
+   "x": 15.11,
+   "y": -7.03,
+   "c": 11
+  },
+  {
+   "x": 32.59,
+   "y": -25.01,
+   "c": 33
+  },
+  {
+   "x": 23.03,
+   "y": 26.85,
+   "c": 7
+  },
+  {
+   "x": 11.28,
+   "y": 31.95,
+   "c": 22
+  },
+  {
+   "x": -8.02,
+   "y": 14.42,
+   "c": 9
+  },
+  {
+   "x": -33.38,
+   "y": -4.38,
+   "c": 23
+  },
+  {
+   "x": 14.07,
+   "y": -50.23,
+   "c": 24
+  },
+  {
+   "x": -29.6,
+   "y": -23.19,
+   "c": 2
+  },
+  {
+   "x": -33.91,
+   "y": -19.28,
+   "c": 2
+  },
+  {
+   "x": -30.04,
+   "y": -5.6,
+   "c": 19
+  },
+  {
+   "x": -20.87,
+   "y": -40.47,
+   "c": 16
+  },
+  {
+   "x": 56.29,
+   "y": -7.68,
+   "c": 25
+  },
+  {
+   "x": 40.16,
+   "y": 28.9,
+   "c": 35
+  },
+  {
+   "x": 20.74,
+   "y": 33.64,
+   "c": 22
+  },
+  {
+   "x": 54.05,
+   "y": -0.97,
+   "c": 25
+  },
+  {
+   "x": 47.84,
+   "y": 24.19,
+   "c": 3
+  },
+  {
+   "x": 41.21,
+   "y": 29.89,
+   "c": 35
+  },
+  {
+   "x": 0.12,
+   "y": -53.56,
+   "c": 17
+  },
+  {
+   "x": -50.54,
+   "y": 8.17,
+   "c": 27
+  },
+  {
+   "x": -28.38,
+   "y": -4.06,
+   "c": 19
+  },
+  {
+   "x": -55.51,
+   "y": 13.14,
+   "c": 21
+  },
+  {
+   "x": -31.62,
+   "y": -6.48,
+   "c": 23
+  },
+  {
+   "x": -23.42,
+   "y": -37.69,
+   "c": 16
+  },
+  {
+   "x": 54.53,
+   "y": -2.5,
+   "c": 25
+  },
+  {
+   "x": 29.72,
+   "y": -28.48,
+   "c": 33
+  },
+  {
+   "x": -29.64,
+   "y": -23.66,
+   "c": 2
+  },
+  {
+   "x": -0.78,
+   "y": -47.83,
+   "c": 17
+  },
+  {
+   "x": 43.83,
+   "y": 0.03,
+   "c": 14
+  },
+  {
+   "x": 36.43,
+   "y": -3.44,
+   "c": 30
+  },
+  {
+   "x": 10.25,
+   "y": -47.2,
+   "c": 0
+  },
+  {
+   "x": -10.39,
+   "y": 54.57,
+   "c": 32
+  },
+  {
+   "x": 17.15,
+   "y": -50.78,
+   "c": 24
+  },
+  {
+   "x": -2.66,
+   "y": -52.17,
+   "c": 17
+  },
+  {
+   "x": -8.59,
+   "y": 38.11,
+   "c": 31
+  },
+  {
+   "x": 12.56,
+   "y": 35.55,
+   "c": 22
+  },
+  {
+   "x": -26.04,
+   "y": 39.46,
+   "c": 26
+  },
+  {
+   "x": 0.84,
+   "y": 24.27,
+   "c": 28
+  },
+  {
+   "x": 47.38,
+   "y": -3.98,
+   "c": 25
+  },
+  {
+   "x": -26.48,
+   "y": 35.94,
+   "c": 26
+  },
+  {
+   "x": 6.84,
+   "y": 8.27,
+   "c": 15
+  },
+  {
+   "x": -20.92,
+   "y": -28.07,
+   "c": 34
+  },
+  {
+   "x": -56.09,
+   "y": 13.64,
+   "c": 21
+  },
+  {
+   "x": 0.08,
+   "y": -48.31,
+   "c": 17
+  },
+  {
+   "x": 46.3,
+   "y": 23.23,
+   "c": 3
+  },
+  {
+   "x": 54.79,
+   "y": -0.86,
+   "c": 25
+  },
+  {
+   "x": -4.77,
+   "y": 51.78,
+   "c": 31
+  },
+  {
+   "x": -23.38,
+   "y": 34.15,
+   "c": 26
+  },
+  {
+   "x": -29.03,
+   "y": 16.84,
+   "c": 8
+  },
+  {
+   "x": -11.08,
+   "y": 43.39,
+   "c": 31
+  },
+  {
+   "x": 39.28,
+   "y": 1.37,
+   "c": 4
+  },
+  {
+   "x": 16.11,
+   "y": -6.73,
+   "c": 11
+  },
+  {
+   "x": -26.47,
+   "y": 36.09,
+   "c": 26
+  },
+  {
+   "x": -23.3,
+   "y": -3.32,
+   "c": 19
+  },
+  {
+   "x": 39.45,
+   "y": -3.3,
+   "c": 30
+  },
+  {
+   "x": -60.38,
+   "y": 8.15,
+   "c": 13
+  },
+  {
+   "x": -11.48,
+   "y": 45.96,
+   "c": 31
+  },
+  {
+   "x": 14.88,
+   "y": -7.81,
+   "c": 11
+  },
+  {
+   "x": -1.11,
+   "y": -13.73,
+   "c": 12
+  },
+  {
+   "x": 5.73,
+   "y": -23.14,
+   "c": 18
+  },
+  {
+   "x": 18.12,
+   "y": 35.74,
+   "c": 22
+  },
+  {
+   "x": -32.84,
+   "y": -5.13,
+   "c": 23
+  },
+  {
+   "x": -5.55,
+   "y": -9.59,
+   "c": 12
+  },
+  {
+   "x": -26.52,
+   "y": -20.9,
+   "c": 2
+  },
+  {
+   "x": 0.88,
+   "y": -46.76,
+   "c": 17
+  },
+  {
+   "x": -11.29,
+   "y": 1.99,
+   "c": 5
+  },
+  {
+   "x": -5.47,
+   "y": 57.71,
+   "c": 32
+  },
+  {
+   "x": 17.53,
+   "y": -1.48,
+   "c": 11
+  },
+  {
+   "x": -34.87,
+   "y": -29.77,
+   "c": 2
+  },
+  {
+   "x": 0.88,
+   "y": -46.76,
+   "c": 17
+  },
+  {
+   "x": -25.24,
+   "y": 26.87,
+   "c": 26
+  },
+  {
+   "x": 55.89,
+   "y": -7.03,
+   "c": 25
+  },
+  {
+   "x": -2.54,
+   "y": 52.49,
+   "c": 1
+  },
+  {
+   "x": -7.96,
+   "y": 57.08,
+   "c": 32
+  },
+  {
+   "x": 42.8,
+   "y": -9.7,
+   "c": 30
+  },
+  {
+   "x": -19.36,
+   "y": -37.86,
+   "c": 16
+  },
+  {
+   "x": -29.84,
+   "y": -3.19,
+   "c": 19
+  },
+  {
+   "x": -17.91,
+   "y": -27.24,
+   "c": 34
+  },
+  {
+   "x": 10.25,
+   "y": -24.49,
+   "c": 29
+  },
+  {
+   "x": -21.52,
+   "y": -22.86,
+   "c": 34
+  },
+  {
+   "x": -34.87,
+   "y": -29.77,
+   "c": 2
+  },
+  {
+   "x": -25.14,
+   "y": -25.58,
+   "c": 2
+  },
+  {
+   "x": 1.94,
+   "y": 7.71,
+   "c": 15
+  },
+  {
+   "x": 39.74,
+   "y": -3.35,
+   "c": 30
+  },
+  {
+   "x": -21.89,
+   "y": -35.02,
+   "c": 16
+  },
+  {
+   "x": 14.51,
+   "y": -50.78,
+   "c": 24
+  },
+  {
+   "x": 5.35,
+   "y": 11.02,
+   "c": 15
+  },
+  {
+   "x": -13.18,
+   "y": -0.64,
+   "c": 5
+  },
+  {
+   "x": 1.48,
+   "y": -50.51,
+   "c": 17
+  },
+  {
+   "x": -26.86,
+   "y": -18.3,
+   "c": 2
+  },
+  {
+   "x": 13.37,
+   "y": 31.18,
+   "c": 22
+  },
+  {
+   "x": -0.43,
+   "y": -29.31,
+   "c": 18
+  },
+  {
+   "x": -9.36,
+   "y": -0.38,
+   "c": 5
+  },
+  {
+   "x": -32.42,
+   "y": -7.72,
+   "c": 23
+  },
+  {
+   "x": 41.11,
+   "y": 30.02,
+   "c": 35
+  },
+  {
+   "x": -26.22,
+   "y": 28.08,
+   "c": 26
+  },
+  {
+   "x": 17.64,
+   "y": 28.17,
+   "c": 22
+  },
+  {
+   "x": -20.65,
+   "y": -38.19,
+   "c": 16
+  },
+  {
+   "x": -25.75,
+   "y": 28.82,
+   "c": 26
+  },
+  {
+   "x": 9.98,
+   "y": -30.1,
+   "c": 29
+  },
+  {
+   "x": -1.3,
+   "y": -9.67,
+   "c": 12
+  },
+  {
+   "x": -27.85,
+   "y": 35.84,
+   "c": 26
+  },
+  {
+   "x": -33.59,
+   "y": -7.16,
+   "c": 23
+  }
+ ],
+ "created_at": "2026-12-21T13:51:09+00:00"
+}

@@ -1,0 +1,50 @@
+{
+  "simulations": 20,
+  "failures": 3,
+  "groups": [
+    {
+      "cause": "other_db_mismatch",
+      "count": 3,
+      "details": [
+        [
+          "same writes, different end state",
+          3
+        ]
+      ],
+      "tasks": [
+        "16",
+        "32",
+        "44"
+      ],
+      "failures": [
+        {
+          "task_id": "16",
+          "trial": 0,
+          "cause": "other_db_mismatch",
+          "detail": "same writes, different end state",
+          "all_causes": [
+            "other_db_mismatch: same writes, different end state"
+          ]
+        },
+        {
+          "task_id": "32",
+          "trial": 0,
+          "cause": "other_db_mismatch",
+          "detail": "same writes, different end state",
+          "all_causes": [
+            "other_db_mismatch: same writes, different end state"
+          ]
+        },
+        {
+          "task_id": "44",
+          "trial": 0,
+          "cause": "other_db_mismatch",
+          "detail": "same writes, different end state",
+          "all_causes": [
+            "other_db_mismatch: same writes, different end state"
+          ]
+        }
+      ]
+    }
+  ]
+}
