@@ -101,8 +101,13 @@ def transferred(sim: dict) -> bool:
 
 
 def _normalize(value):
+    if isinstance(value, dict):  # airline arguments hold lists of dicts (flights, passengers)
+        return {k: _normalize(v) for k, v in value.items()}
     if isinstance(value, list):
-        return sorted(_normalize(v) for v in value)
+        return sorted(
+            (_normalize(v) for v in value),
+            key=lambda v: json.dumps(v, sort_keys=True, ensure_ascii=False),
+        )
     if isinstance(value, str):
         return value.strip().lower()
     return value
