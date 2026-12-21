@@ -4,6 +4,7 @@ import { ArrowUp } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { AgentLog, type LoggedStep } from "@/components/agent-log";
 import { ChangeSlip } from "@/components/change-slip";
 import { DecisionForm } from "@/components/decision-form";
 import { Button } from "@/components/ui/button";
@@ -28,13 +29,13 @@ const QUICK_REPLIES = ["Yes, please go ahead.", "No, leave it as it is."];
 /** "Shall I go ahead?" can be answered with a tap; "Which would you like?" can't. */
 function endsInYesNo(text: string) {
   const question = text.match(/[^.!?\n]*\?/g)?.at(-1);
-  return !!question && !/\b(which|what|how|who|where|when)\b/i.test(question);
+  return !!question && !/\b(which|what|how|who|where|when|anything else)\b/i.test(question);
 }
 
 export function Conversation({ player, opening, onLeave }: { player: Player; opening: string; onLeave: () => void }) {
   const [threadId, setThreadId] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [steps, setSteps] = useState<Step[]>([]);
+  const [steps, setSteps] = useState<LoggedStep[]>([]);
   const [waiting, setWaiting] = useState<Approval | null>(null);
   const [inboxId, setInboxId] = useState<number | null>(null);
   const [draft, setDraft] = useState("");
@@ -46,6 +47,11 @@ export function Conversation({ player, opening, onLeave }: { player: Player; ope
   const log = useRef<HTMLDivElement>(null);
   const opened = useRef(false);
 
+  function record(fresh: Step[]) {
+    const at = Date.now();
+    setSteps((s) => [...s, ...fresh.map((step) => ({ ...step, at }))]);
+  }
+
   async function send(text: string) {
     if (!text.trim() || busy || waiting) return;
     setDraft("");
@@ -56,7 +62,7 @@ export function Conversation({ player, opening, onLeave }: { player: Player; ope
       for await (const event of sendMessage(threadId, text)) {
         setSlow(false);
         if (event.type === "start") setThreadId(event.thread_id);
-        else if (event.type === "step") setSteps((s) => [...s, event]);
+        else if (event.type === "step") record([event]);
         else if (event.type === "reply") setMessages((m) => [...m, { role: "agent", text: event.text }]);
         else if (event.type === "waiting") {
           setWaiting(event.request);
@@ -114,7 +120,7 @@ export function Conversation({ player, opening, onLeave }: { player: Player; ope
         if (!live || (convo.waiting && convo.messages.length === messages.length)) return; // still resuming
         clearInterval(timer);
         const approved = item.status === "approved";
-        setSteps((s) => [...s, { step: "approve", approved, note: item.note }]);
+        record([{ step: "approve", approved, note: item.note }]);
         await catchUp(threadId);
       } catch {
         // A missed check is fine; the next one is three seconds away.
@@ -132,7 +138,7 @@ export function Conversation({ player, opening, onLeave }: { player: Player; ope
     setError(null);
     try {
       const result = await decide(inboxId, approved, note);
-      setSteps((s) => [...s, ...result.steps]);
+      record(result.steps);
       await catchUp(threadId);
       setTab("chat");
     } catch {
@@ -271,18 +277,11 @@ export function Conversation({ player, opening, onLeave }: { player: Player; ope
               .reverse()}
           </div>
           {steps.length > 0 && (
-            <details className="mt-5 text-sm">
+            <details open className="mt-5 text-sm">
               <summary className="cursor-pointer underline-offset-4 hover:underline">
                 Everything the agent did
               </summary>
-              <ol className="mt-3 grid list-decimal gap-1.5 pl-8 text-muted-foreground">
-                {steps
-                  .map(describeStep)
-                  .filter((text) => text !== null)
-                  .map((text, i) => (
-                    <li key={i}>{text}</li>
-                  ))}
-              </ol>
+              <AgentLog steps={steps} />
             </details>
           )}
         </TabsContent>

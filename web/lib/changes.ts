@@ -161,7 +161,7 @@ const READS: Record<string, string> = {
   transfer_to_human_agents: "Handed the conversation to a person",
 };
 
-/** One plain sentence per step, for the full log. */
+/** One plain sentence per step, shown while the agent works. */
 export function describeStep(s: Step): string | null {
   switch (s.step) {
     case "authenticate":
