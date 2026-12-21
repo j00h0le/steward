@@ -33,6 +33,10 @@ AGENT_LLM_ARGS: dict = {
 HELPER_LLM_ARGS: dict = {"thinking": {"type": "disabled"}, "max_tokens": 4096}
 
 
+# Refunds above this many dollars pause for a human operator (guarded agent only).
+APPROVAL_LIMIT_USD = float(os.getenv("STEWARD_APPROVAL_LIMIT_USD", "1000"))
+
+
 def bare_model_id(model: str) -> str:
     """'anthropic/claude-sonnet-5-5' -> 'claude-sonnet-5-5' (for langchain-anthropic)."""
     return model.split("/", 1)[1] if model.startswith("anthropic/") else model

@@ -22,7 +22,8 @@ RESULTS_DIR = REPO_ROOT / "results"
 
 AGENTS = {
     "baseline": "llm_agent",  # τ-bench's built-in tool-calling agent
-    "langgraph": "langgraph_agent",  # our LangGraph graph (week 1: no guard yet)
+    "langgraph": "langgraph_agent",  # our LangGraph graph without the guard (week 1)
+    "steward": "steward_agent",  # the guarded graph (week 2)
 }
 
 
@@ -35,10 +36,14 @@ def configure_tau2(profile: RunProfile) -> None:
     from tau2.evaluator import evaluator_nl_assertions as nl
     from tau2.registry import registry
 
-    from steward.agents.langgraph_agent import create_langgraph_agent
+    from steward.agents.langgraph_agent import create_langgraph_agent, create_steward_agent
 
-    if "langgraph_agent" not in registry.get_agents():
-        registry.register_agent_factory(create_langgraph_agent, "langgraph_agent")
+    for name, factory in [
+        ("langgraph_agent", create_langgraph_agent),
+        ("steward_agent", create_steward_agent),
+    ]:
+        if name not in registry.get_agents():
+            registry.register_agent_factory(factory, name)
     nl.DEFAULT_LLM_NL_ASSERTIONS = profile.judge_model
     nl.DEFAULT_LLM_NL_ASSERTIONS_ARGS = dict(profile.judge_llm_args)
     if not getattr(nl.generate, "_strips_fences", False):
