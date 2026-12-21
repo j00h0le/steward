@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Markdown from "react-markdown";
 import {
   type Approval,
   type ChatMessage,
   type Customer,
   getConversation,
   getCustomers,
+  getInbox,
   money,
   sendMessage,
   type Step,
@@ -26,6 +28,7 @@ export default function ChatPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [steps, setSteps] = useState<Step[]>([]);
   const [waiting, setWaiting] = useState<Approval | null>(null);
+  const [inboxId, setInboxId] = useState<number | null>(null);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -45,13 +48,17 @@ export default function ChatPage() {
     const timer = setInterval(async () => {
       const convo = await getConversation(threadId);
       if (!convo.waiting) {
+        const decided = (await getInbox()).find((item) => item.id === inboxId);
         setWaiting(null);
         setMessages(convo.messages);
-        setSteps((s) => [...s, { step: "approve", approved: true, note: "see the operator console" }]);
+        setSteps((s) => [
+          ...s,
+          { step: "approve", approved: decided?.status === "approved", note: decided?.note ?? null },
+        ]);
       }
     }, 3000);
     return () => clearInterval(timer);
-  }, [waiting, threadId]);
+  }, [waiting, threadId, inboxId]);
 
   function start(c: Customer) {
     setCustomer(c);
@@ -73,7 +80,10 @@ export default function ChatPage() {
         if (event.type === "start") setThreadId(event.thread_id);
         else if (event.type === "step") setSteps((s) => [...s, event]);
         else if (event.type === "reply") setMessages((m) => [...m, { role: "agent", text: event.text }]);
-        else if (event.type === "waiting") setWaiting(event.request);
+        else if (event.type === "waiting") {
+          setWaiting(event.request);
+          setInboxId(event.inbox_id);
+        }
         else if (event.type === "error") setError(`The agent hit an error (${event.message}).`);
       }
     } catch (e) {
@@ -133,7 +143,7 @@ export default function ChatPage() {
           )}
           {messages.map((m, i) => (
             <div key={i} className={`bubble ${m.role}`}>
-              {m.text}
+              {m.role === "agent" ? <Markdown>{m.text}</Markdown> : m.text}
             </div>
           ))}
           {busy && <div className="bubble agent typing">…</div>}

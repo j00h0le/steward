@@ -51,3 +51,7 @@ input { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-
 .operator .actions { display: flex; gap: 8px; }
 .history { color: var(--muted); font-size: 14px; }
 @media (max-width: 800px) { .chat-layout { grid-template-columns: 1fr; height: auto; } .chat { height: 70vh; } }
+.bubble.agent { white-space: normal; }
+.bubble.agent p { margin: 0 0 8px; }
+.bubble.agent p:last-child { margin-bottom: 0; }
+.bubble.agent ul, .bubble.agent ol { margin: 4px 0 8px; padding-left: 20px; }
